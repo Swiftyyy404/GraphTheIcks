@@ -1,0 +1,3 @@
+*.exe
+.vscode/*
+glfw3.dll
