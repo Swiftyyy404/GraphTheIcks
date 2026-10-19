@@ -4,6 +4,13 @@ enum class PlayerType {
     RangedPlayer,
     DefensePlayer
 };
+enum class PState     { 
+    Walk,
+    Attack, 
+    Jump, 
+    Duck, 
+    Idle
+    };
 
 class Player { 
   private:
