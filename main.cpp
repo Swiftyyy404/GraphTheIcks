@@ -161,23 +161,38 @@ int main() {
         glfwSwapBuffers(window);
         glfwPollEvents();    
 
+        // prev = get_current_time(); 
+
         render(S, shaderProgram, VAO);
 
-        if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS) {
-            S.moveY(-50);
-        }
-        if (glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS) {
-            S.moveX(-50);
-        }
-        if (glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS) {
-            S.moveY(50);
-        }
-        if (glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS) {
-            S.moveX(50);
-        }
+        // update()
+
+        // next = get_current_time(); 
+        // dt <- next - prev
+
+
 
         glfwWaitEventsTimeout(0.01);
     }
 
     glfwTerminate();
 }
+
+// 10^8 per 1 second
+
+
+
+/*
+    while (true) {
+        prev <- next
+        S <- current state
+        render(S)
+
+        handle_input() 
+        next <- get_time()
+        
+        dt = next - cur
+        update(S, dt) // updates will depend on the inputs
+    }
+
+*/

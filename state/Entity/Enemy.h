@@ -1,10 +1,10 @@
 enum class EnemyType {
-    UpperEnemy,
-    LowerEnemy,
-    MeleeEnemy
+  UpperRangedEnemy,
+  LowerRangedEnemy,
+  MeleeEnemy
 };
 
-class Player { 
+class Enemy { 
   private:
     EnemyType type;
     int lane;
@@ -14,9 +14,9 @@ class Player {
     int maxHealth;
 
   public:
-    Player(EnemyType type, int lane);
+    Enemy(EnemyType type, int lane);
 
-    void move(/* we will decide on the parameters later */);
+    void move(float dt);
     void takeDamage(int amount);
     bool isAlive() const;
 };

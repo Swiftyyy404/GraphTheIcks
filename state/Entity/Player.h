@@ -1,16 +1,16 @@
 
 enum class PlayerType {
-    MeleePlayer,
-    RangedPlayer,
-    DefensePlayer
+  MeleePlayer,
+  RangedPlayer,
+  DefensePlayer
 };
-enum class PState     { 
-    Walk,
-    Attack, 
-    Jump, 
-    Duck, 
-    Idle
-    };
+enum class PState { 
+  Walk,
+  Attack, 
+  Jump, 
+  Duck, 
+  Idle
+};
 
 class Player { 
   private:
@@ -24,7 +24,7 @@ class Player {
   public:
     Player(PlayerType type, int lane);
 
-    void move(/* we will decide on the parameters later */);
+    void move(float dt);
     void takeDamage(int amount);
     bool isAlive() const;
     bool canMove() const;
