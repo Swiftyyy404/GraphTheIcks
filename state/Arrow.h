@@ -1,3 +1,4 @@
+#include <state/Entity/Player.h>
 
 enum class ArrowType {
   PlayerArrow,
@@ -8,7 +9,6 @@ enum class ArrowHeight {
   Middle,
   Lower
 };
-
 
 class Arrow {
   private:
@@ -21,6 +21,7 @@ class Arrow {
     Arrow(ArrowType type, ArrowHeight height, int lane, float x);
 
     void move(float dt);
-    void takeDamage(int amount);
-    bool isAlive() const;
+
+    // returns nullptr if the arrow has not hit a player, otherwise return the Player it has hit 
+    Player* has_hit_player();  
 };
