@@ -1,28 +1,21 @@
+#include <CONSTANTS.h>
 
 enum class PlayerType {
   MeleePlayer,
   RangedPlayer,
   DefensePlayer
 };
-enum class PState { 
-  Walk,
-  Attack, 
-  Jump, 
-  Duck, 
-  Idle
-};
-
 class Player { 
   private:
     PlayerType type;
     int lane;
-    double x;
+    float x;
 
     int health;
     int maxHealth;
 
   public:
-    Player(PlayerType type, int lane);
+    Player(PlayerType type, int lane, float x = BASE_X);
 
     void move(float dt);
     void takeDamage(int amount);

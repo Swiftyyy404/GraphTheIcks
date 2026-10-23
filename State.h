@@ -1,9 +1,11 @@
-#include <vector>
 #include <state/Entity/Player.h>
 #include <state/Entity/Enemy.h>
 #include <state/Arrow.h>
 #include <state/Coin.h>
+#include <state/Lane.h>
 #include <transition/WaveManager.h>
+#include <transition/InputHandler.h>
+#include <vector>
 
 
 struct State {
@@ -21,18 +23,3 @@ struct State {
     WaveManager wave_manager;
 };
 
-
-// x x x 
-// x x  x 
-
-
-// last_wave <- 17.5s
-// wait(4)
-
-
-
-/*
-    while (true) {
-    }
-
-*/
