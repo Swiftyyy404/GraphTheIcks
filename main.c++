@@ -1,15 +1,9 @@
 #define GLAD_GL_IMPLEMENTATION
 
-#include <glad/gl.h>
 #include <GLFW/glfw3.h>
-#include <vector>
-#include <iostream>
-#include <glm/glm.hpp>             
-#include <glm/gtc/matrix_transform.hpp> 
-#include <glm/gtc/type_ptr.hpp>
-
-#include <transition/InputHandler.h>
 #include <State.h>
+
+GLFWwindow* window;
 
 int main() {
     glfwInit();
@@ -20,8 +14,20 @@ int main() {
     glfwWindowHint(GLFW_RESIZABLE, GLFW_TRUE);
 
     
+    double prev = glfwGetTime();
 
-    State S;
+    while (true) {
+        double now = glfwGetTime();
+        double dt = now - prev;
+        prev = now;
 
+        glfwPollEvents();
 
+        // render(S);
+        // handle_transitions(dt);
+
+        glfwSwapBuffers(window);
+    }
+
+    return 0;
 }

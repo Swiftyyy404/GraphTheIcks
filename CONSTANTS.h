@@ -5,3 +5,6 @@
 #define ARROW_SPEED 50
 
 #define BASE_X 10
+
+
+#define inf 1e6

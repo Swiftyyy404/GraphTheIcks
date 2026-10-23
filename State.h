@@ -4,7 +4,6 @@
 #include <state/Coin.h>
 #include <state/Lane.h>
 #include <transition/WaveManager.h>
-#include <transition/InputHandler.h>
 #include <vector>
 
 const enum GameState {
@@ -15,21 +14,19 @@ const enum GameState {
     HOME
 };
 
-struct State {
-    int coin_count;
+int coin_count;
 
-    std::vector<Player> players;
-    std::vector<Enemy> enemies;
-    std::vector<Coin> coins;
-    std::vector<Arrow> arrows;
-    std::vector<int> selected_lanes;
+std::vector<Player> players;
+std::vector<Enemy> enemies;
+std::vector<Coin> coins;
+std::vector<Arrow> arrows;
+std::vector<Lane> selected_lanes;
 
-    GameStatw
+GameState state;
 
-    bool defense_selected;
-    bool ranged_selected;
-    bool melee_selected;
+bool defense_selected;
+bool ranged_selected;
+bool melee_selected;
 
-    WaveManager wave_manager;
-};
+WaveManager wave_manager;
 
