@@ -1,21 +1,14 @@
 
 
 
-class inputHandler {
+int mouseX,  mouseY;
+bool mousePressed,
+        keyWPressed,
+        keySPressed,
+        keyESCPressed;
 
-int mouseX;
-int mouseY;
-bool mousePressed;
-bool keyWPressed;
-bool keySPressed;
-bool keyESCPressed;
-
-void assign_Input(); // assign the input to the variables when detect mouse or keyboard input
-void handle_Input(); //decide acton based on the input. if w then jump.
-
-};
-
-
+void assign_input(); // assign the input to the variables when detect mouse or keyboard input
+void handle_input(); //decide acton based on the input. if w then jump.
 
 //click to choose a lane 
 //then  click to choose a player card 

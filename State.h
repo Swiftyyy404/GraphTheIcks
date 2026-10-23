@@ -7,6 +7,13 @@
 #include <transition/InputHandler.h>
 #include <vector>
 
+const enum GameState {
+    PLAY,
+    PAUSE,
+    WIN,
+    LOSE,
+    HOME
+};
 
 struct State {
     int coin_count;
@@ -16,6 +23,9 @@ struct State {
     std::vector<Coin> coins;
     std::vector<Arrow> arrows;
     std::vector<int> selected_lanes;
+
+    GameStatw
+
     bool defense_selected;
     bool ranged_selected;
     bool melee_selected;
