@@ -4,7 +4,6 @@
 #include <state/Arrow.h>
 #include <state/Coin.h>
 #include <transition/WaveManager.h>
-#include <transition/InputHandler.h>
 
 
 struct State {
@@ -15,9 +14,11 @@ struct State {
     std::vector<Coin> coins;
     std::vector<Arrow> arrows;
     std::vector<int> selected_lanes;
+    bool defense_selected;
+    bool ranged_selected;
+    bool melee_selected;
 
     WaveManager wave_manager;
-    InputHandler input_handler;
 };
 
 

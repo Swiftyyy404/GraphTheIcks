@@ -7,6 +7,7 @@
 #include <glm/glm.hpp>             
 #include <glm/gtc/matrix_transform.hpp> 
 #include <glm/gtc/type_ptr.hpp>
+GLFWwindow *window = nullptr;
 
 constexpr float W = 50.0f;
 constexpr float H = 80.0f;
@@ -97,7 +98,7 @@ int main() {
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
     glfwWindowHint(GLFW_RESIZABLE, GLFW_TRUE);
 
-    GLFWwindow *window = glfwCreateWindow(800, 600, "Meow", NULL, NULL);
+    window = glfwCreateWindow(800, 600, "Meow", NULL, NULL);
     glfwMakeContextCurrent(window);
 
     if (!gladLoadGL((GLADloadfunc)glfwGetProcAddress)) {
