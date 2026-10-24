@@ -19,6 +19,7 @@ class Enemy {
     Enemy(EnemyType type, int lane);
 
     void move(float dt);
-    void takeDamage(int amount);
+    void takeDamage(int dmg);
     bool isAlive() const;
+    bool canMove() const;
 };
