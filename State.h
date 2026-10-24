@@ -7,7 +7,7 @@
 #include <transition/WaveManager.h>
 #include <vector>
 
-const enum GameState {
+enum GameState {
     PLAY,
     PAUSE,
     WIN,
@@ -16,6 +16,7 @@ const enum GameState {
 };
 
 int coin_count;
+float current_time = 0.0f;
 
 std::vector<Player> players;
 std::vector<Enemy> enemies;

@@ -23,6 +23,16 @@ int main() {
 
         glfwPollEvents();
 
+        //TODO: DO THESE LINES
+        /*
+        if(state == GameState::PLAY){
+            current_time += dt;
+            .....
+        }
+        */
+
+
+
         // render(S);
         // handle_transitions(dt);
 

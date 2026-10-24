@@ -44,27 +44,55 @@ void WaveManager::start_next_wave()
 }
 
 void WaveManager::handle_placement(float current_time){
-
+    while (next_spawn_index < spawn_times.size() && wave_start_time + spawn_times[next_spawn_index] <= current_time) { //while bc what if 2 enemies spawn at the same time
+        EnemyType et = get_random_enemy_type();
+        int lane = std::uniform_int_distribution<int>(1, NUM_LANES)(rng);
+        place_enemy(et, lane);
+        next_spawn_index++;
+    }
 }
 
 void WaveManager::place_enemy(EnemyType type, int lane){
-
+    enemies.push_back(Enemy(type, lane));
 }
 
-EnemyType WaveManager::get_random_enemy_type()
-{
+EnemyType WaveManager::get_random_enemy_type(){
+    int total = remaining_enemies[0] + remaining_enemies[1] + remaining_enemies[2];
 
+    int r = std::uniform_int_distribution<int>(1, total)(rng); // btw we didnt handle the case where total is 0 bc it is handled in the first condition of loop in handle_placement(float current_time)
+
+    int j=0;
+    while(r>remaining_enemies[j]){
+        r -= remaining_enemies[j];
+        j++;
+    }
+    remaining_enemies[j]--;
+    return static_cast<EnemyType>(j);   //cast depends on order in enum EnemyType, so just carful of that
 }
 
 void WaveManager::update(float current_time) {
     if(state == WaveState::Spawning){
-
+        handle_placement(current_time);
+        if(next_spawn_index >= spawn_times.size()){
+            state = WaveState::WaitingForClear;
+        }
     }
     else if(state == WaveState::WaitingForClear){
-
+        if(enemies.empty()){
+            if(wave >= NUM_WAVES){
+                state = WaveState::Done;
+            }
+            else{
+                state = WaveState::Break;
+                break_end_time = current_time + WAVE_BREAK_DURATION[wave];
+            }
+        }
     }
     else if(state == WaveState::Break){
-
+        if(current_time >= break_end_time){
+            wave_start_time = current_time;
+            start_next_wave();
+        }
     }
 }
 
