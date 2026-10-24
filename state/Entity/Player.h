@@ -1,3 +1,4 @@
+#pragma once
 #include <CONSTANTS.h>
 
 enum class PlayerType {

@@ -1,34 +1,37 @@
-// spawning enemies
-// selecting random lanes
-// wave 1, 2, and 3 composition
-// starting the next wave after the screen is clear
-// checking whether all waves are complete
+#pragma once
+#include <state/Entity/Enemy.h>
+#include <vector>
+#include <random>
 
-#include <Entity/Enemy.h>
+enum class WaveState {
+    Spawning,           // still spawning enemies in the wave
+    WaitingForClear,    // waiting for last enemy of the wave to be cleared
+    Break,              // break between waves
+    Done,               // all waves are complete
+};
 
 class WaveManager {
-    int wave;
+    int wave = 0;
+    WaveState state = WaveState::WaitingForClear;
 
-    void start_next_wave() {
-        // wave++
-        // get number of enemies in the next wave
-        // get a random array of size wave_size of random numbers uniformly selectedd from [0, 7]
+    float wave_start_time = 0.0f;
+    std::vector<float> spawn_times;
+    std::size_t next_spawn_index = 0;
+    float break_end_time = 0.0f;
 
-        // sort the array
-    }
+    int remaining_enemies[3] = {0,0,0};
 
-    void handle_placement(float current_time) {
-        // check if the next enemy should be placed at the current_time or not
-        
-        // if we should place an enemy
-            // choose a random enemy type from the valid enemy types
-            // choose a random lane
-            // place an enemy
-        
-    }
+    std::mt19937 rng{std::random_device{}()};   // random number generator
 
-    void place_enemy(EnemyType type, int lane) {
-        // 
-    }
+    void start_next_wave();
+    void handle_placement(float current_time);
+    void place_enemy(EnemyType type, int lane);
+    EnemyType get_random_enemy_type();
 
+    public:
+    void update(float current_time);    // call it every frame
+    void reset();                       // call it when the game is reset
+    bool all_waves_done();
+    bool is_in_break();
+    int get_current_wave();
 };

@@ -1,3 +1,4 @@
+#pragma once
 #include <state/Entity/Player.h>
 
 enum class ArrowType {
