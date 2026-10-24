@@ -1,3 +1,4 @@
+#pragma once
 #include <state/Entity/Player.h>
 #include <state/Entity/Enemy.h>
 #include <state/Arrow.h>
