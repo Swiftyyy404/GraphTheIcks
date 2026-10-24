@@ -15,20 +15,20 @@ enum GameState {
     HOME
 };
 
-int coin_count;
-float current_time = 0.0f;
+inline int coin_count;
+inline float current_time = 0.0f;
 
-std::vector<Player> players;
-std::vector<Enemy> enemies;
-std::vector<Coin> coins;
-std::vector<Arrow> arrows;
-std::vector<Lane> selected_lanes;
+inline std::vector<Player> players;
+inline std::vector<Enemy> enemies;
+inline std::vector<Coin> coins;
+inline std::vector<Arrow> arrows;
+inline std::vector<Lane> selected_lanes;
 
-GameState state;
+inline GameState state;
 
-bool defense_selected;
-bool ranged_selected;
-bool melee_selected;
+inline bool defense_selected;
+inline bool ranged_selected;
+inline bool melee_selected;
 
-WaveManager wave_manager;
+inline WaveManager wave_manager;
 
