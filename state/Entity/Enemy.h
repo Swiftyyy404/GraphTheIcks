@@ -7,13 +7,14 @@ enum class EnemyType {
 class Enemy { 
   private:
     EnemyType type;
-    int lane;
-    double x;
 
     int health;
     int maxHealth;
 
   public:
+    int lane;
+    double x;
+
     Enemy(EnemyType type, int lane);
 
     void move(float dt);

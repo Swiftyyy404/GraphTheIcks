@@ -1,7 +1,7 @@
 
 
 
-int mouseX,  mouseY;
+int mouseX, mouseY;
 bool mousePressed,
         keyWPressed,
         keySPressed,
