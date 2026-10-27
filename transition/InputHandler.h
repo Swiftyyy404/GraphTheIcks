@@ -1,12 +1,21 @@
 
+#pragma once
 
+struct GLFWwindow;
 
-int mouseX, mouseY;
-bool mousePressed,
-        keyWPressed,
-        keySPressed,
-        keyESCPressed;
+extern GLFWwindow* window;
+// Polled every frame
+extern int mouseX;
+extern int mouseY;
+extern bool mousePressed;
+extern bool keyWPressed;
+extern bool keySPressed;
+extern bool keyESCPressed;
 
+// Set by the callback, consumed by handle_input()
+extern bool mouseClicked; // true until handle_input() uses it
+
+void init_input(); // call once, after the window is created
 void assign_input(); // assign the input to the variables when detect mouse or keyboard input
 void handle_input(); //decide acton based on the input. if w then jump.
 

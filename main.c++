@@ -5,8 +5,10 @@
 
 #include <CONSTANTS.h>
 #include <State.h>
+#include <transition/InputHandler.h>
 #include <ui/Renderer.h>
  
+GLFWwindow* window = nullptr;
 
 void framebuffer_size_callback(GLFWwindow* window, int width, int height) {
     glViewport(0, 0, width, height);
@@ -20,7 +22,7 @@ int main() {
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
     glfwWindowHint(GLFW_RESIZABLE, GLFW_TRUE);
 
-    GLFWwindow* window = glfwCreateWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "Meow", nullptr, nullptr);
+    window = glfwCreateWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "Meow", nullptr, nullptr);
     glfwMakeContextCurrent(window);
 
     gladLoadGL(glfwGetProcAddress);
@@ -29,11 +31,14 @@ int main() {
 
     lanes.resize(NUM_LANES);
     glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
+    init_input();
 
     Renderer renderer;
 
     while (!glfwWindowShouldClose(window)) {
         glfwPollEvents();
+        assign_input();
+        handle_input();
 
         glClearColor(0.1f, 0.1f, 0.15f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT);
