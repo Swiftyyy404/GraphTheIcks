@@ -9,6 +9,7 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 find_package(OpenGL REQUIRED)
+find_package(assimp CONFIG REQUIRED)
 
 add_executable(OpenGLStarter
     main.c++
@@ -22,12 +23,18 @@ add_executable(OpenGLStarter
     transition/InputHandler.c++
 
 
+    state/Lane.c++
+
+    transition/InputHandler.c++
+)
+
+
 target_include_directories(OpenGLStarter PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}"
     external/glad/include
     external/third_party
 )
-target_link_libraries(OpenGLStarter PRIVATE glfw OpenGL::GL glm::glm)
+target_link_libraries(OpenGLStarter PRIVATE glfw OpenGL::GL glm::glm assimp::assimp)
 
 add_custom_command(TARGET OpenGLStarter POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory

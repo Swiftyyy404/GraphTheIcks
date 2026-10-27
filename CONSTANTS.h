@@ -4,7 +4,7 @@
 
 #define PLAYER_SPEED 25
 #define ENEMY_SPEED -25
-#define MELEE_ENELY_SPEED -35
+#define MELEE_ENEMY_SPEED -35
 
 #define ARROW_SPEED 50
 
