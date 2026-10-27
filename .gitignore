@@ -1,7 +1,6 @@
 *.exe
 .vscode/*
 build/*
-CMakeLists.txt
 external/*
 install_tools.py
 Graphics project description.md

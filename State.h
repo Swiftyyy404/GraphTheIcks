@@ -22,7 +22,7 @@ inline std::vector<Player> players;
 inline std::vector<Enemy> enemies;
 inline std::vector<Coin> coins;
 inline std::vector<Arrow> arrows;
-inline std::vector<Lane> selected_lanes;
+inline std::vector<Lane> lanes;
 
 inline GameState state;
 
