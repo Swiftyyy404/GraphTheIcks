@@ -13,7 +13,11 @@ find_package(assimp CONFIG REQUIRED)
 
 add_executable(OpenGLStarter
     main.c++
+
     ui/RectangleRenderer.c++
+    ui/Renderer.c++
+    ui/texture_loader.c++
+
     ui/render/LaneRenderer.c++
 )
 

@@ -1,9 +1,16 @@
 #define GLAD_GL_IMPLEMENTATION
 
+#include <glad/gl.h>
 #include <GLFW/glfw3.h>
-#include <State.h>
 
-GLFWwindow* window;
+#include <CONSTANTS.h>
+#include <State.h>
+#include <ui/Renderer.h>
+ 
+
+void framebuffer_size_callback(GLFWwindow* window, int width, int height) {
+    glViewport(0, 0, width, height);
+}
 
 int main() {
     glfwInit();
@@ -13,31 +20,36 @@ int main() {
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
     glfwWindowHint(GLFW_RESIZABLE, GLFW_TRUE);
 
-    
-    double prev = glfwGetTime();
+    GLFWwindow* window = glfwCreateWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "Meow", nullptr, nullptr);
+    glfwMakeContextCurrent(window);
 
-    while (true) {
-        double now = glfwGetTime();
-        double dt = now - prev;
-        prev = now;
+    gladLoadGL(glfwGetProcAddress);
+    glEnable(GL_BLEND);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
+    lanes.resize(NUM_LANES);
+    glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
+
+    Renderer renderer;
+
+    while (!glfwWindowShouldClose(window)) {
         glfwPollEvents();
 
-        //TODO: DO THESE LINES
-        /*
-        if(state == GameState::PLAY){
-            current_time += dt;
-            .....
-        }
-        */
+        glClearColor(0.1f, 0.1f, 0.15f, 1.0f);
+        glClear(GL_COLOR_BUFFER_BIT);
 
+        renderer.render();
 
-
-        // render(S);
-        // handle_transitions(dt);
+        int framebufferWidth, framebufferHeight;
+        glfwGetFramebufferSize(window, &framebufferWidth, &framebufferHeight);
+        glViewport(0, 0, framebufferWidth, framebufferHeight);
 
         glfwSwapBuffers(window);
     }
 
+    renderer.exterminate();
+
+    glfwDestroyWindow(window);
+    glfwTerminate();
     return 0;
 }

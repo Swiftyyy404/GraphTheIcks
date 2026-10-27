@@ -9,20 +9,19 @@
 #define ARROW_SPEED 50
 
 #define NUM_WAVES 3
-
 #define NUM_LANES 4
 
-#define LANE_WIDTH 1400
+#define LANE_WIDTH 1600
 #define LANE_HEIGHT 100
 
-#define LANES_X 200
-#define LANES_Y 200
+#define LANES_X ((SCREEN_WIDTH - LANE_WIDTH) / 2.)
+#define LANES_Y ((SCREEN_HEIGHT - NUM_LANES * LANE_HEIGHT) / 2.)
 
 #define PLAYER_WIDTH 50
 #define PLAYER_HEIGHT 80
 
-#define BASE_X 10
-#define ENEMY_BASE_X 1100
+#define BASE_X LANES_X
+#define ENEMY_BASE_X (LANES_X + LANE_WIDTH)
 
 
 #define inf 1e6
