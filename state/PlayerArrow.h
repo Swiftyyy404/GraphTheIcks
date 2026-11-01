@@ -11,6 +11,7 @@ class PlayerArrow {
     PlayerArrow(int lane, float x);
 
     void move(float dt);
+    bool is_out_of_bounds() const;
 
     // returns nullptr if the arrow has not hit a enemy, otherwise return the Enemy it has hit 
     Enemy* has_hit_enemy();  

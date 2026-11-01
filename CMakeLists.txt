@@ -24,7 +24,8 @@ add_executable(OpenGLStarter
 
     state/Lane.c++
     state/Coin.c++
-    state/Arrow.c++
+    state/PlayerArrow.c++
+    state/EnemyArrow.c++
     state/Entity/Player.c++
     state/Entity/Enemy.c++
 

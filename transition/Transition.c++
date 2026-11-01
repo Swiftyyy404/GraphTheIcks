@@ -19,11 +19,13 @@ void handle_transition(double dt) {
         if (p.canMove()) {
             p.move(dt);
         }
+        p.updateAttackCooldown(dt);
     }
     for (auto& e : enemies) {
         if (e.canMove()) {
             e.move(dt);
         }
+        e.updateAttackCooldown(dt);
     }
 
     for (auto& p : players) {
@@ -37,18 +39,31 @@ void handle_transition(double dt) {
         }
     }
 
-    for (auto& arrow : player_arrows) {
-        Enemy* e = arrow.has_hit_enemy();
-        if (e != nullptr) {
-            arrow.hit_enemy();
+    for (std::size_t i = 0; i < enemy_arrows.size();) {
+        enemy_arrows[i].move(dt);
+
+        if (Player* player = enemy_arrows[i].has_hit_player()) {
+            player->takeDamage(ARROW_DAMAGE);
+            enemy_arrows.erase(enemy_arrows.begin() + i);
+        }
+        else if (enemy_arrows[i].is_out_of_bounds()) {
+            enemy_arrows.erase(enemy_arrows.begin() + i);
+        } else {
+            ++i;
         }
     }
 
-    for (auto& arrow : enemy_arrows) {
-        Player* p = arrow.has_hit_player();
-        if (p != nullptr) {
-            arrow.hit_player();
+    for (std::size_t i = 0; i < player_arrows.size();) {
+        player_arrows[i].move(dt);
+
+        if (Enemy* enemy = player_arrows[i].has_hit_enemy()) {
+            enemy->takeDamage(ARROW_DAMAGE);
+            player_arrows.erase(player_arrows.begin() + i);
+        }
+        else if (player_arrows[i].is_out_of_bounds()) {
+            player_arrows.erase(player_arrows.begin() + i);
+        } else {
+            ++i;
         }
     }
-
 }
