@@ -22,8 +22,8 @@ add_executable(OpenGLStarter
     ui/render/LaneRenderer.c++
     transition/InputHandler.c++
 
-
     state/Lane.c++
+    state/Coin.c++
 
     transition/InputHandler.c++
 )

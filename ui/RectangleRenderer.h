@@ -18,3 +18,4 @@ public:
             unsigned int texture,
             const glm::vec4& tint = glm::vec4(1.0f));
 };
+// bottom left corner is (x, y).

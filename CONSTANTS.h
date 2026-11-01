@@ -19,6 +19,7 @@
 
 #define PLAYER_WIDTH 50
 #define PLAYER_HEIGHT 80
+#define COIN_WIDTH 30
 
 #define BASE_X LANES_X
 #define ENEMY_BASE_X (LANES_X + LANE_WIDTH)
