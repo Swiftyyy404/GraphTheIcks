@@ -12,6 +12,7 @@ class Enemy {
     int health;
     int maxHealth;
     float attackCooldown = 0.0f;
+    int damage;
 
   public:
     int lane;
@@ -25,6 +26,8 @@ class Enemy {
     bool canMove() const;
     int attackDamage() const;
     void updateAttackCooldown(float dt);
-    bool canAttack() const;
     void resetAttackCooldown();
+
+    bool canAttack();
+    void attack();
 };

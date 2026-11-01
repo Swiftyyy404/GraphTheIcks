@@ -1,7 +1,8 @@
 #pragma once
 #include <state/Entity/Player.h>
 #include <state/Entity/Enemy.h>
-#include <state/Arrow.h>
+#include <state/PlayerArrow.h>
+#include <state/EnemyArrow.h>
 #include <state/Coin.h>
 #include <state/Lane.h>
 #include <transition/WaveManager.h>
@@ -20,8 +21,12 @@ inline float current_time = 0.0f;
 
 inline std::vector<Player> players;
 inline std::vector<Enemy> enemies;
+
 inline std::vector<Coin> coins;
-inline std::vector<Arrow> arrows;
+
+inline std::vector<PlayerArrow> player_arrows;
+inline std::vector<EnemyArrow> enemy_arrows;
+
 inline std::vector<Lane> lanes;
 
 inline GameState state;

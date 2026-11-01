@@ -46,61 +46,6 @@ int main() {
 
     while (!glfwWindowShouldClose(window)) {
         glfwPollEvents();
-        assign_input();
-        handle_input();
-
-        const float currentFrameTime = static_cast<float>(glfwGetTime());
-        const float deltaTime = currentFrameTime - previousTime;
-        previousTime = currentFrameTime;
-
-        for (Player& player : players) {
-            player.updateAttackCooldown(deltaTime);
-        }
-        for (Enemy& enemy : enemies) {
-            enemy.updateAttackCooldown(deltaTime);
-        }
-
-        for (std::size_t i = 0; i < arrows.size();) {
-            arrows[i].move(deltaTime);
-
-            if (Player* player = arrows[i].has_hit_player()) {
-                player->takeDamage(ARROW_DAMAGE);
-                arrows.erase(arrows.begin() + i);
-            } else if (Enemy* enemy = arrows[i].has_hit_enemy()) {
-                enemy->takeDamage(ARROW_DAMAGE);
-                arrows.erase(arrows.begin() + i);
-            } else if (arrows[i].is_out_of_bounds()) {
-                arrows.erase(arrows.begin() + i);
-            } else {
-                ++i;
-            }
-        }
-
-        for (Player& player : players) {
-            if (!player.isAlive()) continue;
-
-            for (Enemy& enemy : enemies) {
-                if (enemy.isAlive() && characters_are_touching(player, enemy)) {
-                    if (player.canAttack()) {
-                        enemy.takeDamage(player.attackDamage());
-                        player.resetAttackCooldown();
-                    }
-                    if (enemy.canAttack()) {
-                        player.takeDamage(enemy.attackDamage());
-                        enemy.resetAttackCooldown();
-                    }
-                    break;
-                }
-            }
-        }
-
-        for (std::size_t i = 0; i < coins.size();) {
-            if (coins[i].canBeCollected()) {
-                coins[i].collect();
-            } else {
-                ++i;
-            }
-        }
 
         glClearColor(0.1f, 0.1f, 0.15f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT);
