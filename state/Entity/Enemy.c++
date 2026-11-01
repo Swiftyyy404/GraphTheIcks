@@ -12,7 +12,7 @@ void Enemy::move(float dt) {
     if (!canMove()) return;
 
     if (type == EnemyType::MeleeEnemy) {
-        x += dt * MELEE_ENELY_SPEED;
+        x += dt * MELEE_ENEMY_SPEED;
     } else {
         x += dt * ENEMY_SPEED;
     }

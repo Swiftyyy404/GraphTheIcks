@@ -1,4 +1,5 @@
 #include <transition/InputHandler.h>
+#include <State.h>
 #include <GLFW/glfw3.h>
 
 int mouseX = 0, mouseY = 0;
@@ -35,6 +36,20 @@ void assign_input() {
 
 void handle_input() {
     if (window == nullptr) return;
+
+    if (state == PLAY) {
+
+    } 
+    if (state == PAUSE) {
+
+    } 
+    if (state == WIN || state == LOSE) {
+
+    }
+    if (state == HOME) {
+        
+    }
+
 
     if (mouseClicked) {
         mouseClicked = false;   // consume the click
