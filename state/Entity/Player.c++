@@ -3,7 +3,7 @@
 #include <State.h>
 
 
-Player::Player(PlayerType _type, int _lane, float _x = BASE_X) {
+Player::Player(PlayerType _type, int _lane, float _x) {
     type = _type;
     lane = _lane;
     x = _x;
@@ -37,4 +37,20 @@ bool Player::canMove() const {
     }
 
     return true;
+}
+
+int Player::attackDamage() const {
+    return type == PlayerType::DefensePlayer ? 0 : 1;
+}
+
+void Player::updateAttackCooldown(float dt) {
+    attackCooldown = std::max(attackCooldown - dt, 0.0f);
+}
+
+bool Player::canAttack() const {
+    return attackCooldown <= 0.0f && attackDamage() > 0;
+}
+
+void Player::resetAttackCooldown() {
+    attackCooldown = ATTACK_INTERVAL;
 }

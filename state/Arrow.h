@@ -1,5 +1,6 @@
 #pragma once
 #include <state/Entity/Player.h>
+#include <state/Entity/Enemy.h>
 
 enum class ArrowType {
   PlayerArrow,
@@ -22,7 +23,11 @@ class Arrow {
     Arrow(ArrowType type, ArrowHeight height, int lane, float x);
 
     void move(float dt);
+    bool is_out_of_bounds() const;
 
-    // returns nullptr if the arrow has not hit a player, otherwise return the Player it has hit 
-    Player* has_hit_player();  
+    // Returns the player hit by an enemy arrow, or nullptr when there is no hit.
+    Player* has_hit_player();
+
+    // Returns the enemy hit by a player arrow, or nullptr when there is no hit.
+    Enemy* has_hit_enemy();
 };
