@@ -1,17 +1,10 @@
-# Baron
-Player & Enemy      -- etneen ye3melooha
+## Rendering logic
 
-# Jana 
-Input & the decision to be done based on the input
+Coins & Arrows -> Jana
+Player & Enemies & their health -> Alaa & Judy
+Coin count & Cards -> Baron
 
-# Alaa
-WaveManager & Main Loop
+## Backend
 
-# Joudy
-Player & Enemy      -- etneen ye3melooha
-
-
-
-
-
-
+Coin & Arrows -> Jana
+Game Winning -> Baron
