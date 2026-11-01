@@ -37,16 +37,6 @@ int main() {
 
     while (!glfwWindowShouldClose(window)) {
         glfwPollEvents();
-        assign_input();
-        handle_input();
-
-        for (std::size_t i = 0; i < coins.size();) {
-            if (coins[i].canBeCollected()) {
-                coins[i].collect();
-            } else {
-                ++i;
-            }
-        }
 
         glClearColor(0.1f, 0.1f, 0.15f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT);

@@ -12,6 +12,7 @@ class Player {
 
     int health;
     int maxHealth;
+    int damage;
 
   public:
     int lane;
@@ -23,4 +24,7 @@ class Player {
     void takeDamage(int dmg);
     bool isAlive() const;
     bool canMove() const;
+
+    bool canAttack();
+    void attack();
 };

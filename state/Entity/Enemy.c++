@@ -1,11 +1,14 @@
 #include "Enemy.h"
 #include "State.h"
+#include "state/EnemyArrow.h"
 
 #include <algorithm>
+#include <cassert>
 
 Enemy::Enemy(EnemyType _type, int _lane) {
     type = _type;
     lane  = _lane;
+    damage = (type == EnemyType::MeleeEnemy ? 2 : 1);
 }
 
 void Enemy::move(float dt) {
@@ -34,4 +37,38 @@ bool Enemy::canMove() const {
     }
 
     return true;
+}
+
+bool Enemy::canAttack() {
+    if (type == EnemyType::UpperRangedEnemy || type == EnemyType::LowerRangedEnemy) {
+        return true;
+    }
+
+    for (const auto& p : players) {
+        if (p.lane == lane && p.x + PLAYER_WIDTH >= x) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+void Enemy::attack() {
+    if (type == EnemyType::UpperRangedEnemy) {
+        enemy_arrows.push_back(EnemyArrow{ArrowType::UpperArrow, lane, x});
+    }
+    if (type == EnemyType::LowerRangedEnemy) {
+        enemy_arrows.push_back(EnemyArrow{ArrowType::LowerArrow, lane, x});
+    }
+
+    bool ok = 0;
+    for (auto& p : players) {
+        if (p.lane == lane && p.x + PLAYER_WIDTH >= x) {
+            p.takeDamage(damage);
+            ok = 1;
+        }
+    }
+
+    assert(ok, "Enemy attack called but no player is infront of the enemy\n");
+
 }
