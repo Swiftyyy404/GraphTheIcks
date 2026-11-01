@@ -5,6 +5,12 @@ enum class EnemyType {
   MeleeEnemy
 };
 
+enum class EnemyStatus {
+  WALKING,
+  ATTACKING,
+  DYING
+};
+
 class Enemy { 
   private:
     EnemyType type;
@@ -17,6 +23,7 @@ class Enemy {
   public:
     int lane;
     double x;
+    EnemyStatus status;
 
     Enemy(EnemyType type, int lane);
 

@@ -6,6 +6,16 @@ enum class PlayerType {
   RangedPlayer,
   DefensePlayer
 };
+
+enum class PlayerStatus {
+  WALKING,
+  ATTACKING,
+  DUCKING,
+  STANDING,
+  JUMPING,
+  DYING
+};
+
 class Player { 
   private:
     PlayerType type;
@@ -18,6 +28,7 @@ class Player {
   public:
     int lane;
     float x;
+    PlayerStatus status;
 
     Player(PlayerType type, int lane, float x = BASE_X);
 

@@ -40,8 +40,6 @@ void handle_transition(double dt) {
     }
 
     for (std::size_t i = 0; i < enemy_arrows.size();) {
-        enemy_arrows[i].move(dt);
-
         if (Player* player = enemy_arrows[i].has_hit_player()) {
             player->takeDamage(ARROW_DAMAGE);
             enemy_arrows.erase(enemy_arrows.begin() + i);
@@ -54,8 +52,6 @@ void handle_transition(double dt) {
     }
 
     for (std::size_t i = 0; i < player_arrows.size();) {
-        player_arrows[i].move(dt);
-
         if (Enemy* enemy = player_arrows[i].has_hit_enemy()) {
             enemy->takeDamage(ARROW_DAMAGE);
             player_arrows.erase(player_arrows.begin() + i);
@@ -65,5 +61,12 @@ void handle_transition(double dt) {
         } else {
             ++i;
         }
+    }
+
+    for (auto& arrow : player_arrows) {
+        arrow.move(dt);
+    }
+    for (auto& arrow : enemy_arrows) {
+        arrow.move(dt);
     }
 }

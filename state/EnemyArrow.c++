@@ -22,9 +22,10 @@ bool EnemyArrow::is_out_of_bounds() const {
 
 Player* EnemyArrow::has_hit_player() {
     for (Player& player : players) {
-        if (player.isAlive()
-            && player.lane == lane
-            && intersects(static_cast<float>(x), player.x)) {
+        if (player.lane == lane
+            && intersects(static_cast<float>(x), player.x)
+            && !(type == ArrowType::UpperArrow && player.status == PlayerStatus::DUCKING)
+            && !(type == ArrowType::LowerArrow && player.status == PlayerStatus::JUMPING)) {
             return &player;
         }
     }
