@@ -46,7 +46,7 @@ void WaveManager::start_next_wave()
 void WaveManager::handle_placement(float current_time){
     while (next_spawn_index < spawn_times.size() && wave_start_time + spawn_times[next_spawn_index] <= current_time) { //while bc what if 2 enemies spawn at the same time
         EnemyType et = get_random_enemy_type();
-        int lane = std::uniform_int_distribution<int>(1, NUM_LANES)(rng); //TODO: check if lanes are 0 based or 1 based
+        int lane = std::uniform_int_distribution<int>(0, NUM_LANES-1)(rng);
         place_enemy(et, lane);
         next_spawn_index++;
     }
