@@ -7,7 +7,8 @@
 #include <State.h>
 #include <transition/InputHandler.h>
 #include <ui/Renderer.h>
- 
+#include <transition/Transition.h>
+
 GLFWwindow* window = nullptr;
 
 namespace {
