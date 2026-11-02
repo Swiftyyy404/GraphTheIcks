@@ -1,7 +1,8 @@
 #include <State.h>
 #include <transition/InputHandler.h>
+#include <transition/Transition.h>
 
-void handle_transition(double dt) {
+void handle_transition(float dt) {
     assign_input();
     handle_input();
 
@@ -20,6 +21,7 @@ void handle_transition(double dt) {
             p.move(dt);
         }
         p.updateAttackCooldown(dt);
+        p.updateStatus(dt);
     }
     for (auto& e : enemies) {
         if (e.canMove()) {
@@ -68,5 +70,12 @@ void handle_transition(double dt) {
     }
     for (auto& arrow : enemy_arrows) {
         arrow.move(dt);
+    }
+
+    for (std::size_t i = 0; i < players.size();) {
+        if (players[i].isDoneDying())
+            players.erase(players.begin() + i);
+        else
+            ++i;
     }
 }

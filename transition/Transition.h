@@ -1,1 +1,2 @@
-void handle_transitions(double dt);
+#pragma once
+void handle_transitions(float dt);

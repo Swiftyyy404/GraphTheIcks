@@ -8,12 +8,12 @@ extern GLFWwindow* window;
 extern int mouseX;
 extern int mouseY;
 extern bool mousePressed;
-extern bool keyWPressed;
-extern bool keySPressed;
 extern bool keyESCPressed;
 
 // Set by the callback, consumed by handle_input()
-extern bool mouseClicked; // true until handle_input() uses it
+extern bool mouseClicked;
+extern bool jumpTapped;
+extern bool duckTapped;
 
 void init_input(); // call once, after the window is created
 void assign_input(); // assign the input to the variables when detect mouse or keyboard input

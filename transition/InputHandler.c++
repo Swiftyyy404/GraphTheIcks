@@ -4,11 +4,11 @@
 
 int mouseX = 0, mouseY = 0;
 bool mousePressed = false;
-bool keyWPressed = false;
-bool keySPressed = false;
 bool keyESCPressed = false;
 
 bool mouseClicked = false;
+bool jumpTapped = false;
+bool duckTapped = false;
 
 static void mouseButtonCallback(GLFWwindow*, int button, int action, int) {
     if (button == GLFW_MOUSE_BUTTON_LEFT && action == GLFW_PRESS) {
@@ -16,8 +16,18 @@ static void mouseButtonCallback(GLFWwindow*, int button, int action, int) {
     }
 }
 
+static void keyCallback(GLFWwindow *, int key, int, int action, int) {
+    if (action != GLFW_PRESS)
+        return;
+    if (key == GLFW_KEY_W || key == GLFW_KEY_UP)
+        jumpTapped = true;
+    if (key == GLFW_KEY_S || key == GLFW_KEY_DOWN)
+        duckTapped = true;
+}
+
 void init_input() {
     glfwSetMouseButtonCallback(window, mouseButtonCallback);
+    glfwSetKeyCallback(window, keyCallback);
 }
 
 void assign_input() {
@@ -29,8 +39,6 @@ void assign_input() {
     mouseY = static_cast<int>(y);
 
     mousePressed  = glfwGetMouseButton(window, GLFW_MOUSE_BUTTON_LEFT) == GLFW_PRESS;
-    keyWPressed   = glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS;
-    keySPressed   = glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS;
     keyESCPressed = glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS;
 }
 
@@ -38,11 +46,19 @@ void handle_input() {
     if (window == nullptr) return;
 
     if (state == PLAY) {
-
-    } 
+        for (auto &p : players)
+        {
+            if (!lanes[p.lane].selected)
+                continue;
+            if (jumpTapped)
+                p.jump();
+            if (duckTapped)
+                p.duck();
+        }
+    }
     if (state == PAUSE) {
 
-    } 
+    }
     if (state == WIN || state == LOSE) {
 
     }
@@ -50,6 +66,8 @@ void handle_input() {
         
     }
 
+    jumpTapped = false;
+    duckTapped = false;
 
     if (mouseClicked) {
         mouseClicked = false;   // consume the click
@@ -60,6 +78,5 @@ void handle_input() {
         //   no player selected -> next click unselects the lane
     }
 
-    if (keyWPressed) { /* jump */ }
     if (keyESCPressed) glfwSetWindowShouldClose(window, true);
 }
