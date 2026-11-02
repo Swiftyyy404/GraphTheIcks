@@ -1,7 +1,7 @@
 #include <glad/gl.h>
 #include <GLFW/glfw3.h>
-#include <glm/glm.hpp>             
-#include <glm/gtc/matrix_transform.hpp> 
+#include <glm/glm.hpp>
+#include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 
 #include "RectangleRenderer.h"
@@ -13,18 +13,19 @@ const glm::mat4 projection = glm::ortho(
     -1.0f, 1.0f
 );
 
-const char* VertexShader = R"(
+const char *VertexShader = R"(
     #version 330 core
     layout(location = 0) in vec2 aPos;
 
     uniform mat4 model;
     uniform mat4 projection;
+    uniform vec4 uvRect;
     
     out vec2 texCoord;
     
     void main() {
         gl_Position = projection * model * vec4(aPos, 0.0, 1.0);
-        texCoord = aPos;
+        texCoord = uvRect.xy + aPos * uvRect.zw;
     }
 )";
 
@@ -99,7 +100,7 @@ RectangleRenderer::RectangleRenderer() {
 
 void RectangleRenderer::draw(
     float x, float y, float width, float height,
-    unsigned int texture, const glm::vec4& tint
+    unsigned int texture, const glm::vec4& tint, const glm::vec4& uv
 ) {
     glm::mat4 model(1.0f);
     model = glm::translate(model, glm::vec3(x, y, 0.0f));
@@ -115,6 +116,11 @@ void RectangleRenderer::draw(
     glUniformMatrix4fv(
         glGetUniformLocation(shaderProgram, "projection"),
         1, GL_FALSE, glm::value_ptr(projection)
+    );
+
+    glUniform4fv(
+        glGetUniformLocation(shaderProgram, "uvRect"),
+        1, glm::value_ptr(uv)
     );
 
     glUniform4fv(
