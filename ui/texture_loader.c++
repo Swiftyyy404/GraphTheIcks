@@ -9,7 +9,7 @@
 #include <stdexcept>
 #include <string>
 
-unsigned int load_texture(const char* path) {
+unsigned int load_texture(const char* path, int* out_width, int* out_height) {
     int width, height, channels;
 
     stbi_set_flip_vertically_on_load(true);
@@ -21,6 +21,10 @@ unsigned int load_texture(const char* path) {
         throw std::runtime_error(std::string("Failed to load texture: ") + path);
     }
 
+    if(out_width) 
+        *out_width = width;
+    if(out_height)
+        *out_height = height;
 
     unsigned int texture = 0;
     glGenTextures(1, &texture);

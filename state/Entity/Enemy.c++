@@ -33,7 +33,8 @@ bool Enemy::isAlive() const {
 
 bool Enemy::canMove() const {
     for (const auto& p : players) {
-        if (p.lane == lane && p.x + PLAYER_WIDTH >= x) {
+        if (p.isAlive() && p.lane == lane && p.x + PLAYER_WIDTH >= x)
+        {
             return false;
         }
     }
@@ -62,7 +63,8 @@ bool Enemy::canAttack() {
     }
 
     for (const auto& p : players) {
-        if (p.lane == lane && p.x + PLAYER_WIDTH >= x) {
+        if (p.isAlive() && p.lane == lane && p.x + PLAYER_WIDTH >= x)
+        {
             return true;
         }
     }
@@ -71,11 +73,15 @@ bool Enemy::canAttack() {
 }
 
 void Enemy::attack() {
+    resetAttackCooldown();
+
     if (type == EnemyType::UpperRangedEnemy) {
         enemy_arrows.push_back(EnemyArrow{ArrowType::UpperArrow, lane, x});
+        return;
     }
     if (type == EnemyType::LowerRangedEnemy) {
         enemy_arrows.push_back(EnemyArrow{ArrowType::LowerArrow, lane, x});
+        return;
     }
 
     bool ok = 0;

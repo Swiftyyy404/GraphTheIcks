@@ -25,10 +25,12 @@ class Player {
     float attackCooldown = 0.0f;
     int damage;
 
-  public:
-    int lane;
+  void Player::setStatus(PlayerStatus newStatus);
+
+      public : int lane;
     float x;
     PlayerStatus status;
+    float statusTime = 0.0f; //picks animation frame
 
     Player(PlayerType type, int lane, float x = BASE_X);
 
@@ -41,4 +43,11 @@ class Player {
 
     bool canAttack();
     void attack();
+
+    PlayerType getPlayerType() const;
+    float getHealthRatio() const;
+    void jump();
+    void duck();
+    void updateStatus(float dt); // call once each frame
+    bool isDoneDying() const; //when it returns true, player can be removed from players vector
 };

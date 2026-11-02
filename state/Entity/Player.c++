@@ -28,6 +28,9 @@ bool Player::isAlive() const {
 }
 
 bool Player::canMove() const {
+    if(!isAlive())
+        return false;
+
     if (type == PlayerType::DefensePlayer) {
         return false;
     }
@@ -52,6 +55,9 @@ void Player::resetAttackCooldown() {
 }
    
 bool Player::canAttack() {
+    if (!isAlive())
+        return false;
+
     if (attackCooldown > 0.0f) {
         return false;
     }
@@ -72,6 +78,13 @@ bool Player::canAttack() {
 }
 
 void Player::attack() {
+    resetAttackCooldown();
+
+    if(status != PlayerStatus::JUMPING && status != PlayerStatus::DUCKING){
+        status = PlayerStatus::ATTACKING;
+        statusTime = 0.0f;
+    }
+
     if (type == PlayerType::RangedPlayer) {
         player_arrows.push_back(PlayerArrow{lane, x});
         return;
@@ -88,4 +101,62 @@ void Player::attack() {
     }
 
     assert(ok && "Player attack called but no enemy is infront of the player\n");
+}
+
+PlayerType Player::getPlayerType() const{
+    return type;
+}
+
+float Player::getHealthRatio() const {
+    return static_cast<float>(health) / maxHealth;
+}
+
+void Player::jump() {
+    if (type == PlayerType::DefensePlayer || !isAlive() || status == PlayerStatus::JUMPING || status == PlayerStatus::DUCKING)  return;
+    
+    status = PlayerStatus::JUMPING;
+    statusTime = 0.0f;
+}
+
+void Player::duck() {
+    if (type == PlayerType::DefensePlayer || !isAlive() || status == PlayerStatus::JUMPING || status == PlayerStatus::DUCKING)  return;
+    
+    status = PlayerStatus::DUCKING;
+    statusTime = 0.0f;
+}
+
+void Player::updateStatus(float dt) {
+    statusTime += dt;
+
+    if (status == PlayerStatus::DYING)  return;
+
+    if (!isAlive()) {
+        setStatus(PlayerStatus::DYING);
+        return;
+    }
+
+    float tempTime = 0.0f;
+    if (status == PlayerStatus::JUMPING)
+        tempTime = JUMP_DURATION;
+    else if (status == PlayerStatus::DUCKING)
+        tempTime = DUCK_DURATION;
+    else if (status == PlayerStatus::ATTACKING)
+        tempTime = ATTACK_ANIM_DURATION;
+
+    if (statusTime < tempTime)  return;
+
+    if(canMove())
+        setStatus(PlayerStatus::WALKING);
+    else
+        setStatus(PlayerStatus::STANDING);
+}
+
+void Player::setStatus(PlayerStatus newStatus){
+    if (status == newStatus)    return;
+    status = newStatus;
+    statusTime = 0.0f;
+}
+
+bool Player::isDoneDying() const {
+    return status == PlayerStatus::DYING && statusTime >= DEATH_DURATION;
 }

@@ -30,7 +30,7 @@ void WaveManager::start_next_wave()
         wave_size += ENEMIES_PER_WAVE[wave-1][i];
     }
 
-    std::uniform_real_distribution<float> time_distribution(0.0f, WAVE_DURATION[wave - 1]); // create a distribution between 0 and wave_duration
+    std::uniform_real_distribution<float> time_distribution(0.0f, WAVE_DURATION[wave - 1]);
     spawn_times.clear();
     for(int i = 0; i< wave_size; i++){
         spawn_times.push_back(time_distribution(rng));
