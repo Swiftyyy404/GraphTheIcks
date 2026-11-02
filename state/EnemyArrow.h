@@ -1,28 +1,27 @@
 #pragma once
 #include <state/Entity/Player.h>
+#include <state/Entity/Enemy.h>
 
 enum class ArrowType {
-  PlayerArrow,
-  EnemyArrow
-};
-enum class ArrowHeight {
-  Upper,
-  Middle,
-  Lower
+  UpperArrow,
+  LowerArrow
 };
 
-class Arrow {
+class EnemyArrow {
   private:
     ArrowType type;
-    ArrowHeight height;
     int lane;
     double x;
 
   public:
-    Arrow(ArrowType type, ArrowHeight height, int lane, float x);
+    EnemyArrow(ArrowType type, int lane, float x);
 
     void move(float dt);
+    bool is_out_of_bounds() const;
 
     // returns nullptr if the arrow has not hit a player, otherwise return the Player it has hit 
     Player* has_hit_player();  
+
+    // player takes damage, and delete the arrow
+    void hit_player();
 };

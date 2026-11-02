@@ -10,6 +10,14 @@
  
 GLFWwindow* window = nullptr;
 
+namespace {
+bool characters_are_touching(const Player& player, const Enemy& enemy) {
+    return player.lane == enemy.lane
+        && player.x + CHARACTER_WIDTH >= enemy.x
+        && enemy.x + CHARACTER_WIDTH >= player.x;
+}
+}
+
 void framebuffer_size_callback(GLFWwindow* window, int width, int height) {
     glViewport(0, 0, width, height);
 }
@@ -34,11 +42,10 @@ int main() {
     init_input();
 
     Renderer renderer;
+    float previousTime = static_cast<float>(glfwGetTime());
 
     while (!glfwWindowShouldClose(window)) {
         glfwPollEvents();
-        assign_input();
-        handle_input();
 
         glClearColor(0.1f, 0.1f, 0.15f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT);

@@ -19,6 +19,12 @@
 
 #define PLAYER_WIDTH 50
 #define PLAYER_HEIGHT 80
+#define CHARACTER_WIDTH 50
+#define COIN_WIDTH 30
+#define ARROW_WIDTH 30
+#define ARROW_DAMAGE 1
+#define ATTACK_INTERVAL 0.5f
+//meele double speed.
 
 #define BASE_X LANES_X
 #define ENEMY_BASE_X (LANES_X + LANE_WIDTH)
