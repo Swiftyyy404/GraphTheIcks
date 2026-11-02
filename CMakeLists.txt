@@ -13,13 +13,13 @@ find_package(OpenGL REQUIRED)
 add_executable(OpenGLStarter
     main.c++
 
-
     ui/RectangleRenderer.c++
     ui/Renderer.c++
     ui/texture_loader.c++
+    ui/SpriteSheet.c++
 
     ui/render/LaneRenderer.c++
-    transition/InputHandler.c++
+    ui/render/PlayerRenderer.c++
 
     state/Lane.c++
     state/Coin.c++
@@ -29,7 +29,11 @@ add_executable(OpenGLStarter
     state/Entity/Enemy.c++
 
     transition/InputHandler.c++
+    transition/Transition.c++
+    transition/WaveManager.c++
 )
+
+
 
 
 target_include_directories(OpenGLStarter PRIVATE

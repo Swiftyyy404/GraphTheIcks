@@ -11,6 +11,7 @@ Player::Player(PlayerType _type, int _lane, float _x) {
 
     health = maxHealth = (type == PlayerType::DefensePlayer ? 7 : 5);
     damage = (type == PlayerType::DefensePlayer ? 0 : 1);
+    status = (type == PlayerType::DefensePlayer ? PlayerStatus::STANDING : PlayerStatus::WALKING);
 }
 
 void Player::move(float dt) {

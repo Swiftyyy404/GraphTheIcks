@@ -35,4 +35,9 @@
 #define DEATH_DURATION 0.8f
 #define PLAYER_FOOT_OFFSET 10
 
+#define ANIMATION_FPS 10.0f
+inline float lane_y(int lane) { // gets y coords on bottom of lane
+    return static_cast<float>(LANES_Y + lane * LANE_HEIGHT);
+}
+
 #define inf 1e6

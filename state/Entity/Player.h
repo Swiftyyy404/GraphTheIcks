@@ -25,11 +25,12 @@ class Player {
     float attackCooldown = 0.0f;
     int damage;
 
-  void Player::setStatus(PlayerStatus newStatus);
+    void setStatus(PlayerStatus newStatus);
 
-      public : int lane;
+    public : 
+    int lane;
     float x;
-    PlayerStatus status;
+    PlayerStatus status = PlayerStatus::WALKING;
     float statusTime = 0.0f; //picks animation frame
 
     Player(PlayerType type, int lane, float x = BASE_X);
