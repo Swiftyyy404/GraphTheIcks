@@ -7,6 +7,9 @@ bool intersects(float arrowX, float targetX) {
     return arrowX + ARROW_WIDTH >= targetX
         && arrowX <= targetX + CHARACTER_WIDTH;
 }
+bool dodges(ArrowType type, const Player &player){
+    return (type == ArrowType::UpperArrow && player.status == PlayerStatus::DUCKING) || (type == ArrowType::LowerArrow && player.status == PlayerStatus::JUMPING);
+}
 }
 
 EnemyArrow::EnemyArrow(ArrowType _type, int _lane, float _x)
@@ -31,6 +34,28 @@ Player* EnemyArrow::has_hit_player() {
         }
     }
 
+    return nullptr;
+}
+
+Player *EnemyArrow::has_hit_player()
+{
+    bool touching_someone = false;
+    for (Player &player : players) {
+        bool touching = player.isAlive() && player.lane == lane && intersects(static_cast<float>(x), player.x);
+
+        if (!touching)
+            continue;
+        touching_someone = true;
+
+        if (!passing_through && dodges(type, player))
+            passing_through = true;
+        
+        if (!passing_through)
+            return &player;
+    }
+
+    if (!touching_someone)
+        passing_through = false;
     return nullptr;
 }
 
