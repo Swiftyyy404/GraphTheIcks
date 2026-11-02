@@ -23,20 +23,6 @@ bool EnemyArrow::is_out_of_bounds() const {
     return x + ARROW_WIDTH < LANES_X;
 }
 
-Player* EnemyArrow::has_hit_player() {
-    for (Player& player : players) {
-        if (player.isAlive()
-            && player.lane == lane
-            && intersects(static_cast<float>(x), player.x)
-            && !(type == ArrowType::UpperArrow && player.status == PlayerStatus::DUCKING)
-            && !(type == ArrowType::LowerArrow && player.status == PlayerStatus::JUMPING)) {
-            return &player;
-        }
-    }
-
-    return nullptr;
-}
-
 Player *EnemyArrow::has_hit_player()
 {
     bool touching_someone = false;
