@@ -27,7 +27,6 @@ static int frame_for(PlayerStatus status, float time, int frameCount){
 PlayerRenderer::PlayerRenderer() {
     try{
         fin[idx(PlayerStatus::WALKING)].load("sprites/fin/FIN_WALKING.png", 8);
-        fin[idx(PlayerStatus::STANDING)].load("sprites/fin/FIN_STANDING.png", 7);
         fin[idx(PlayerStatus::ATTACKING)].load("sprites/fin/FIN_ATTACKING.png", 7);
         fin[idx(PlayerStatus::JUMPING)].load("sprites/fin/FIN_JUMPING.png", 8);
         fin[idx(PlayerStatus::DUCKING)].load("sprites/fin/FIN_DUCKING.png", 3);
@@ -36,7 +35,7 @@ PlayerRenderer::PlayerRenderer() {
         flame_princess[idx(PlayerStatus::WALKING)].load("sprites/flame_princess/FLAME_PRINCESS_WALKING.png", 8);
         flame_princess[idx(PlayerStatus::ATTACKING)].load("sprites/flame_princess/FLAME_PRINCESS_ATTACKING.png", 4);
         flame_princess[idx(PlayerStatus::JUMPING)].load("sprites/flame_princess/FLAME_PRINCESS_JUMPING.png", 8);
-        flame_princess[idx(PlayerStatus::DUCKING)].load("sprites/flame_princess/FLAME_PRINCESS_DUCKING.png", 6);
+        flame_princess[idx(PlayerStatus::DUCKING)].load("sprites/flame_princess/FLAME_PRINCESS_DUCKING.png", 3);
         flame_princess[idx(PlayerStatus::DYING)].load("sprites/flame_princess/FLAME_PRINCESS_DYING.png", 6);
 
         jake[idx(PlayerStatus::STANDING)].load("sprites/jake/JAKE_STANDING.png", 7);
@@ -64,13 +63,9 @@ void PlayerRenderer::render_players(RectangleRenderer &rectangle_renderer) {
 
         PlayerStatus real = p.status;
         bool frozen = false;
-        if (!sheets[idx(real)].isLoaded()) {
-            if (sheets[idx(PlayerStatus::STANDING)].isLoaded())
-                real = PlayerStatus::STANDING;
-            else {
-                real = PlayerStatus::WALKING;
-                frozen = true;
-            }
+        if (!sheets[idx(real)].isLoaded()) { //saftey check 3ashan law for whatever reason el fin/fire princess kano status STANDING
+            real = PlayerStatus::WALKING;
+            frozen = true; //let the frame be the first frame of walking animation, so he is actually standing (shewya lmao).
         }
 
         const SpriteSheet& sheet = sheets[idx(real)];

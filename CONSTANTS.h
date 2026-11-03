@@ -29,10 +29,10 @@
 #define BASE_X LANES_X
 #define ENEMY_BASE_X (LANES_X + LANE_WIDTH)
 
-#define JUMP_DURATION 0.6f
-#define DUCK_DURATION 0.6f
+#define JUMP_DURATION 0.8f
+#define DUCK_DURATION 0.3f
 #define ATTACK_ANIM_DURATION 0.4f // make sure it is less than ATTACK_INTERVAL
-#define DEATH_DURATION 0.8f
+#define DEATH_DURATION 0.6f
 #define PLAYER_FOOT_OFFSET 10
 #define ANIMATION_FPS 10.0f
 
