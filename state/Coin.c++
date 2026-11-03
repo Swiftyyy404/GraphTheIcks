@@ -4,8 +4,13 @@
 
 #include <algorithm>
 
-Coin::Coin(int _lane, float _x)
-    : lane(_lane), x(_x) {}
+
+#define FRAME_INTERVAL 0.15
+
+Coin::Coin(int _lane, float _x) {
+    lane = _lane;
+    x = _x;
+}
 
 bool Coin::canBeCollected() {
     return std::any_of(players.begin(), players.end(), [this](const Player& player) {
@@ -24,4 +29,8 @@ void Coin::collect() {
 
     ++coin_count;
     coins.erase(coin);
+}
+
+void Coin::updateStatus(float dt) {
+    statusTime += dt;
 }

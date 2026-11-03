@@ -32,7 +32,6 @@ bool Player::canMove() const {
     if(!isAlive()) {
         return false;
     }
-
     if (type == PlayerType::DefensePlayer) {
         return false;
     }

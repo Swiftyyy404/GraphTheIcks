@@ -9,6 +9,7 @@ void handle_play(float dt) {
         if (coins[i].canBeCollected()) {
             coins[i].collect();
         } else {
+            coins[i].updateStatus(dt);
             ++i;
         }
     }

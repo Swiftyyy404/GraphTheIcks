@@ -118,6 +118,28 @@ void handle_input_play() {
         }
     }
 
+
+    /* -------         Handle jumping and ducking  -----------  */
+    if (jumpTapped) {
+        for (int i = 0; i < lanes.size(); i++) {
+            if (lanes[i].selected) {
+                for (auto& p : players) {
+                    p.jump();
+                }
+            }
+        }
+        jumpTapped = false;
+    } else if (duckTapped) {
+        for (int i = 0; i < lanes.size(); i++) {
+            if (lanes[i].selected) {
+                for (auto& p : players) {
+                    p.duck();
+                }
+            }
+        }
+        duckTapped = false;
+    }
+ 
 }
 
 void handle_input_pause() {

@@ -5,6 +5,7 @@
 #include <ui/render/PlayerRenderer.h>
 #include <ui/render/EnemyRenderer.h>
 #include <ui/render/CardRenderer.h>
+#include <ui/render/CoinRenderer.h>
 
 class Renderer {
   private:
@@ -13,6 +14,7 @@ class Renderer {
     PlayerRenderer player_renderer;
     EnemyRenderer enemy_renderer;
     CardRenderer card_renderer;
+    CoinRenderer coin_renderer;
   public:
     void render();
     void exterminate();
