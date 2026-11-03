@@ -1,10 +1,7 @@
-## Rendering logic
+Alaa: Cutscene & Pause screen
+Baron: Coin & Coin Cards & Background & Game winning/Losing
+Jana: Arrows (Ranged Player, Upper Enemy, Lower Enemy)
+Judy: Menu Screen & Win/Lose
 
-Coins & Arrows -> Jana
-Player & Enemies & their health -> Alaa & Judy
-Coin count & Cards -> Baron
 
-## Backend
-
-Coin & Arrows -> Jana
-Game Winning -> Baron
+---------------------------------- DEADLINE THURSDAY 11:59 PM  --------------------------------
