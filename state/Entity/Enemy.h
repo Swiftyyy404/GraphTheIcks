@@ -25,7 +25,7 @@ class Enemy {
 
   public:
     int lane;
-    double x;
+    float x;
     EnemyStatus status = EnemyStatus::WALKING;
     float statusTime = 0.0f;
 

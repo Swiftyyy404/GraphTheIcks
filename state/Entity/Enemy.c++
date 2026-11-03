@@ -119,7 +119,6 @@ void Enemy::updateStatus(float dt) {
     else
         setStatus(EnemyStatus::STANDING);
 }
-}
 
 bool Enemy::isDoneDying() const {
     return status == EnemyStatus::DYING && statusTime >= DEATH_DURATION;

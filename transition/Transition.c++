@@ -2,10 +2,7 @@
 #include <transition/InputHandler.h>
 #include <transition/Transition.h>
 
-void handle_transition(float dt) {
-    assign_input();
-    handle_input();
-
+void handle_play(float dt) {
     wave_manager.update(current_time);
 
     for (std::size_t i = 0; i < coins.size();) {
@@ -78,4 +75,28 @@ void handle_transition(float dt) {
         else
             ++i;
     }
+}
+
+void handle_transition(float dt) {
+    assign_input();
+
+    if (state == PLAY) {
+        handle_play(dt);
+        handle_input_play();
+    }
+    if (state == PAUSE) {
+        handle_input_pause();
+    }
+    if (state == WIN) {
+        handle_input_win();
+    }
+    if (state == LOSE) {    
+        handle_input_lose();
+    }
+    if (state == HOME) {
+        handle_input_home();
+    }
+
+    mouseClicked = false;
+
 }

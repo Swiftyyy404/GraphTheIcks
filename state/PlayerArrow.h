@@ -5,7 +5,7 @@
 class PlayerArrow {
   private:
     int lane;
-    double x;
+    float x;
 
   public:
     PlayerArrow(int lane, float x);

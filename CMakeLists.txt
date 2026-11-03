@@ -20,8 +20,10 @@ add_executable(OpenGLStarter
 
     ui/render/LaneRenderer.c++
     ui/render/PlayerRenderer.c++
+    ui/render/CardRenderer.c++
 
     state/Lane.c++
+    state/Card.c++
     state/Coin.c++
     state/PlayerArrow.c++
     state/EnemyArrow.c++

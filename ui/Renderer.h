@@ -3,13 +3,14 @@
 #include <ui/render/LaneRenderer.h>
 #include <ui/RectangleRenderer.h>
 #include <ui/render/PlayerRenderer.h>
+#include <ui/render/CardRenderer.h>
 
 class Renderer {
   private:
     RectangleRenderer rectangle_renderer;
     LaneRenderer lane_renderer;
     PlayerRenderer player_renderer;
-
+    CardRenderer card_renderer;
   public:
     void render();
     void exterminate();

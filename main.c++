@@ -39,6 +39,7 @@ int main() {
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
     lanes.resize(NUM_LANES);
+    cards.resize(3);
     glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
     init_input();
 

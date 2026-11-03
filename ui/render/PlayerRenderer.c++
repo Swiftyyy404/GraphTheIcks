@@ -26,7 +26,6 @@ static int frame_for(PlayerStatus status, float time, int frameCount){
 PlayerRenderer::PlayerRenderer() {
     try{
         fin[idx(PlayerStatus::WALKING)].load("sprites/fin/FIN_WALKING.png", 8);
-        fin[idx(PlayerStatus::STANDING)].load("sprites/fin/FIN_STANDING.png", 7);
         fin[idx(PlayerStatus::ATTACKING)].load("sprites/fin/FIN_ATTACKING.png", 7);
         fin[idx(PlayerStatus::JUMPING)].load("sprites/fin/FIN_JUMPING.png", 8);
         fin[idx(PlayerStatus::DUCKING)].load("sprites/fin/FIN_DUCKING.png", 3);
