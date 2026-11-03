@@ -2,7 +2,32 @@
 #include <transition/InputHandler.h>
 #include <transition/Transition.h>
 
+namespace {
+    bool has_won() {
+        return wave_manager.all_waves_done();
+    }
+
+    bool has_lost() {
+        for (const auto& e : enemies) {
+            if (e.x <= BASE_X) {
+                return true;
+            }
+        }
+        return false;
+    }
+};
+
 void handle_play(float dt) {
+    if (has_won()) {
+        state = WIN;
+        return;
+    } 
+    if (has_lost) {
+        state = LOSE;
+        return;
+    }
+
+
     wave_manager.update(current_time);
 
     for (std::size_t i = 0; i < coins.size();) {
