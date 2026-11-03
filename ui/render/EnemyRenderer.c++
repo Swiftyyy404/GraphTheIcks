@@ -21,22 +21,19 @@ static int frame_for(EnemyStatus status, float time, int frameCount){
 EnemyRenderer::EnemyRenderer() {
     try {
         // el upper ranged enemy
-        upperRanged[idx(EnemyStatus::WALKING)].load("sprites/upper_ranged/UPPER_WALKING.png", 8);
-        upperRanged[idx(EnemyStatus::ATTACKING)].load("sprites/upper_ranged/UPPER_ATTACKING.png", 6);
-        upperRanged[idx(EnemyStatus::STANDING)].load("sprites/upper_ranged/UPPER_STANDING.png", 4);
-        upperRanged[idx(EnemyStatus::DYING)].load("sprites/upper_ranged/UPPER_DYING.png", 8);
+        upperRanged[idx(EnemyStatus::WALKING)].load("sprites/ice-king/ICE_KING_ATTACK.png", 8);
+        upperRanged[idx(EnemyStatus::ATTACKING)].load("sprites/ice-king/ICE_KING_WALKING.png", 6);
+        upperRanged[idx(EnemyStatus::DYING)].load("sprites/ice-king/ICE_KING_DYING.png", 8);
 
         // dah lower ranged enemy
-        lowerRanged[idx(EnemyStatus::WALKING)].load("sprites/lower_ranged/LOWER_WALKING.png", 8);
-        lowerRanged[idx(EnemyStatus::ATTACKING)].load("sprites/lower_ranged/LOWER_ATTACKING.png", 6);
-        lowerRanged[idx(EnemyStatus::STANDING)].load("sprites/lower_ranged/LOWER_STANDING.png", 4);
-        lowerRanged[idx(EnemyStatus::DYING)].load("sprites/lower_ranged/LOWER_DYING.png", 8);
+        lowerRanged[idx(EnemyStatus::WALKING)].load("sprites/gunter/GUNTER_WALKING.png", 8);
+        lowerRanged[idx(EnemyStatus::ATTACKING)].load("sprites/gunter/GUNTER_ATTACKING.png", 6);
+        lowerRanged[idx(EnemyStatus::DYING)].load("sprites/gunter/GUNTER_DYING.png", 8);
 
         // melee enemy!
-        meleeEnemy[idx(EnemyStatus::WALKING)].load("sprites/melee_enemy/MELEE_WALKING.png", 8);
-        meleeEnemy[idx(EnemyStatus::ATTACKING)].load("sprites/melee_enemy/MELEE_ATTACKING.png", 6);
-        meleeEnemy[idx(EnemyStatus::STANDING)].load("sprites/melee_enemy/MELEE_STANDING.png", 4);
-        meleeEnemy[idx(EnemyStatus::DYING)].load("sprites/melee_enemy/MELEE_DYING.png", 8);
+        meleeEnemy[idx(EnemyStatus::WALKING)].load("sprites/marceline/MARCELINE_WALKING.png", 8);
+        meleeEnemy[idx(EnemyStatus::ATTACKING)].load("sprites/marceline/MARCELINE_ATTACKING.png", 6);
+        meleeEnemy[idx(EnemyStatus::DYING)].load("sprites/marceline/MARCELINE_DYING.png", 8);
 
     } catch (...) {
         exterminate(); throw;

@@ -4,6 +4,7 @@
 void Renderer::render() {
     lane_renderer.render_lanes(rectangle_renderer);
     player_renderer.render_players(rectangle_renderer);
+    enemy_renderer.render_enemies(rectangle_renderer);
     card_renderer.render_cards(rectangle_renderer);
 }
 
