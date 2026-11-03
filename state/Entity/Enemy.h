@@ -8,10 +8,11 @@ enum class EnemyType {
 enum class EnemyStatus {
   WALKING,
   ATTACKING,
+  STANDING,
   DYING
 };
 
-class Enemy { 
+class Enemy {
   private:
     EnemyType type;
 
@@ -20,10 +21,13 @@ class Enemy {
     float attackCooldown = 0.0f;
     int damage;
 
+    void setStatus(EnemyStatus newStatus);
+
   public:
     int lane;
     double x;
-    EnemyStatus status;
+    EnemyStatus status = EnemyStatus::WALKING;
+    float statusTime = 0.0f;
 
     Enemy(EnemyType type, int lane);
 
@@ -37,4 +41,8 @@ class Enemy {
 
     bool canAttack();
     void attack();
+    void updateStatus(float dt);
+    bool isDoneDying() const;
+    float getHealthRatio() const;
+    EnemyType getEnemyType() const;
 };

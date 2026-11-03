@@ -11,6 +11,8 @@ Enemy::Enemy(EnemyType _type, int _lane) {
     x = ENEMY_BASE_X;
     health = maxHealth = (type == EnemyType::MeleeEnemy ? 7 : 5);
     damage = (type == EnemyType::MeleeEnemy ? 2 : 1);
+    status = EnemyStatus::WALKING;
+    statusTime = 0.0f;
 }
 
 void Enemy::move(float dt) {
@@ -42,18 +44,14 @@ bool Enemy::canMove() const {
     return true;
 }
 
-
-
 void Enemy::updateAttackCooldown(float dt) {
     attackCooldown = std::max(attackCooldown - dt, 0.0f);
 }
 
-
-
 void Enemy::resetAttackCooldown() {
-        attackCooldown = ATTACK_INTERVAL;
+    attackCooldown = ATTACK_INTERVAL;
+}
 
-}    
 bool Enemy::canAttack() {
     if (attackCooldown > 0.0f) {
         return false;
@@ -77,10 +75,12 @@ void Enemy::attack() {
 
     if (type == EnemyType::UpperRangedEnemy) {
         enemy_arrows.push_back(EnemyArrow{ArrowType::UpperArrow, lane, x});
+        setStatus(EnemyStatus::ATTACKING);
         return;
     }
     if (type == EnemyType::LowerRangedEnemy) {
         enemy_arrows.push_back(EnemyArrow{ArrowType::LowerArrow, lane, x});
+        setStatus(EnemyStatus::ATTACKING);
         return;
     }
 
@@ -92,6 +92,50 @@ void Enemy::attack() {
         }
     }
 
-    assert(ok && "Enemy attack called but no player is infront of the enemy\n");
+    if (ok) {
+        setStatus(EnemyStatus::ATTACKING);
+    }
 
+    assert(ok && "Enemy attack called but no player is infront of the enemy\n");
+}
+
+void Enemy::updateStatus(float dt) {
+    statusTime += dt;
+
+    if (status == EnemyStatus::DYING) return;
+
+    if (!isAlive()) {
+        setStatus(EnemyStatus::DYING);
+        return;
+    }
+
+    float tempTime = 0.0f;
+    if (status == EnemyStatus::ATTACKING)
+        tempTime = ATTACK_ANIM_DURATION;
+
+    if (statusTime < tempTime) return;
+
+    if (canMove())
+        setStatus(EnemyStatus::WALKING);
+    else
+        setStatus(EnemyStatus::STANDING);
+}
+}
+
+bool Enemy::isDoneDying() const {
+    return status == EnemyStatus::DYING && statusTime >= DEATH_DURATION;
+}
+
+float Enemy::getHealthRatio() const {
+    return static_cast<float>(health) / maxHealth;
+}
+
+EnemyType Enemy::getEnemyType() const {
+    return type;
+}
+
+void Enemy::setStatus(EnemyStatus newStatus){
+    if (status == newStatus)    return;
+    status = newStatus;
+    statusTime = 0.0f;
 }
