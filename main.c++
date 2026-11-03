@@ -49,7 +49,7 @@ int main() {
     while (!glfwWindowShouldClose(window)) {
         glfwPollEvents();
 
-        double current_time = glfwGetTime();
+        current_time = glfwGetTime();
         float dt = static_cast<float>(current_time - previous_time);
         previous_time = current_time;
 
