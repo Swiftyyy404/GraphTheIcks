@@ -5,6 +5,7 @@
 #include <state/EnemyArrow.h>
 #include <state/Coin.h>
 #include <state/Lane.h>
+#include <state/Card.h>
 #include <transition/WaveManager.h>
 #include <vector>
 
@@ -28,6 +29,7 @@ inline std::vector<PlayerArrow> player_arrows;
 inline std::vector<EnemyArrow> enemy_arrows;
 
 inline std::vector<Lane> lanes;
+inline std::vector<Card> cards;
 
 inline GameState state;
 

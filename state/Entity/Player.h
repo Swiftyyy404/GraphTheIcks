@@ -25,8 +25,6 @@ class Player {
     float attackCooldown = 0.0f;
     int damage;
 
-    void setStatus(PlayerStatus newStatus);
-
   public : 
     int lane;
     float x;

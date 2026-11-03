@@ -11,7 +11,7 @@ class EnemyArrow {
   private:
     ArrowType type;
     int lane;
-    double x;
+    float x;
     bool passing_through = false;
 
   public:

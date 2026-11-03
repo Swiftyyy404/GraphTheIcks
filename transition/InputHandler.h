@@ -17,7 +17,13 @@ extern bool duckTapped;
 
 void init_input(); // call once, after the window is created
 void assign_input(); // assign the input to the variables when detect mouse or keyboard input
-void handle_input(); //decide acton based on the input. if w then jump.
+
+void handle_input_play();
+void handle_input_pause();
+void handle_input_win();
+void handle_input_lose();
+void handle_input_home();
+
 
 //click to choose a lane 
 //then  click to choose a player card 
