@@ -7,9 +7,9 @@ namespace {
     bool inside(int x, int y, int bottom_left_x, int bottom_left_y, int width, int height) {
         return  
             x >= bottom_left_x 
-         && x <= bottom_left_x + width 
+         && x < bottom_left_x + width 
          && y >= bottom_left_y 
-         && y <= bottom_left_y + height; 
+         && y < bottom_left_y + height; 
     }
 };
 
@@ -61,9 +61,50 @@ void assign_input() {
 
 
 void handle_input_play() {
-    
+    /* -------         Handle mouse clicking lane -----------  */
+    for (int i = 0; i < lanes.size(); i++) {
+        const bool hovered = inside(mouseX, mouseY,
+                                    LANES_X, LANES_Y + i * LANE_HEIGHT,
+                                    LANE_WIDTH, LANE_HEIGHT);
+        if (hovered) lanes[i].hover();
+        else lanes[i].unhover();
+
+        if (hovered && mouseClicked) {
+            bool ok = 0;
+
+            for (int j = 0; j < cards.size() && j < 3; j++) {
+                if (cards[j].selected) {
+                    cards[j].deselect();
+
+                    PlayerType type = (j == 0 ? PlayerType::MeleePlayer :
+                                      j == 1 ? PlayerType::RangedPlayer:
+                                      PlayerType::DefensePlayer);
+                    float x = (type == PlayerType::DefensePlayer ? mouseX : BASE_X);
+                    
+                    players.push_back(Player{type, i, x});
+                    ok = 1;
+
+                    break;
+                }
+            }   
+
+            if (ok) {
+                break;
+            }
+        }
+
+        if (hovered && mouseClicked) {
+            const bool select = !lanes[i].selected;
+
+            if (select) lanes[i].select();
+            else lanes[i].deselect();
+        }
+    }
+
+
+
     /* -------         Handle mouse clicking cards -----------  */
-    for (std::size_t i = 0; i < cards.size() && i < 3; ++i) {
+    for (int i = 0; i < cards.size(); i++) {
         const bool hovered = inside(mouseX, mouseY,
                                     CARD_X + i * (CARD_WIDTH + CARD_GAP), CARD_Y,
                                     CARD_WIDTH, CARD_HEIGHT);
