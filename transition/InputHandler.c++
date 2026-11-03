@@ -124,7 +124,9 @@ void handle_input_play() {
         for (int i = 0; i < lanes.size(); i++) {
             if (lanes[i].selected) {
                 for (auto& p : players) {
-                    p.jump();
+                    if (p.lane == i) {
+                        p.jump();
+                    }
                 }
             }
         }
@@ -133,7 +135,9 @@ void handle_input_play() {
         for (int i = 0; i < lanes.size(); i++) {
             if (lanes[i].selected) {
                 for (auto& p : players) {
-                    p.duck();
+                    if (p.lane == i) {
+                        p.duck();
+                    }
                 }
             }
         }

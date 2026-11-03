@@ -4,7 +4,7 @@
 #include <State.h>
 
 CoinRenderer::CoinRenderer() {
-    coin.load("sprites/coin/coin.png", 3);
+    coin.load("sprites/coin/coin.png", 6);
 }
 void CoinRenderer::render_coins(RectangleRenderer& rectangle_renderer) {
     for (const Coin& c : coins) {

@@ -26,6 +26,7 @@ void handle_play(float dt) {
             e.move(dt);
         }
         e.updateAttackCooldown(dt);
+        e.updateStatus(dt);
     }
 
     for (auto& p : players) {
@@ -75,6 +76,16 @@ void handle_play(float dt) {
             players.erase(players.begin() + i);
         else
             ++i;
+    }
+
+    for (std::size_t i = 0; i < enemies.size();) {
+        if (enemies[i].isDoneDying()) {
+            coins.push_back(Coin{enemies[i].lane, enemies[i].x});
+            enemies.erase(enemies.begin() + i);
+        }
+        else {
+            i++;
+        }
     }
 }
 

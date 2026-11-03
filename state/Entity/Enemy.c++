@@ -32,6 +32,10 @@ bool Enemy::isAlive() const {
 }
 
 bool Enemy::canMove() const {
+    if (!isAlive()) {
+        return false;
+    } 
+
     for (const auto& p : players) {
         if (p.isAlive() && p.lane == lane && p.x + PLAYER_WIDTH >= x)
         {
@@ -51,6 +55,9 @@ void Enemy::resetAttackCooldown() {
 }
 
 bool Enemy::canAttack() {
+    if (!isAlive()) {
+        return false;
+    }
     if (attackCooldown > 0.0f) {
         return false;
     }
