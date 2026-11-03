@@ -3,13 +3,14 @@
 #include <CONSTANTS.h>
 
 namespace {
-bool intersects(float arrowX, float targetX) {
-    return arrowX + ARROW_WIDTH >= targetX
-        && arrowX <= targetX + CHARACTER_WIDTH;
-}
-bool dodges(ArrowType type, const Player &player){
-    return (type == ArrowType::UpperArrow && player.status == PlayerStatus::DUCKING) || (type == ArrowType::LowerArrow && player.status == PlayerStatus::JUMPING);
-}
+    bool intersects(float arrowX, float targetX) {
+        return arrowX + ARROW_WIDTH >= targetX
+            && arrowX <= targetX + CHARACTER_WIDTH;
+    }
+    bool dodges(ArrowType type, const Player &player){
+        return (type == ArrowType::UpperArrow && player.status == PlayerStatus::DUCKING) 
+            || (type == ArrowType::LowerArrow && player.status == PlayerStatus::JUMPING);
+    }
 }
 
 EnemyArrow::EnemyArrow(ArrowType _type, int _lane, float _x)

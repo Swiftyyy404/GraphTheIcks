@@ -61,8 +61,7 @@ bool Enemy::canAttack() {
     }
 
     for (const auto& p : players) {
-        if (p.isAlive() && p.lane == lane && p.x + PLAYER_WIDTH >= x)
-        {
+        if (p.isAlive() && p.lane == lane && p.x + PLAYER_WIDTH >= x) {
             return true;
         }
     }

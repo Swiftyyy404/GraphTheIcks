@@ -29,8 +29,9 @@ bool Player::isAlive() const {
 }
 
 bool Player::canMove() const {
-    if(!isAlive())
+    if(!isAlive()) {
         return false;
+    }
 
     if (type == PlayerType::DefensePlayer) {
         return false;
@@ -52,12 +53,13 @@ void Player::updateAttackCooldown(float dt) {
 
 
 void Player::resetAttackCooldown() {
-     attackCooldown = ATTACK_INTERVAL;
+    attackCooldown = ATTACK_INTERVAL;
 }
    
 bool Player::canAttack() {
-    if (!isAlive())
+    if (!isAlive()) {
         return false;
+    }
 
     if (attackCooldown > 0.0f) {
         return false;

@@ -27,7 +27,7 @@ class Player {
 
     void setStatus(PlayerStatus newStatus);
 
-    public : 
+  public : 
     int lane;
     float x;
     PlayerStatus status = PlayerStatus::WALKING;
@@ -51,4 +51,5 @@ class Player {
     void duck();
     void updateStatus(float dt); // call once each frame
     bool isDoneDying() const; //when it returns true, player can be removed from players vector
+    void setStatus(PlayerStatus newStatus);
 };
