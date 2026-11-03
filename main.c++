@@ -43,23 +43,29 @@ int main() {
     init_input();
 
     Renderer renderer;
-    float previousTime = static_cast<float>(glfwGetTime());
+    double previous_time = glfwGetTime();
 
     while (!glfwWindowShouldClose(window)) {
         glfwPollEvents();
+
+        double current_time = glfwGetTime();
+        float dt = static_cast<float>(current_time - previous_time);
+        previous_time = current_time;
+
+        handle_transition(dt);
+
+        int framebufferWidth, framebufferHeight;
+        glfwGetFramebufferSize(window, &framebufferWidth, &framebufferHeight);
+        glViewport(0, 0, framebufferWidth, framebufferHeight);
 
         glClearColor(0.1f, 0.1f, 0.15f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT);
 
         renderer.render();
 
-        int framebufferWidth, framebufferHeight;
-        glfwGetFramebufferSize(window, &framebufferWidth, &framebufferHeight);
-        glViewport(0, 0, framebufferWidth, framebufferHeight);
-
         glfwSwapBuffers(window);
     }
-
+    
     renderer.exterminate();
 
     glfwDestroyWindow(window);
