@@ -1,7 +1,6 @@
 #include "Enemy.h"
 #include "State.h"
 #include "state/EnemyArrow.h"
-
 #include <algorithm>
 #include <cassert>
 
@@ -17,7 +16,6 @@ Enemy::Enemy(EnemyType _type, int _lane) {
 
 void Enemy::move(float dt) {
     if (!canMove()) return;
-
     if (type == EnemyType::MeleeEnemy) {
         x += dt * MELEE_ENEMY_SPEED;
     } else {
@@ -102,7 +100,6 @@ void Enemy::updateStatus(float dt) {
     statusTime += dt;
 
     if (status == EnemyStatus::DYING) return;
-
     if (!isAlive()) {
         setStatus(EnemyStatus::DYING);
         return;
@@ -113,7 +110,6 @@ void Enemy::updateStatus(float dt) {
         tempTime = ATTACK_ANIM_DURATION;
 
     if (statusTime < tempTime) return;
-
     if (canMove())
         setStatus(EnemyStatus::WALKING);
     else
