@@ -18,4 +18,9 @@ class PlayerArrow {
 
     // enemy takes damage, and delete the arrow
     void hit_enemy();
+
+
+    int get_lane() const;
+
+    float get_x() const;
 };
