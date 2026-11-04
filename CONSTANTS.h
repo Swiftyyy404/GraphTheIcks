@@ -1,4 +1,8 @@
 #pragma once
+#include <vector>
+
+
+
 #define SCREEN_WIDTH 1900
 #define SCREEN_HEIGHT 1000
 
@@ -11,16 +15,16 @@
 #define NUM_WAVES 3
 #define NUM_LANES 4
 
-#define LANE_WIDTH 1600
+#define LANE_WIDTH 1000
 #define LANE_HEIGHT 100
 
 #define LANES_X ((SCREEN_WIDTH - LANE_WIDTH) / 2.)
-#define LANES_Y ((SCREEN_HEIGHT - NUM_LANES * LANE_HEIGHT) / 2.)
+#define LANES_Y ((SCREEN_HEIGHT - NUM_LANES * LANE_HEIGHT) / 4.5)
 
 #define CARD_WIDTH 170
 #define CARD_HEIGHT 200
 #define CARD_GAP 10
-#define CARD_X ((SCREEN_WIDTH - (3 * CARD_WIDTH + 2 * CARD_GAP)) / 2)
+#define CARD_X 100
 #define CARD_Y 750
 
 #define PLAYER_WIDTH 50
@@ -45,3 +49,9 @@
 #define LANE_Y(lane) ((float)(LANES_Y + (lane) * LANE_HEIGHT))
 
 #define inf 1e6
+
+const std::vector<int> _LANES_X = {355, 100, 100, 100};
+const std::vector<int> _LANES_Y = {45, 300, 400, 500};
+
+const std::vector<int> _LANE_WIDTH = {1175, 1000, 1000, 1000};
+const std::vector<int> _LANE_HEIGHT = {150, 100, 100, 100};

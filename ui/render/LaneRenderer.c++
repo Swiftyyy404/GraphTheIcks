@@ -7,7 +7,12 @@
 
 LaneRenderer::LaneRenderer() {
     try {
-        texture = load_texture("sprites/background/LANE.png");
+        lane_texture.resize(4);
+
+        lane_texture[0] = load_texture("sprites/background/LANE1.png");
+        lane_texture[1] = load_texture("sprites/background/LANE2.png");
+        lane_texture[2] = load_texture("sprites/background/LANE3.png");
+        lane_texture[3] = load_texture("sprites/background/LANE4.png");
     } catch (...) {
         exterminate();
         throw;
@@ -19,16 +24,28 @@ void LaneRenderer::render_lanes(RectangleRenderer& rectangle_renderer) {
     const glm::vec4 hover_color(1.25f, 1.25f, 1.25f, 1.0f);
     const glm::vec4 select_color(1.4f, 1.2f, 0.7f, 1.0f);
     
-    for (int i = 0; i < lanes.size(); i++) {
-        const float y = LANES_Y + i * LANE_HEIGHT;
+    for (int i = 0; i < 1; i++) {
+        glm::vec4 col = normal_color;
 
-        const glm::vec4 col = (lanes[i].selected ? select_color : lanes[i].hovered ? hover_color : normal_color);
-        rectangle_renderer.draw(LANES_X, y, LANE_WIDTH, LANE_HEIGHT, texture, col);
+        if (lanes[i].selected) {
+            col = select_color;
+        } else if (lanes[i].hovered) {
+            col = hover_color;
+        }
+
+        int x = _LANES_X[i];
+        int y = _LANES_Y[i];
+
+        int width = _LANE_WIDTH[i];
+        int height = _LANE_HEIGHT[i];
+
+        rectangle_renderer.draw(x, y, width, height, lane_texture[i], col);
     }
 }
 
 
 void LaneRenderer::exterminate() {
-    glDeleteTextures(1, &texture);
+    for (int i = 0; i < 4; i++) {
+        glDeleteTextures(1, &lane_texture[i]);
+    }
 }
-

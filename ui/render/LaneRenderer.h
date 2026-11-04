@@ -1,9 +1,11 @@
 #pragma once
 #include <ui/RectangleRenderer.h>
 
+#include <vector>
+
 class LaneRenderer {
   private:
-    unsigned int texture = 0;
+    std::vector<unsigned int> lane_texture;
 
   public:
     LaneRenderer();
