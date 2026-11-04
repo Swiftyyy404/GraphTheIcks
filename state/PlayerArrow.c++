@@ -17,7 +17,7 @@ void PlayerArrow::move(float dt) {
 }
 
 bool PlayerArrow::is_out_of_bounds() const {
-    return x > LANES_X + LANE_WIDTH;
+    return x + ARROW_WIDTH > LANES_X + LANE_WIDTH;
 }
 
 Enemy* PlayerArrow::has_hit_enemy() {

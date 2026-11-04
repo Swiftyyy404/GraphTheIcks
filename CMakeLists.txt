@@ -24,6 +24,7 @@ add_executable(OpenGLStarter
     ui/render/HealthBar.c++
     ui/render/CardRenderer.c++
     ui/render/CoinRenderer.c++
+    ui/render/ArrowRenderer.c++
 
     state/Lane.c++
     state/Card.c++

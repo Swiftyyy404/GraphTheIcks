@@ -6,6 +6,7 @@
 #include <ui/render/EnemyRenderer.h>
 #include <ui/render/CardRenderer.h>
 #include <ui/render/CoinRenderer.h>
+#include <ui/render/ArrowRenderer.h>
 
 class Renderer {
   private:
@@ -16,6 +17,7 @@ class Renderer {
     EnemyRenderer enemy_renderer;
     CardRenderer card_renderer;
     CoinRenderer coin_renderer;
+    ArrowRenderer arrow_renderer;
   public:
     Renderer();
     void render();
