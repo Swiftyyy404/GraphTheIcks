@@ -92,7 +92,7 @@ void Player::attack() {
     }
 
     if (type == PlayerType::RangedPlayer) {
-        player_arrows.push_back(PlayerArrow{lane, x});
+        player_arrows.push_back(PlayerArrow{lane, x + PLAYER_WIDTH});
         return;
     }
 

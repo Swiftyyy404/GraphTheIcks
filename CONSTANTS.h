@@ -46,8 +46,6 @@
 #define PLAYER_FOOT_OFFSET 10
 #define ANIMATION_FPS 10.0f
 
-#define LANE_Y(lane) ((float)(LANES_Y + (lane) * LANE_HEIGHT))
-
 #define inf 1e6
 
 // Match the lane PNGs (including transparent padding) to the 1728x910 background.
@@ -69,3 +67,6 @@ const std::vector<float> _LANE_WIDTH = {
 const std::vector<float> _LANE_HEIGHT = {
     97 * LANE_SCALE_Y, 89 * LANE_SCALE_Y, 83 * LANE_SCALE_Y, 83 * LANE_SCALE_Y
 };
+
+
+#define LANE_Y(lane) ((float)(_LANES_Y[lane]))

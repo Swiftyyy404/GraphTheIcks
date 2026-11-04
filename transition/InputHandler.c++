@@ -4,7 +4,7 @@
 #include <CONSTANTS.h>
 
 namespace {
-    bool inside(int x, int y, int bottom_left_x, int bottom_left_y, int width, int height) {
+    bool inside(int x, int y, float bottom_left_x, float bottom_left_y, float width, float height) {
         return  
             x >= bottom_left_x 
          && x < bottom_left_x + width 
@@ -64,8 +64,8 @@ void handle_input_play() {
     /* -------         Handle mouse clicking lane -----------  */
     for (int i = 0; i < lanes.size(); i++) {
         const bool hovered = inside(mouseX, mouseY,
-                                    LANES_X, LANES_Y + i * LANE_HEIGHT,
-                                    LANE_WIDTH, LANE_HEIGHT);
+                                    _LANES_X[i], _LANES_Y[i],
+                                    _LANE_WIDTH[i], _LANE_HEIGHT[i]);
         if (hovered) lanes[i].hover();
         else lanes[i].unhover();
 

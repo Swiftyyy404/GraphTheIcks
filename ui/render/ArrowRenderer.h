@@ -1,12 +1,13 @@
 #pragma once
 
 #include <ui/RectangleRenderer.h>
+#include <ui/SpriteSheet.h>
 
 class ArrowRenderer {
   private:
-    unsigned int player_arrow_texture = 0;
-    unsigned int upper_enemy_arrow_texture = 0;
-    unsigned int lower_enemy_arrow_texture = 0;
+    SpriteSheet player_arrow;
+    SpriteSheet upper_enemy_arrow;
+    SpriteSheet lower_enemy_arrow;
 
   public:
     ArrowRenderer();
