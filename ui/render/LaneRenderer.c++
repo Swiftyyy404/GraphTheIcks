@@ -24,7 +24,7 @@ void LaneRenderer::render_lanes(RectangleRenderer& rectangle_renderer) {
     const glm::vec4 hover_color(1.25f, 1.25f, 1.25f, 1.0f);
     const glm::vec4 select_color(1.4f, 1.2f, 0.7f, 1.0f);
     
-    for (int i = 0; i < 1; i++) {
+    for (int i = 0; i < NUM_LANES; i++) {
         glm::vec4 col = normal_color;
 
         if (lanes[i].selected) {
@@ -33,11 +33,11 @@ void LaneRenderer::render_lanes(RectangleRenderer& rectangle_renderer) {
             col = hover_color;
         }
 
-        int x = _LANES_X[i];
-        int y = _LANES_Y[i];
+        float x = _LANES_X[i];
+        float y = _LANES_Y[i];
 
-        int width = _LANE_WIDTH[i];
-        int height = _LANE_HEIGHT[i];
+        float width = _LANE_WIDTH[i];
+        float height = _LANE_HEIGHT[i];
 
         rectangle_renderer.draw(x, y, width, height, lane_texture[i], col);
     }
