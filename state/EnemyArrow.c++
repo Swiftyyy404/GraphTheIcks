@@ -51,3 +51,15 @@ void EnemyArrow::hit_player() {
         player->takeDamage(ARROW_DAMAGE);
     }
 }
+
+int EnemyArrow::get_lane() const {
+    return lane;
+}
+
+float EnemyArrow::get_x() const {
+    return x;
+}
+
+ArrowType EnemyArrow::get_arrow_type() const {
+    return type;
+}

@@ -37,3 +37,11 @@ void PlayerArrow::hit_enemy() {
         enemy->takeDamage(ARROW_DAMAGE);
     }
 }
+
+int PlayerArrow::get_lane() const {
+    return lane;
+}
+
+float PlayerArrow::get_x() const {
+    return x;
+}
