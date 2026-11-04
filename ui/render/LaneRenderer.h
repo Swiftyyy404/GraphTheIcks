@@ -3,9 +3,7 @@
 
 class LaneRenderer {
   private:
-    unsigned int start_texture = 0;
-    unsigned int middle_texture = 0;
-    unsigned int end_texture = 0;
+    unsigned int texture = 0;
 
   public:
     LaneRenderer();
