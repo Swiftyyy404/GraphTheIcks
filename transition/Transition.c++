@@ -22,7 +22,7 @@ void handle_play(float dt) {
         state = WIN;
         return;
     } 
-    if (has_lost) {
+    if (has_lost()) {
         state = LOSE;
         return;
     }

@@ -9,6 +9,7 @@
 
 class Renderer {
   private:
+    unsigned int background_texture = 0;
     RectangleRenderer rectangle_renderer;
     LaneRenderer lane_renderer;
     PlayerRenderer player_renderer;
@@ -16,6 +17,7 @@ class Renderer {
     CardRenderer card_renderer;
     CoinRenderer coin_renderer;
   public:
+    Renderer();
     void render();
     void exterminate();
   };
