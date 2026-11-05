@@ -155,3 +155,24 @@ void handle_transition(float dt) {
     mouseClicked = false;
 
 }
+
+void reset_game(){
+    players.clear();
+    enemies.clear();
+    coins.clear();
+    player_arrows.clear();
+    enemy_arrows.clear();
+
+    for(auto& lane: lanes) { 
+        lane.deselect(); lane.unhover(); 
+    }
+
+    for(auto& card : cards) {
+        card.deselect();
+        card.unhover();
+    }
+
+    coin_count = 0;
+    cutscene_time = 0;
+    wave_manager.reset();
+}
