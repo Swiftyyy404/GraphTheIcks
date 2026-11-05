@@ -34,9 +34,9 @@ void Renderer::render() {
 
 void Renderer::render_menu() {
     if (state == HOME) {
-        menu_manager.drawMainMenu();
+        menu_manager.drawMainMenu(rectangle_renderer);
     } else if (state == WIN || state == LOSE) {
-        menu_manager.drawGameOver(state == WIN);
+        menu_manager.drawGameOver(rectangle_renderer, state == WIN);
     }
 }
 

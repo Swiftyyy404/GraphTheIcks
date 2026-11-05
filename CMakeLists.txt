@@ -16,6 +16,7 @@ add_executable(OpenGLStarter
     ui/RectangleRenderer.c++
     ui/TextRenderer.c++
     ui/Renderer.c++
+    ui/MenuManager.c++
     ui/texture_loader.c++
     ui/SpriteSheet.c++
 

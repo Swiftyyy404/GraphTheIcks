@@ -67,29 +67,31 @@ void MenuManager::handleClick() {
     }
 }
 
-void MenuManager::drawMainMenu() {
+void MenuManager::drawMainMenu(RectangleRenderer& renderer) {
     if (!textRenderer) return;
 
     //drawing el title
-    textRenderer->drawText(gameTitle, center_text(gameTitle, SCREEN_WIDTH, SCREEN_HEIGHT, 0), 1.0f, glm::vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    const auto titlePosition = center_text(gameTitle, SCREEN_WIDTH, SCREEN_HEIGHT, 0);
+    textRenderer->draw(renderer, gameTitle.c_str(), titlePosition.x, titlePosition.y, glm::vec4(1.0f));
 
     //drawing el buttons
     for (const auto& btn : mainMenuItems) {
         glm::vec4 color = btn.isHovered ? glm::vec4(0.8f, 0.8f, 0.8f, 1.0f) : glm::vec4(0.5f, 0.5f, 0.5f, 1.0f);
-        textRenderer->drawText(btn.text, btn.position, 0.5f, color);
+        textRenderer->draw(renderer, btn.text.c_str(), btn.position.x, btn.position.y, color);
     }
 }
 
-void MenuManager::drawGameOver(bool won) {
+void MenuManager::drawGameOver(RectangleRenderer& renderer, bool won) {
     if (!textRenderer){
         return;
     }
     glm::vec4 titleColor = won ? glm::vec4(1.0f, 0.84f, 0.0f, 1.0f) : glm::vec4(1.0f, 0.0f, 0.0f, 1.0f);
     std::string resultText = won ? "VICTORY!" : "GAME OVER";
 
-    textRenderer->drawText(resultText, center_text(resultText, SCREEN_WIDTH, SCREEN_HEIGHT, -50), 1.0f, titleColor);
+    const auto titlePosition = center_text(resultText, SCREEN_WIDTH, SCREEN_HEIGHT, -50);
+    textRenderer->draw(renderer, resultText.c_str(), titlePosition.x, titlePosition.y, titleColor);
     for (const auto& btn : gameOverItems) {
         glm::vec4 color = btn.isHovered ? glm::vec4(0.8f, 0.8f, 0.8f, 1.0f) : glm::vec4(0.5f, 0.5f, 0.5f, 1.0f);
-        textRenderer->drawText(btn.text, btn.position, 0.5f, color);
+        textRenderer->draw(renderer, btn.text.c_str(), btn.position.x, btn.position.y, color);
     }
 }
