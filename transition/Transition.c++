@@ -28,7 +28,8 @@ void handle_play(float dt) {
         state = LOSE;
         return;
     }
-
+    if(cutscene_time >= CUTSCENE_END)
+        current_time +=dt;
 
     wave_manager.update(current_time);
 
@@ -153,5 +154,27 @@ void handle_transition(float dt) {
     }
 
     mouseClicked = false;
+    escTapped = false;
+}
 
+void reset_game(){
+    players.clear();
+    enemies.clear();
+    coins.clear();
+    player_arrows.clear();
+    enemy_arrows.clear();
+
+    for(auto& lane: lanes) { 
+        lane.deselect(); lane.unhover(); 
+    }
+
+    for(auto& card : cards) {
+        card.deselect();
+        card.unhover();
+    }
+
+    coin_count = 0;
+    current_time = 0.0f;
+    cutscene_time = 0.0f;
+    wave_manager.reset();
 }

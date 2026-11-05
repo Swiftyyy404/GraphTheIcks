@@ -1,14 +1,47 @@
 #include <ui/MenuManager.h>
 #include <State.h>
+#include <CONSTANTS.h>
+#include <transition/Transition.h>
 #include <ui/TextRenderer.h>
 #include <ui/RectangleRenderer.h>
-#include <iostream>
+#include <cstdlib>
+#include <cstdio>
 
-//simple helper l text centering (conceptually)
-glm::vec2 center_text(const std::string& text, float screenWidth, float screenHeight, float offsetY = 0) {
-    //lama n settle 3la actual game name, hn use textRenderer->getTextWidth(text)
-    //bs for now we're using a reasonable estimate 3shan n center "GameTitleTBD"
-    return glm::vec2(screenWidth * 0.35f, screenHeight * 0.8f + offsetY);
+#define BUTTON_W 360.0f
+#define BUTTON_H 70.0f
+#define BUTTON_X ((SCREEN_WIDTH - BUTTON_W) / 2.0f)
+#define CAP_HEIGHT 22.0f // height of capital letters at 32px font
+
+static MenuButton make_button(const char* text, float y, std::function<void()> onClick) {
+    return MenuButton{text, {BUTTON_X, y}, {BUTTON_W, BUTTON_H}, false, onClick};
+}
+
+static void draw_centered(TextRenderer& text, RectangleRenderer& r, const char* s, float y, glm::vec4 color = glm::vec4(1.0f)) {
+    float x = (SCREEN_WIDTH - text.measureWidth(s)) / 2.0f;
+    text.draw(r, s, x, y, color);
+}
+
+static void draw_button(TextRenderer& text, RectangleRenderer& r, const MenuButton& b) {
+    glm::vec4 border = b.isHovered ? glm::vec4(1.0f) : glm::vec4(0.6f, 0.6f, 0.6f, 1.0f);
+    glm::vec4 fill = b.isHovered ? glm::vec4(0.25f, 0.45f, 0.8f, 1.0f) : glm::vec4(0.12f, 0.15f, 0.25f, 0.9f);
+
+    r.draw(b.position.x - 3, b.position.y - 3, b.size.x + 6, b.size.y + 6, 0, border);
+    r.draw(b.position.x, b.position.y, b.size.x, b.size.y, 0, fill);
+
+    float x = b.position.x + (b.size.x - text.measureWidth(b.text.c_str())) / 2.0f;
+    float y = b.position.y + (b.size.y - CAP_HEIGHT) / 2.0f;
+    text.draw(r, b.text.c_str(), x, y);
+}
+
+static void restart() {
+    reset_game();
+    cutscene_time = CUTSCENE_HANDOFF; // skip cutscene, only fade + cards slide
+    state = PLAY;
+}
+
+static void go_home() {
+    reset_game();
+    state = HOME;
 }
 
 MenuManager::MenuManager(TextRenderer* tr) : textRenderer(tr) {
@@ -16,53 +49,46 @@ MenuManager::MenuManager(TextRenderer* tr) : textRenderer(tr) {
 }
 
 void MenuManager::reset() {
-    mainMenuItems.clear();
+    mainMenuItems = {
+        make_button("START GAME", 450, [] { reset_game(); state = CUTSCENE; }),
+        make_button("EXIT", 350, [] { exit(0); }),
+    };
 
-    //3shan n start game (button)
-    mainMenuItems.push_back({
-        "START GAME",
-        glm::vec2(400, 350),
-        glm::vec2(200, 50),
-        false,
-        []() { state = PLAY; }
-    });
+    gameOverItems = {
+        make_button("PLAY AGAIN", 420, restart),
+        make_button("MAIN MENU", 320, go_home),
+    };
 
-    //dah exit button
-    mainMenuItems.push_back({
-        "EXIT",
-        glm::vec2(400, 280),
-        glm::vec2(200, 50),
-        false,
-        []() { exit(0); }
-    });
+    pauseItems = {
+        make_button("RESUME", 480, [] { state = PLAY; }),
+        make_button("RESTART", 380, restart),
+        make_button("MAIN MENU", 280, go_home),
+    };
+}
 
-    gameOverItems.clear();
-    gameOverItems.push_back({
-        "TRY AGAIN",
-        glm::vec2(400, 350),
-        glm::vec2(200, 50),
-        false,
-        []() { state = HOME; }
-    });
+std::vector<MenuButton>* MenuManager::current_buttons() {
+    if (state == HOME) return &mainMenuItems;
+    if (state == PAUSE) return &pauseItems;
+    if (state == WIN || state == LOSE) return &gameOverItems;
+    return nullptr;
 }
 
 void MenuManager::update(glm::vec2 mousePos) {
-    //updating el hover states
-    if (state == HOME) {
-        for (auto& btn : mainMenuItems) btn.checkHover(mousePos);
-    } else if (state == WIN || state == LOSE) {
-        for (auto& btn : gameOverItems) btn.checkHover(mousePos);
-    }
+    auto* buttons = current_buttons();
+    if (!buttons) return;
+
+    for (auto& b : *buttons)
+        b.checkHover(mousePos);
 }
 
 void MenuManager::handleClick() {
-    if (state == HOME) {
-        for (auto& btn : mainMenuItems) {
-            if (btn.isHovered) btn.onClick();
-        }
-    } else if (state == WIN || state == LOSE) {
-        for (auto& btn : gameOverItems) {
-            if (btn.isHovered) btn.onClick();
+    auto* buttons = current_buttons();
+    if (!buttons) return;
+
+    for (auto& b : *buttons) {
+        if (b.isHovered) {
+            b.onClick();
+            return;
         }
     }
 }
@@ -70,28 +96,40 @@ void MenuManager::handleClick() {
 void MenuManager::drawMainMenu(RectangleRenderer& renderer) {
     if (!textRenderer) return;
 
-    //drawing el title
-    const auto titlePosition = center_text(gameTitle, SCREEN_WIDTH, SCREEN_HEIGHT, 0);
-    textRenderer->draw(renderer, gameTitle.c_str(), titlePosition.x, titlePosition.y, glm::vec4(1.0f));
+    renderer.draw(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT, 0, glm::vec4(0, 0, 0, 0.35f));
+    draw_centered(*textRenderer, renderer, gameTitle.c_str(), 700);
 
-    //drawing el buttons
-    for (const auto& btn : mainMenuItems) {
-        glm::vec4 color = btn.isHovered ? glm::vec4(0.8f, 0.8f, 0.8f, 1.0f) : glm::vec4(0.5f, 0.5f, 0.5f, 1.0f);
-        textRenderer->draw(renderer, btn.text.c_str(), btn.position.x, btn.position.y, color);
-    }
+    for (auto& b : mainMenuItems)
+        draw_button(*textRenderer, renderer, b);
 }
 
 void MenuManager::drawGameOver(RectangleRenderer& renderer, bool won) {
-    if (!textRenderer){
+    if (!textRenderer) 
         return;
-    }
-    glm::vec4 titleColor = won ? glm::vec4(1.0f, 0.84f, 0.0f, 1.0f) : glm::vec4(1.0f, 0.0f, 0.0f, 1.0f);
-    std::string resultText = won ? "VICTORY!" : "GAME OVER";
 
-    const auto titlePosition = center_text(resultText, SCREEN_WIDTH, SCREEN_HEIGHT, -50);
-    textRenderer->draw(renderer, resultText.c_str(), titlePosition.x, titlePosition.y, titleColor);
-    for (const auto& btn : gameOverItems) {
-        glm::vec4 color = btn.isHovered ? glm::vec4(0.8f, 0.8f, 0.8f, 1.0f) : glm::vec4(0.5f, 0.5f, 0.5f, 1.0f);
-        textRenderer->draw(renderer, btn.text.c_str(), btn.position.x, btn.position.y, color);
-    }
+    renderer.draw(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT, 0, glm::vec4(0, 0, 0, 0.6f));
+
+    if (won) 
+        draw_centered(*textRenderer, renderer, "VICTORY!", 600, glm::vec4(1.0f, 0.84f, 0.0f, 1.0f));
+    else     
+        draw_centered(*textRenderer, renderer, "GAME OVER", 600, glm::vec4(1.0f, 0.2f, 0.2f, 1.0f));
+
+    for (auto& b : gameOverItems)
+        draw_button(*textRenderer, renderer, b);
+}
+
+void MenuManager::drawPause(RectangleRenderer& renderer) {
+    if (!textRenderer) 
+        return;
+
+    renderer.draw(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT, 0, glm::vec4(0, 0, 0, 0.55f));
+    draw_centered(*textRenderer, renderer, "PAUSED", 680);
+
+    int secs = (int)current_time;
+    char info[64];
+    snprintf(info, sizeof(info), "TIME %02d:%02d   WAVE %d/%d", secs / 60, secs % 60, wave_manager.get_current_wave(), NUM_WAVES);
+    draw_centered(*textRenderer, renderer, info, 610, glm::vec4(0.8f, 0.8f, 0.8f, 1.0f));
+
+    for (auto& b : pauseItems)
+        draw_button(*textRenderer, renderer, b);
 }

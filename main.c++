@@ -49,9 +49,9 @@ int main() {
 
     while (!glfwWindowShouldClose(window)) {
         glfwPollEvents();
-        current_time = glfwGetTime();
-        float dt = static_cast<float>(current_time - previous_time);
-        previous_time = current_time;
+        double now = glfwGetTime();
+        float dt = static_cast<float>(now - previous_time);
+        previous_time = now;
         handle_transition(dt);
 
         int framebufferWidth, framebufferHeight;
@@ -63,7 +63,7 @@ int main() {
         renderer.render();
         glfwSwapBuffers(window);
     }
-    
+
     renderer.exterminate();
     glfwDestroyWindow(window);
     glfwTerminate();

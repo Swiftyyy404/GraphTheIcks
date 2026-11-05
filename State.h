@@ -33,7 +33,7 @@ inline std::vector<EnemyArrow> enemy_arrows;
 inline std::vector<Lane> lanes;
 inline std::vector<Card> cards;
 
-inline GameState state = CUTSCENE; // todo: make it so that it starts at main menu
+inline GameState state = HOME;
 
 inline bool defense_selected;
 inline bool ranged_selected;

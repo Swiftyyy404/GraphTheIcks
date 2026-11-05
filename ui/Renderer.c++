@@ -18,7 +18,7 @@ void Renderer::render() {
     cloud_renderer.render_clouds(rectangle_renderer);
     base_renderer.render_bases(rectangle_renderer);
 
-    if (state == PLAY || state == PAUSE) {
+    if (state == PLAY || state == PAUSE || state == WIN || state == LOSE) {
         lane_renderer.render_lanes(rectangle_renderer);
         coin_renderer.render_coins(rectangle_renderer);
         player_renderer.render_players(rectangle_renderer);
@@ -36,11 +36,12 @@ void Renderer::render() {
 }
 
 void Renderer::render_menu() {
-    if (state == HOME) {
+    if (state == HOME)
         menu_manager.drawMainMenu(rectangle_renderer);
-    } else if (state == WIN || state == LOSE) {
+    else if (state == PAUSE)
+        menu_manager.drawPause(rectangle_renderer);
+    else if (state == WIN || state == LOSE)
         menu_manager.drawGameOver(rectangle_renderer, state == WIN);
-    }
 }
 
 void Renderer::exterminate() {
