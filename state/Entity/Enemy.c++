@@ -54,7 +54,9 @@ void Enemy::updateAttackCooldown(float dt) {
 void Enemy::resetAttackCooldown() {
     static std::mt19937 rng{std::random_device{}()};
     std::uniform_real_distribution<float> jitter(-ENEMY_ATTACK_JITTER, ENEMY_ATTACK_JITTER);
-    attackCooldown = ATTACK_INTERVAL + jitter(rng);
+
+    float base = (type == EnemyType::MeleeEnemy) ? ATTACK_INTERVAL : ENEMY_ATTACK_INTERVAL;
+    attackCooldown = base + jitter(rng);
 }
 
 bool Enemy::canAttack() {
