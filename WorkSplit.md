@@ -1,6 +1,6 @@
-Alaa: Cutscene & Pause screen
+Alaa: Cutscene
 Baron: Coin Cards & Background
-Jana: Arrows (Ranged Player, Upper Enemy, Lower Enemy)
+Jana: Arrows (Ranged Player, Upper Enemy, Lower Enemy) & Pause screen
 Judy: Menu Screen & Win/Lose
 
 
