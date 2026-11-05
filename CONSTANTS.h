@@ -1,4 +1,8 @@
 #pragma once
+#include <vector>
+
+
+
 #define SCREEN_WIDTH 1900
 #define SCREEN_HEIGHT 1000
 
@@ -11,16 +15,16 @@
 #define NUM_WAVES 3
 #define NUM_LANES 4
 
-#define LANE_WIDTH 1600
+#define LANE_WIDTH 1000
 #define LANE_HEIGHT 100
 
 #define LANES_X ((SCREEN_WIDTH - LANE_WIDTH) / 2.)
-#define LANES_Y ((SCREEN_HEIGHT - NUM_LANES * LANE_HEIGHT) / 2.)
+#define LANES_Y ((SCREEN_HEIGHT - NUM_LANES * LANE_HEIGHT) / 4.5)
 
 #define CARD_WIDTH 170
 #define CARD_HEIGHT 200
 #define CARD_GAP 10
-#define CARD_X ((SCREEN_WIDTH - (3 * CARD_WIDTH + 2 * CARD_GAP)) / 2)
+#define CARD_X 100
 #define CARD_Y 750
 
 #define PLAYER_WIDTH 50
@@ -29,7 +33,7 @@
 #define COIN_WIDTH 30
 #define ARROW_WIDTH 30
 #define ARROW_DAMAGE 1
-#define ATTACK_INTERVAL 0.5f
+#define ATTACK_INTERVAL 1.0f
 //meele double speed.
 
 #define BASE_X LANES_X
@@ -42,6 +46,27 @@
 #define PLAYER_FOOT_OFFSET 10
 #define ANIMATION_FPS 10.0f
 
-#define LANE_Y(lane) ((float)(LANES_Y + (lane) * LANE_HEIGHT))
-
 #define inf 1e6
+
+// Match the lane PNGs (including transparent padding) to the 1728x910 background.
+// Keep fractional screen coordinates so both textures use the same pixel scale.
+constexpr float LANE_SCALE_X = SCREEN_WIDTH / 1728.0f;
+constexpr float LANE_SCALE_Y = SCREEN_HEIGHT / 910.0f;
+
+const std::vector<float> _LANES_X = {
+    337 * LANE_SCALE_X, 355 * LANE_SCALE_X, 368 * LANE_SCALE_X, 379 * LANE_SCALE_X
+};
+// Bottom-left Y = background height - PNG top - PNG height; bottom lane first.
+const std::vector<float> _LANES_Y = {
+    55 * LANE_SCALE_Y, 159 * LANE_SCALE_Y, 255 * LANE_SCALE_Y, 339 * LANE_SCALE_Y
+};
+
+const std::vector<float> _LANE_WIDTH = {
+    1038 * LANE_SCALE_X, 1000 * LANE_SCALE_X, 962 * LANE_SCALE_X, 961 * LANE_SCALE_X
+};
+const std::vector<float> _LANE_HEIGHT = {
+    97 * LANE_SCALE_Y, 89 * LANE_SCALE_Y, 83 * LANE_SCALE_Y, 83 * LANE_SCALE_Y
+};
+
+
+#define LANE_Y(lane) ((float)(_LANES_Y[lane]))

@@ -7,9 +7,11 @@
 #include <ui/render/CardRenderer.h>
 #include <ui/render/CoinRenderer.h>
 #include <ui/TextRenderer.h>
+#include <ui/render/ArrowRenderer.h>
 
 class Renderer {
   private:
+    unsigned int background_texture = 0;
     RectangleRenderer rectangle_renderer;
     LaneRenderer lane_renderer;
     PlayerRenderer player_renderer;
@@ -18,7 +20,9 @@ class Renderer {
     CoinRenderer coin_renderer;
     TextRenderer text_regular{"fonts/PixelifySans-Regular.ttf", 32.0f};
     TextRenderer text_bold{"fonts/PixelifySans-Bold.ttf", 32.0f};
+    ArrowRenderer arrow_renderer;
   public:
+    Renderer();
     void render();
     void exterminate();
   };
