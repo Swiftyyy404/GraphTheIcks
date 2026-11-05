@@ -18,8 +18,6 @@ namespace {
 };
 
 int mouseX = 0, mouseY = 0;
-bool mousePressed = false;
-bool keyESCPressed = false;
 
 bool mouseClicked = false;
 bool jumpTapped = false;

@@ -2,8 +2,6 @@
 #include <State.h>
 #include <CONSTANTS.h>
 #include <transition/Transition.h>
-#include <ui/TextRenderer.h>
-#include <ui/RectangleRenderer.h>
 #include <cstdlib>
 #include <cstdio>
 
