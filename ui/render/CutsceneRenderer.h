@@ -3,12 +3,12 @@
 #include <ui/SpriteSheet.h>
 #include <ui/TextRenderer.h>
 
-// a sprite sheet + where the character "stands" inside each frame (source pixels, bottom-left origin)
+
 struct CutsceneSprite {
     SpriteSheet sheet;
-    float ref_height = 1; // source pixels that should map to the requested on-screen height
-    float anchor_x = 0;   // x inside a frame that is placed at the requested x
-    float ground_y = 0;   // y inside a frame that is placed at the requested y (the feet)
+    float ref_height = 1; // height in .png
+    float anchor_x = 0;   // middle of character in x dimension
+    float ground_y = 0;   // offset between feet and bottom of .png
 };
 
 class CutsceneRenderer {
