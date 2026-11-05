@@ -34,4 +34,5 @@ class MenuManager {
         void drawMainMenu();
         void drawGameOver(bool won);
         void reset();
+        void set_text_renderer(TextRenderer* tr) { textRenderer = tr; }
 };

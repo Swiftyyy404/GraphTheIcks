@@ -38,6 +38,9 @@ void Renderer::exterminate() {
     enemy_renderer.exterminate();
     card_renderer.exterminate();
     coin_renderer.exterminate();
+
+    menu_manager.set_text_renderer(nullptr);
+
     text_regular.exterminate();
     text_bold.exterminate();
     arrow_renderer.exterminate();

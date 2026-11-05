@@ -65,6 +65,8 @@ void assign_input() {
 
 
 void handle_input_play() {
+    if (state != PLAY) return;
+
     /* -------         Handle mouse clicking lane -----------  */
     for (int i = 0; i < lanes.size(); i++) {
         const bool hovered = inside(mouseX, mouseY,
@@ -74,7 +76,7 @@ void handle_input_play() {
         else lanes[i].unhover();
 
         if (hovered && mouseClicked) {
-            bool ok = 0;
+            bool playerPlaced = false;
 
             for (int j = 0; j < cards.size() && j < 3; j++) {
                 if (cards[j].selected) {
@@ -84,22 +86,19 @@ void handle_input_play() {
                                       j == 1 ? PlayerType::RangedPlayer:
                                       PlayerType::DefensePlayer);
                     float x = (type == PlayerType::DefensePlayer ? mouseX : BASE_X);
-                    
-                    players.push_back(Player{type, i, x});
-                    ok = 1;
 
+                    players.push_back(Player{type, i, x});
+                    playerPlaced = true;
                     break;
                 }
-            }   
-
-            if (ok) {
-                break;
             }
-        }
 
-        if (hovered && mouseClicked) {
+            if (playerPlaced) {
+                // If we just placed a player, don't toggle lane selection
+                continue;
+            }
+
             const bool select = !lanes[i].selected;
-
             if (select) lanes[i].select();
             else lanes[i].deselect();
         }
@@ -159,6 +158,7 @@ void handle_input_win() {
         global_menu_manager->update({(float)mouseX, (float)mouseY});
         if (mouseClicked) {
             global_menu_manager->handleClick();
+            mouseClicked = false;
         }
     }
 }
@@ -168,6 +168,7 @@ void handle_input_lose() {
         global_menu_manager->update({(float)mouseX, (float)mouseY});
         if (mouseClicked) {
             global_menu_manager->handleClick();
+            mouseClicked = false;
         }
     }
 }
@@ -177,6 +178,7 @@ void handle_input_home() {
         global_menu_manager->update({(float)mouseX, (float)mouseY});
         if (mouseClicked) {
             global_menu_manager->handleClick();
+            mouseClicked = false;
         }
     }
 }
