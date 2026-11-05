@@ -2,14 +2,18 @@
 #include <State.h>
 #include <GLFW/glfw3.h>
 #include <CONSTANTS.h>
+#include <ui/MenuManager.h>
+
+//global menumanager pointer, 2 be assigned by Renderer or Main
+extern MenuManager* global_menu_manager;
 
 namespace {
     bool inside(int x, int y, float bottom_left_x, float bottom_left_y, float width, float height) {
-        return  
-            x >= bottom_left_x 
-         && x < bottom_left_x + width 
-         && y >= bottom_left_y 
-         && y < bottom_left_y + height; 
+        return
+            x >= bottom_left_x
+         && x < bottom_left_x + width
+         && y >= bottom_left_y
+         && y < bottom_left_y + height;
     }
 };
 
@@ -151,13 +155,28 @@ void handle_input_pause() {
 }
 
 void handle_input_win() {
-
+    if (global_menu_manager) {
+        global_menu_manager->update({(float)mouseX, (float)mouseY});
+        if (mouseClicked) {
+            global_menu_manager->handleClick();
+        }
+    }
 }
 
 void handle_input_lose() {
-
+    if (global_menu_manager) {
+        global_menu_manager->update({(float)mouseX, (float)mouseY});
+        if (mouseClicked) {
+            global_menu_manager->handleClick();
+        }
+    }
 }
 
 void handle_input_home() {
-
+    if (global_menu_manager) {
+        global_menu_manager->update({(float)mouseX, (float)mouseY});
+        if (mouseClicked) {
+            global_menu_manager->handleClick();
+        }
+    }
 }

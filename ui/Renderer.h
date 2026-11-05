@@ -8,6 +8,7 @@
 #include <ui/render/CoinRenderer.h>
 #include <ui/TextRenderer.h>
 #include <ui/render/ArrowRenderer.h>
+#include <ui/MenuManager.h>
 
 class Renderer {
   private:
@@ -21,8 +22,10 @@ class Renderer {
     TextRenderer text_regular{"fonts/PixelifySans-Regular.ttf", 32.0f};
     TextRenderer text_bold{"fonts/PixelifySans-Bold.ttf", 32.0f};
     ArrowRenderer arrow_renderer;
+    MenuManager menu_manager{&text_regular};
   public:
     Renderer();
     void render();
+    void render_menu();
     void exterminate();
   };
