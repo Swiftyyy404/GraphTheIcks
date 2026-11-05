@@ -102,6 +102,18 @@ void handle_input_play() {
                                       PlayerType::DefensePlayer);
                     float x = (type == PlayerType::DefensePlayer ? mouseX : BASE_X);
 
+                    if (type == PlayerType::DefensePlayer) {
+                        bool hasAttacker = false;
+                        for (const auto &p : players)
+                            if (p.lane == i && p.isAlive() && p.getPlayerType() != PlayerType::DefensePlayer)
+                                hasAttacker = true;
+
+                        if (!hasAttacker) {
+                            playerPlaced = true;
+                            break;
+                        }
+                    }
+
                     players.push_back(Player{type, i, x});
                     playerPlaced = true;
                     break;
