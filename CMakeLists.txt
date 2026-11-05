@@ -14,6 +14,7 @@ add_executable(OpenGLStarter
     main.c++
 
     ui/RectangleRenderer.c++
+    ui/TextRenderer.c++
     ui/Renderer.c++
     ui/texture_loader.c++
     ui/SpriteSheet.c++
@@ -52,4 +53,7 @@ add_custom_command(TARGET OpenGLStarter POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory
         "${CMAKE_CURRENT_SOURCE_DIR}/sprites"
         "$<TARGET_FILE_DIR:OpenGLStarter>/sprites"
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        "${CMAKE_CURRENT_SOURCE_DIR}/fonts"
+        "$<TARGET_FILE_DIR:OpenGLStarter>/fonts"
 )

@@ -13,6 +13,9 @@ void Renderer::exterminate() {
     rectangle_renderer.exterminate();
     lane_renderer.exterminate();
     player_renderer.exterminate();
+    enemy_renderer.exterminate();
     card_renderer.exterminate();
     coin_renderer.exterminate();
+    text_regular.exterminate();
+    text_bold.exterminate();
 }
