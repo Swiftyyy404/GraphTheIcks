@@ -7,6 +7,7 @@ extern GLFWwindow* window;
 // Polled every frame
 extern int mouseX;
 extern int mouseY;
+extern bool mousePressed;
 
 // Set by the callback, consumed by handle_input()
 extern bool mouseClicked;
