@@ -63,6 +63,9 @@
 
 #define CHARACTER_WIDTH 50
 #define COIN_WIDTH 30
+// Coin drawing offsets from its X position and lane Y (independent of player padding).
+#define COIN_X_OFFSET 0.0f
+#define COIN_Y_OFFSET 10.0f
 #define ARROW_WIDTH 30
 #define ARROW_DAMAGE 1
 // Players and melee enemies use ATTACK_INTERVAL; ranged enemies use ENEMY_ATTACK_INTERVAL.
