@@ -34,6 +34,7 @@
 #define ARROW_WIDTH 30
 #define ARROW_DAMAGE 1
 #define ATTACK_INTERVAL 1.0f
+#define ENEMY_ATTACK_JITTER 0.5f
 //meele double speed.
 
 #define BASE_X LANES_X

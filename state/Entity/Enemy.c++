@@ -3,6 +3,7 @@
 #include "state/EnemyArrow.h"
 #include <algorithm>
 #include <cassert>
+#include <random>
 
 Enemy::Enemy(EnemyType _type, int _lane) {
     type = _type;
@@ -51,7 +52,9 @@ void Enemy::updateAttackCooldown(float dt) {
 }
 
 void Enemy::resetAttackCooldown() {
-    attackCooldown = ATTACK_INTERVAL;
+    static std::mt19937 rng{std::random_device{}()};
+    std::uniform_real_distribution<float> jitter(-ENEMY_ATTACK_JITTER, ENEMY_ATTACK_JITTER);
+    attackCooldown = ATTACK_INTERVAL + jitter(rng);
 }
 
 bool Enemy::canAttack() {
@@ -62,7 +65,11 @@ bool Enemy::canAttack() {
         return false;
     }
     if (type == EnemyType::UpperRangedEnemy || type == EnemyType::LowerRangedEnemy) {
-        return true;
+        for (const auto& p : players){
+            if(p.isAlive() && p.lane == lane && p.x < x)
+                return true;
+        }
+        return false;
     }
 
     for (const auto& p : players) {

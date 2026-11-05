@@ -68,7 +68,11 @@ bool Player::canAttack() {
         return false;
     }
     if (type == PlayerType::RangedPlayer) {
-        return true;
+        for(const auto& e: enemies){
+            if(e.isAlive() && e.lane == lane && e.x > x)
+                return true;
+        }
+        return false;
     }
     if (type == PlayerType::DefensePlayer) {
         return false;
