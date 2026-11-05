@@ -18,9 +18,10 @@ static const glm::vec2 ICE_KING_START = {2080, 790};
 static const glm::vec2 ICE_KING_LAND = {1180, 300};
 static const glm::vec2 GUNTER_START = {2000, 330};
 static const glm::vec2 GUNTER_SPOT = {1370, 330};
-static const glm::vec2 CAVE = {1700, 235};
-static const glm::vec2 BOLT_TARGET = {FINN_FORWARD.x + 55, FINN_FORWARD.y};
-static const glm::vec2 ICE_KING_HAND = {-116, 87}; // (frame 2 of the attack sheet)
+static const glm::vec2 CAVE = {1565 * LANE_SCALE_X, (910 - 755) * LANE_SCALE_Y};
+static const glm::vec2 BOLT_TARGET = {FINN_FORWARD.x, FINN_FORWARD.y + 35};
+// Hand in frame 2, measured from the top-left of its 512 x 460 cell.
+static const glm::vec2 ICE_KING_HAND_PIXEL = {90, 220};
 static const glm::vec2 ICE_KING_HEAD = {-10, 175};
 
 static const float FINN_HEIGHT = 120;
@@ -32,10 +33,16 @@ static const float BOLT_HIT_HEIGHT = 150;
 
 static const float TOP_BAR = 50;
 static const float BOTTOM_BAR = 130;
-static const float JUMP_TIME = 0.8f;
+static const float JUMP_TIME = JUMP_DURATION;
 
+static const float CAST_START = 12.0f;
 static const float BOLT_FIRE = 12.4f;
-static const float BOLT_IMPACT = 12.75f;
+static const float BOLT_IMPACT = 12.85f;
+static const float DODGE_START = BOLT_FIRE + 0.05f;
+static const float DODGE_END = DODGE_START + JUMP_TIME;
+static const float CAST_END = BOLT_IMPACT + 0.35f;
+static const float PENGUINS_START = 13.6f;
+static const float RALLY_START = 15.1f;
 
 // color of text
 static const glm::vec4 WHITE(1.0f);
@@ -104,6 +111,13 @@ static float bump(float t, float a, float b) {
 // gets point p% from a and b
 static glm::vec2 lerp(glm::vec2 a, glm::vec2 b, float p) {
     return a + (b - a) * p;
+}
+
+static glm::vec2 jump_feet(glm::vec2 from, glm::vec2 to, float age) {
+    float p = progress(age, 0, JUMP_TIME);
+    glm::vec2 feet = lerp(from, to, ease_in_out_sine(p));
+    feet.y += 65 * std::sin(PI * p);
+    return feet;
 }
 
 // keeps v inside (lo, hi) by wrapping around
@@ -197,13 +211,15 @@ CutsceneRenderer::CutsceneRenderer() {
         flag_texture = load_texture("sprites/cutscene/FLAG.png");
 
         // numbers are in pixels of the png: (frames, height of the character, x of the character, y of the feet)
-        load(finn_jump, "sprites/fin/FIN_JUMPING.png", 8, 294, 157, 138);
-        load(finn_attack, "sprites/fin/FIN_ATTACKING.png", 7, 86, 70, 0);
-        load(ice_king_fly, "sprites/ice-king/ICE_KING_WALKING.png", 6, 335, 186, 182);
-        load(ice_king_attack, "sprites/ice-king/ICE_KING_ATTACK.png", 4, 383, 285, 134);
-        load(penguin_walk, "sprites/gunter/GUNTER_WALKING.png", 8, 294, 130, 200);
-        load(ice_bolt, "sprites/projectile/SNOW.png", 2, 380, 135, 331);              // x,y = the tip
-        load(ice_bolt_hit, "sprites/projectile/SNOW_EXPLOSION.png", 2, 506, 640, 360); // x,y = the middle
+        // Visible body heights and feet anchors, not the padded cell dimensions.
+        // Finn's attack height excludes the raised sword so his body keeps its size.
+        load(finn_jump, "sprites/fin/FIN_JUMPING.png", 8, 505, 320, 42);
+        load(finn_attack, "sprites/fin/FIN_ATTACKING.png", 7, 86, 100, 38);
+        load(ice_king_fly, "sprites/ice-king/ICE_KING_WALKING.png", 6, 88, 110, 42);
+        load(ice_king_attack, "sprites/ice-king/ICE_KING_ATTACK.png", 4, 355, 250, 46);
+        load(penguin_walk, "sprites/gunter/GUNTER_WALKING.png", 8, 326, 135, 198);
+        load(ice_bolt, "sprites/projectile/SNOW.png", 2, 678, 21, 340);              // tip
+        load(ice_bolt_hit, "sprites/projectile/SNOW_EXPLOSION.png", 2, 664, 550, 355); // centre
     } catch (...) {
         exterminate();
         throw;
@@ -265,7 +281,7 @@ void CutsceneRenderer::draw_characters(RectangleRenderer &rr, float t) {
     else if (t < 1.1f) {
         // hops down
         finn.frame = oneshot_frame(t - 0.3f, JUMP_TIME, 8);
-        finn.feet = lerp(DOOR, FINN_HOME, ease_in_out_sine(progress(t, 0.3f, 1.1f)));
+        finn.feet = jump_feet(DOOR, FINN_HOME, t - 0.3f);
     }
     else if (t < 9.0f) {
         // stretches, then jumps a little when the ice king shows up
@@ -276,29 +292,31 @@ void CutsceneRenderer::draw_characters(RectangleRenderer &rr, float t) {
     else if (t < 9.8f) {
         // jumps forward
         finn.frame = oneshot_frame(t - 9.0f, JUMP_TIME, 8);
-        finn.feet = lerp(FINN_HOME, FINN_FORWARD, ease_in_out_sine(progress(t, 9.0f, 9.8f)));
+        finn.feet = jump_feet(FINN_HOME, FINN_FORWARD, t - 9.0f);
     }
-    else if (t < 12.8f) {
+    else if (t < DODGE_START) {
         // sword out
         finn.sprite = &finn_attack;
-        finn.frame = oneshot_frame(t - 9.8f, 0.5f, 4);
+        // Draw the sword, then hold it ready instead of freezing mid-slash.
+        finn.frame = oneshot_frame(t - 9.8f, ATTACK_ANIM_DURATION, finn_attack.sheet.frameCount);
         finn.feet = FINN_FORWARD;
         finn.stretch.y = breathe;
     }
-    else if (t < 13.6f) {
+    else if (t < DODGE_END) {
         // jumps back from the ice bolt
-        finn.frame = oneshot_frame(t - 12.8f, JUMP_TIME, 8);
-        finn.feet = lerp(FINN_FORWARD, FINN_HOME, ease_out_cubic(progress(t, 12.8f, 13.6f)));
+        finn.frame = oneshot_frame(t - DODGE_START, JUMP_TIME, finn_jump.sheet.frameCount);
+        finn.feet = jump_feet(FINN_FORWARD, FINN_HOME, t - DODGE_START);
     }
-    else if (t < 15.0f) {
+    else if (t < RALLY_START) {
         finn.stretch.y = breathe;
     }
-    else if (t < 15.8f) {
-        finn.frame = oneshot_frame(t - 15.0f, JUMP_TIME, 8);
+    else if (t < RALLY_START + JUMP_TIME) {
+        finn.frame = oneshot_frame(t - RALLY_START, JUMP_TIME, finn_jump.sheet.frameCount);
+        finn.feet = jump_feet(FINN_HOME, FINN_HOME, t - RALLY_START);
     }
     else {
         // sword up (the fist pump)
-        float s = bump(t, 15.8f, 16.1f);
+        float s = bump(t, RALLY_START + JUMP_TIME, RALLY_START + JUMP_TIME + 0.3f);
         finn.sprite = &finn_attack;
         finn.frame = 1;
         finn.stretch = glm::vec2(1 + 0.08f * s);
@@ -321,18 +339,17 @@ void CutsceneRenderer::draw_characters(RectangleRenderer &rr, float t) {
             king.frame = looping_frame(t, 6.0f, 6);
         }
         else if (t < 9.0f) {
-            // wiggling his fingers
-            king.sprite = &ice_king_attack;
-            king.frame = looping_frame(t, 8.0f, 2);
+            // Stay in the flying pose while talking; reserve casting for the threat.
+            king.frame = looping_frame(t, 6.0f, ice_king_fly.sheet.frameCount);
         }
-        else if (t >= 12.0f && t < 13.1f) {
+        else if (t >= CAST_START && t < CAST_END) {
             // shooting the ice bolt
             king.sprite = &ice_king_attack;
-            if (t < 12.2f)
+            if (t < CAST_START + 0.2f)
                 king.frame = 0;
-            else if (t < 12.35f)
+            else if (t < BOLT_FIRE)
                 king.frame = 1;
-            else if (t < 12.75f)
+            else if (t < BOLT_IMPACT)
                 king.frame = 2;
             else
                 king.frame = 3;
@@ -360,11 +377,12 @@ void CutsceneRenderer::draw_characters(RectangleRenderer &rr, float t) {
     // penguins coming out of the cave into the lanes
     int lanes[6] = {1, 2, 3, 2, 1, 3};
     for (int i = 0; i < 6; i++) {
-        float age = t - (12.9f + 0.35f * i);
+        float age = t - (PENGUINS_START + 0.35f * i);
         if (age < 0)
             continue;
 
-        glm::vec2 lane_start = {CAVE.x - 90, LANE_Y(lanes[i]) + 18};
+        glm::vec2 lane_start = {_LANES_X[lanes[i]] + _LANE_WIDTH[lanes[i]] - 30,
+                               LANE_Y(lanes[i]) + 18};
         Actor p{&penguin_walk, looping_frame(age + i * 0.13f, 12.0f, 8), {}, LANE_PENGUIN_HEIGHT};
         p.feet = lerp(CAVE, lane_start, ease_in_out_sine(progress(age, 0, 0.7f)));
         p.feet.x -= 85 * std::max(0.0f, age - 0.7f);
@@ -421,7 +439,10 @@ void CutsceneRenderer::draw_effects(RectangleRenderer &rr, float t) {
 
     // ice bolt flying
     if (t >= BOLT_FIRE && t < BOLT_IMPACT) {
-        glm::vec2 hand = ice_king_feet(BOLT_FIRE) + ICE_KING_HAND;
+        float scale = ICE_KING_HEIGHT / ice_king_attack.ref_height;
+        glm::vec2 hand = ice_king_feet(BOLT_FIRE) + scale * glm::vec2(
+            ICE_KING_HAND_PIXEL.x - ice_king_attack.anchor_x,
+            ice_king_attack.sheet.height - ICE_KING_HAND_PIXEL.y - ice_king_attack.ground_y);
         float p = progress(t, BOLT_FIRE, BOLT_IMPACT);
         Actor bolt{&ice_bolt, looping_frame(t, 12.0f, 2), lerp(hand, BOLT_TARGET, p), BOLT_HEIGHT};
         bolt.feet.y += 30 * std::sin(PI * p);
@@ -432,7 +453,7 @@ void CutsceneRenderer::draw_effects(RectangleRenderer &rr, float t) {
     if (t >= BOLT_IMPACT && t < BOLT_IMPACT + 0.45f) {
         float age = t - BOLT_IMPACT;
         int frame = age < 0.2f ? 0 : 1;
-        Actor hit{&ice_bolt_hit, frame, BOLT_TARGET + glm::vec2(0, 25), BOLT_HIT_HEIGHT};
+        Actor hit{&ice_bolt_hit, frame, BOLT_TARGET, BOLT_HIT_HEIGHT};
         hit.tint.a = 1 - smooth(age, 0.3f, 0.45f);
         draw_actor(rr, hit);
     }
