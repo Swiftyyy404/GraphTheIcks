@@ -31,8 +31,8 @@ class MenuManager {
         MenuManager(TextRenderer* tr);
         void update(glm::vec2 mousePos);
         void handleClick();
-        void drawMainMenu();
-        void drawGameOver(bool won);
+        void drawMainMenu(RectangleRenderer& renderer);
+        void drawGameOver(RectangleRenderer& renderer, bool won);
         void reset();
         void set_text_renderer(TextRenderer* tr) { textRenderer = tr; }
 };

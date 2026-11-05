@@ -11,6 +11,8 @@
 #include <ui/render/CutsceneRenderer.h>
 #include <ui/MenuManager.h>
 
+#include <State.h>
+
 class Renderer {
   private:
     unsigned int background_texture = 0;
@@ -27,6 +29,7 @@ class Renderer {
     MenuManager menu_manager{&text_regular};
   public:
     Renderer();
+    MenuManager& get_menu_manager() { return menu_manager; }
     void render();
     void render_menu();
     void exterminate();

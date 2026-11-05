@@ -44,7 +44,7 @@ int main() {
     init_input();
 
     Renderer renderer;
-    global_menu_manager = &renderer.menu_manager;
+    global_menu_manager = &renderer.get_menu_manager();
     double previous_time = glfwGetTime();
 
     while (!glfwWindowShouldClose(window)) {
