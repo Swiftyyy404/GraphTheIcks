@@ -33,11 +33,12 @@ void Renderer::render() {
 }
 
 void Renderer::render_menu() {
-    if (state == HOME) {
+    if (state == HOME)
         menu_manager.drawMainMenu(rectangle_renderer);
-    } else if (state == WIN || state == LOSE) {
+    else if (state == PAUSE)
+        menu_manager.drawPause(rectangle_renderer);
+    else if (state == WIN || state == LOSE)
         menu_manager.drawGameOver(rectangle_renderer, state == WIN);
-    }
 }
 
 void Renderer::exterminate() {

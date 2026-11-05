@@ -5,131 +5,131 @@
 #include <ui/TextRenderer.h>
 #include <ui/RectangleRenderer.h>
 #include <cstdlib>
+#include <cstdio>
 
-namespace
-{
-    const float BUTTON_W = 360.0f;
-    const float BUTTON_H = 70.0f;
-    const float BUTTON_X = (SCREEN_WIDTH - BUTTON_W) / 2.0f;
-    const float TEXT_CAP_HEIGHT = 22.0f; // roughly how tall capital letters are at 32px
+#define BUTTON_W 360.0f
+#define BUTTON_H 70.0f
+#define BUTTON_X ((SCREEN_WIDTH - BUTTON_W) / 2.0f)
+#define CAP_HEIGHT 22.0f // height of capital letters at 32px font
 
-    MenuButton make_button(const char *text, float y, std::function<void()> onClick)
-    {
-        return MenuButton{text, glm::vec2(BUTTON_X, y), glm::vec2(BUTTON_W, BUTTON_H), false, onClick};
-    }
-
-    void draw_centered_text(TextRenderer &text, RectangleRenderer &r, const std::string &s, float y, const glm::vec4 &color)
-    {
-        float x = (SCREEN_WIDTH - text.measureWidth(s.c_str())) / 2.0f;
-        text.draw(r, s.c_str(), x, y, color);
-    }
-
-    void draw_button(TextRenderer &text, RectangleRenderer &r, const MenuButton &btn)
-    {
-        glm::vec4 border = btn.isHovered ? glm::vec4(1.0f) : glm::vec4(0.6f, 0.6f, 0.6f, 1.0f);
-        glm::vec4 fill = btn.isHovered ? glm::vec4(0.25f, 0.45f, 0.80f, 1.0f) : glm::vec4(0.12f, 0.15f, 0.25f, 0.9f);
-
-        // texture 0 = plain colored rectangle
-        r.draw(btn.position.x - 3, btn.position.y - 3, btn.size.x + 6, btn.size.y + 6, 0, border);
-        r.draw(btn.position.x, btn.position.y, btn.size.x, btn.size.y, 0, fill);
-
-        float w = text.measureWidth(btn.text.c_str());
-        float x = btn.position.x + (btn.size.x - w) / 2.0f;
-        float y = btn.position.y + (btn.size.y - TEXT_CAP_HEIGHT) / 2.0f;
-        text.draw(r, btn.text.c_str(), x, y, glm::vec4(1.0f));
-    }
+static MenuButton make_button(const char* text, float y, std::function<void()> onClick) {
+    return MenuButton{text, {BUTTON_X, y}, {BUTTON_W, BUTTON_H}, false, onClick};
 }
 
-MenuManager::MenuManager(TextRenderer *tr) : textRenderer(tr)
-{
+static void draw_centered(TextRenderer& text, RectangleRenderer& r, const char* s, float y, glm::vec4 color = glm::vec4(1.0f)) {
+    float x = (SCREEN_WIDTH - text.measureWidth(s)) / 2.0f;
+    text.draw(r, s, x, y, color);
+}
+
+static void draw_button(TextRenderer& text, RectangleRenderer& r, const MenuButton& b) {
+    glm::vec4 border = b.isHovered ? glm::vec4(1.0f) : glm::vec4(0.6f, 0.6f, 0.6f, 1.0f);
+    glm::vec4 fill = b.isHovered ? glm::vec4(0.25f, 0.45f, 0.8f, 1.0f) : glm::vec4(0.12f, 0.15f, 0.25f, 0.9f);
+
+    r.draw(b.position.x - 3, b.position.y - 3, b.size.x + 6, b.size.y + 6, 0, border);
+    r.draw(b.position.x, b.position.y, b.size.x, b.size.y, 0, fill);
+
+    float x = b.position.x + (b.size.x - text.measureWidth(b.text.c_str())) / 2.0f;
+    float y = b.position.y + (b.size.y - CAP_HEIGHT) / 2.0f;
+    text.draw(r, b.text.c_str(), x, y);
+}
+
+static void restart() {
+    reset_game();
+    cutscene_time = CUTSCENE_HANDOFF; // skip cutscene, only fade + cards slide
+    state = PLAY;
+}
+
+static void go_home() {
+    reset_game();
+    state = HOME;
+}
+
+MenuManager::MenuManager(TextRenderer* tr) : textRenderer(tr) {
     reset();
 }
 
-void MenuManager::reset()
-{
-    mainMenuItems.clear();
-    mainMenuItems.push_back(make_button("START GAME", 450, []()
-                                        {
-                                            reset_game();
-                                            state = CUTSCENE; // main menu -> cutscene -> (cutscene sets PLAY by itself)
-                                        }));
-    mainMenuItems.push_back(make_button("EXIT", 350, []()
-                                        { exit(0); }));
+void MenuManager::reset() {
+    mainMenuItems = {
+        make_button("START GAME", 450, [] { reset_game(); state = CUTSCENE; }),
+        make_button("EXIT", 350, [] { exit(0); }),
+    };
 
-    gameOverItems.clear();
-    gameOverItems.push_back(make_button("PLAY AGAIN", 420, []()
-                                        {
-        reset_game();
-        cutscene_time = CUTSCENE_HANDOFF; // skip the long cutscene, just do the fade + card slide
-        state = PLAY; }));
-    gameOverItems.push_back(make_button("MAIN MENU", 320, []()
-                                        {
-        reset_game();
-        state = HOME; }));
+    gameOverItems = {
+        make_button("PLAY AGAIN", 420, restart),
+        make_button("MAIN MENU", 320, go_home),
+    };
+
+    pauseItems = {
+        make_button("RESUME", 480, [] { state = PLAY; }),
+        make_button("RESTART", 380, restart),
+        make_button("MAIN MENU", 280, go_home),
+    };
 }
 
-void MenuManager::update(glm::vec2 mousePos)
-{
-    if (state == HOME)
-    {
-        for (auto &btn : mainMenuItems)
-            btn.checkHover(mousePos);
-    }
-    else if (state == WIN || state == LOSE)
-    {
-        for (auto &btn : gameOverItems)
-            btn.checkHover(mousePos);
-    }
+std::vector<MenuButton>* MenuManager::current_buttons() {
+    if (state == HOME) return &mainMenuItems;
+    if (state == PAUSE) return &pauseItems;
+    if (state == WIN || state == LOSE) return &gameOverItems;
+    return nullptr;
 }
 
-void MenuManager::handleClick()
-{
-    if (state == HOME)
-    {
-        for (auto &btn : mainMenuItems)
-        {
-            if (btn.isHovered)
-            {
-                btn.onClick();
-                return;
-            }
-        }
-    }
-    else if (state == WIN || state == LOSE)
-    {
-        for (auto &btn : gameOverItems)
-        {
-            if (btn.isHovered)
-            {
-                btn.onClick();
-                return;
-            }
+void MenuManager::update(glm::vec2 mousePos) {
+    auto* buttons = current_buttons();
+    if (!buttons) return;
+
+    for (auto& b : *buttons)
+        b.checkHover(mousePos);
+}
+
+void MenuManager::handleClick() {
+    auto* buttons = current_buttons();
+    if (!buttons) return;
+
+    for (auto& b : *buttons) {
+        if (b.isHovered) {
+            b.onClick();
+            return;
         }
     }
 }
 
-void MenuManager::drawMainMenu(RectangleRenderer &renderer)
-{
-    if (!textRenderer)
-        return;
+void MenuManager::drawMainMenu(RectangleRenderer& renderer) {
+    if (!textRenderer) return;
 
-    renderer.draw(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT, 0, glm::vec4(0.0f, 0.0f, 0.0f, 0.35f)); // darken background
-    draw_centered_text(*textRenderer, renderer, gameTitle, 700, glm::vec4(1.0f));
+    renderer.draw(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT, 0, glm::vec4(0, 0, 0, 0.35f));
+    draw_centered(*textRenderer, renderer, gameTitle.c_str(), 700);
 
-    for (const auto &btn : mainMenuItems)
-        draw_button(*textRenderer, renderer, btn);
+    for (auto& b : mainMenuItems)
+        draw_button(*textRenderer, renderer, b);
 }
 
-void MenuManager::drawGameOver(RectangleRenderer &renderer, bool won)
-{
-    if (!textRenderer)
+void MenuManager::drawGameOver(RectangleRenderer& renderer, bool won) {
+    if (!textRenderer) 
         return;
 
-    renderer.draw(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT, 0, glm::vec4(0.0f, 0.0f, 0.0f, 0.6f)); // dark overlay over the game
+    renderer.draw(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT, 0, glm::vec4(0, 0, 0, 0.6f));
 
-    glm::vec4 titleColor = won ? glm::vec4(1.0f, 0.84f, 0.0f, 1.0f) : glm::vec4(1.0f, 0.2f, 0.2f, 1.0f);
-    draw_centered_text(*textRenderer, renderer, won ? "VICTORY!" : "GAME OVER", 600, titleColor);
+    if (won) 
+        draw_centered(*textRenderer, renderer, "VICTORY!", 600, glm::vec4(1.0f, 0.84f, 0.0f, 1.0f));
+    else     
+        draw_centered(*textRenderer, renderer, "GAME OVER", 600, glm::vec4(1.0f, 0.2f, 0.2f, 1.0f));
 
-    for (const auto &btn : gameOverItems)
-        draw_button(*textRenderer, renderer, btn);
+    for (auto& b : gameOverItems)
+        draw_button(*textRenderer, renderer, b);
+}
+
+void MenuManager::drawPause(RectangleRenderer& renderer) {
+    if (!textRenderer) 
+        return;
+
+    renderer.draw(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT, 0, glm::vec4(0, 0, 0, 0.55f));
+    draw_centered(*textRenderer, renderer, "PAUSED", 680);
+
+    int secs = (int)current_time;
+    char info[64];
+    snprintf(info, sizeof(info), "TIME %02d:%02d   WAVE %d/%d", secs / 60, secs % 60, wave_manager.get_current_wave(), NUM_WAVES);
+    draw_centered(*textRenderer, renderer, info, 610, glm::vec4(0.8f, 0.8f, 0.8f, 1.0f));
+
+    for (auto& b : pauseItems)
+        draw_button(*textRenderer, renderer, b);
 }

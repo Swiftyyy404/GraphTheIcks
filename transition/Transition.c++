@@ -28,7 +28,8 @@ void handle_play(float dt) {
         state = LOSE;
         return;
     }
-
+    if(cutscene_time >= CUTSCENE_END)
+        current_time +=dt;
 
     wave_manager.update(current_time);
 
@@ -153,7 +154,7 @@ void handle_transition(float dt) {
     }
 
     mouseClicked = false;
-
+    escTapped = false;
 }
 
 void reset_game(){
@@ -173,6 +174,7 @@ void reset_game(){
     }
 
     coin_count = 0;
-    cutscene_time = 0;
+    current_time = 0.0f;
+    cutscene_time = 0.0f;
     wave_manager.reset();
 }

@@ -24,12 +24,7 @@ bool keyESCPressed = false;
 bool mouseClicked = false;
 bool jumpTapped = false;
 bool duckTapped = false;
-
-static void mouseButtonCallback(GLFWwindow*, int button, int action, int) {
-    if (button == GLFW_MOUSE_BUTTON_LEFT && action == GLFW_PRESS) {
-        mouseClicked = true;
-    }
-}
+bool escTapped = false;
 
 static void keyCallback(GLFWwindow *, int key, int, int action, int) {
     if (action != GLFW_PRESS)
@@ -38,6 +33,14 @@ static void keyCallback(GLFWwindow *, int key, int, int action, int) {
         jumpTapped = true;
     if (key == GLFW_KEY_S || key == GLFW_KEY_DOWN)
         duckTapped = true;
+    if (key == GLFW_KEY_ESCAPE)
+        escTapped = true;
+}
+
+static void mouseButtonCallback(GLFWwindow*, int button, int action, int) {
+    if (button == GLFW_MOUSE_BUTTON_LEFT && action == GLFW_PRESS) {
+        mouseClicked = true;
+    }
 }
 
 void init_input() {
@@ -66,6 +69,18 @@ void assign_input() {
 
 void handle_input_play() {
     if (state != PLAY) return;
+
+    if (escTapped) {
+        escTapped = false;
+        jumpTapped = false; // don't let a W/S pressed now fire after resume
+        duckTapped = false;
+        for (auto &lane : lanes)
+            lane.unhover();
+        for (auto &card : cards)
+            card.unhover();
+        state = PAUSE;
+        return;
+    }
 
     /* -------         Handle mouse clicking lane -----------  */
     for (int i = 0; i < lanes.size(); i++) {
@@ -150,7 +165,22 @@ void handle_input_play() {
 }
 
 void handle_input_pause() {
+    if (escTapped) {
+        escTapped = false;
+        state = PLAY;
+        return;
+    }
 
+    jumpTapped = false; // swallow movement keys while paused
+    duckTapped = false;
+
+    if (global_menu_manager) {
+        global_menu_manager->update({(float)mouseX, (float)mouseY});
+        if (mouseClicked) {
+            global_menu_manager->handleClick();
+            mouseClicked = false;
+        }
+    }
 }
 
 void handle_input_win() {
