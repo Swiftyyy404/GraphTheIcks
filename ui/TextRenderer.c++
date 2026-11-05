@@ -1,6 +1,8 @@
+#include <ui/TextRenderer.h>
+
 #define STB_TRUETYPE_IMPLEMENTATION
 #include <stb_truetype.h>
-#include <ui/TextRenderer.h>
+
 #include <glad/gl.h>
 #include <fstream>
 #include <vector>
