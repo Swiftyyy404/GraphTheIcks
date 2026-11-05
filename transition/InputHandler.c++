@@ -67,6 +67,8 @@ void assign_input() {
 void handle_input_play() {
     if (state != PLAY) return;
 
+    for (auto& card : cards) card.updateBuyable(coin_count);
+
     /* -------         Handle mouse clicking lane -----------  */
     for (int i = 0; i < lanes.size(); i++) {
         const bool hovered = inside(mouseX, mouseY,
@@ -79,7 +81,7 @@ void handle_input_play() {
             bool playerPlaced = false;
 
             for (int j = 0; j < cards.size() && j < 3; j++) {
-                if (cards[j].selected) {
+                if (cards[j].selected && cards[j].buyable && coin_count >= cards[j].getCost()) {
                     cards[j].deselect();
 
                     PlayerType type = (j == 0 ? PlayerType::MeleePlayer :
@@ -88,6 +90,7 @@ void handle_input_play() {
                     float x = (type == PlayerType::DefensePlayer ? mouseX : BASE_X);
 
                     players.push_back(Player{type, i, x});
+                    coin_count -= cards[j].getCost();
                     playerPlaced = true;
                     break;
                 }
@@ -108,6 +111,9 @@ void handle_input_play() {
 
     /* -------         Handle mouse clicking cards -----------  */
     for (int i = 0; i < cards.size(); i++) {
+        cards[i].updateBuyable(coin_count);
+        if (!cards[i].buyable) continue;
+
         const bool hovered = inside(mouseX, mouseY,
                                     CARD_X + i * (CARD_WIDTH + CARD_GAP), CARD_Y,
                                     CARD_WIDTH, CARD_HEIGHT);

@@ -27,7 +27,7 @@ void Coin::collect() {
 
     if (coin == coins.end()) return;
 
-    ++coin_count;
+    coin_count += 10;
     coins.erase(coin);
 }
 

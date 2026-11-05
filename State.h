@@ -18,7 +18,7 @@ enum GameState {
     CUTSCENE
 };
 
-inline int coin_count;
+inline int coin_count = 30;
 inline float current_time = 0.0f;
 inline float cutscene_time = 0.0f;
 

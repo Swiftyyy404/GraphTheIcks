@@ -39,7 +39,7 @@ int main() {
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
     lanes.resize(NUM_LANES);
-    cards.resize(3);
+    cards = {Card{MELEE_PLAYER_COST}, Card{RANGED_PLAYER_COST}, Card{DEFENSE_PLAYER_COST}};
     glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
     init_input();
 

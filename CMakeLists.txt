@@ -21,6 +21,8 @@ add_executable(OpenGLStarter
     ui/SpriteSheet.c++
 
     ui/render/LaneRenderer.c++
+    ui/render/CloudRenderer.c++
+    ui/render/BaseRenderer.c++
     ui/render/PlayerRenderer.c++
     ui/render/EnemyRenderer.c++
     ui/render/HealthBar.c++

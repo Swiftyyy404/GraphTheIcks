@@ -15,6 +15,8 @@ void Renderer::render() {
     }
 
     rectangle_renderer.draw(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT, background_texture);
+    cloud_renderer.render_clouds(rectangle_renderer);
+    base_renderer.render_bases(rectangle_renderer);
 
     if (state == PLAY || state == PAUSE) {
         lane_renderer.render_lanes(rectangle_renderer);
@@ -45,6 +47,8 @@ void Renderer::exterminate() {
     glDeleteTextures(1, &background_texture);
     rectangle_renderer.exterminate();
     lane_renderer.exterminate();
+    cloud_renderer.exterminate();
+    base_renderer.exterminate();
     player_renderer.exterminate();
     enemy_renderer.exterminate();
     card_renderer.exterminate();

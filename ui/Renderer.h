@@ -1,6 +1,8 @@
 #pragma once
 
 #include <ui/render/LaneRenderer.h>
+#include <ui/render/CloudRenderer.h>
+#include <ui/render/BaseRenderer.h>
 #include <ui/RectangleRenderer.h>
 #include <ui/render/PlayerRenderer.h>
 #include <ui/render/EnemyRenderer.h>
@@ -19,6 +21,8 @@ class Renderer {
     unsigned int background_texture = 0;
     RectangleRenderer rectangle_renderer;
     LaneRenderer lane_renderer;
+    CloudRenderer cloud_renderer;
+    BaseRenderer base_renderer;
     PlayerRenderer player_renderer;
     EnemyRenderer enemy_renderer;
     CardRenderer card_renderer;
