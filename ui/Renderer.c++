@@ -23,6 +23,7 @@ void Renderer::render() {
         enemy_renderer.render_enemies(rectangle_renderer);
         arrow_renderer.render_arrows(rectangle_renderer);
         card_renderer.render_cards(rectangle_renderer, CutsceneRenderer::card_slide_offset(cutscene_time));
+        coin_card_renderer.render_coin_card(rectangle_renderer, text_bold);
 
         if (cutscene_time < CUTSCENE_END) {
             cutscene_renderer.render_handoff(rectangle_renderer, cutscene_time);
@@ -48,6 +49,7 @@ void Renderer::exterminate() {
     enemy_renderer.exterminate();
     card_renderer.exterminate();
     coin_renderer.exterminate();
+    coin_card_renderer.exterminate();
 
     menu_manager.set_text_renderer(nullptr);
 
