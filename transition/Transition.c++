@@ -158,6 +158,7 @@ void handle_transition(float dt) {
 }
 
 void reset_game(){
+    coin_count = STARTING_COINS;
     players.clear();
     enemies.clear();
     coins.clear();
@@ -171,9 +172,9 @@ void reset_game(){
     for(auto& card : cards) {
         card.deselect();
         card.unhover();
+        card.updateBuyable(coin_count);
     }
 
-    coin_count = 0;
     current_time = 0.0f;
     cutscene_time = 0.0f;
     wave_manager.reset();
