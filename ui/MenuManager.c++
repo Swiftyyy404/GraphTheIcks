@@ -44,7 +44,8 @@ static void go_home() {
     state = HOME;
 }
 
-MenuManager::MenuManager(TextRenderer* tr) : textRenderer(tr) {
+MenuManager::MenuManager(TextRenderer* tr) {
+    textRenderer = tr;
     reset();
 }
 
@@ -126,8 +127,13 @@ void MenuManager::drawPause(RectangleRenderer& renderer) {
     draw_centered(*textRenderer, renderer, "PAUSED", 680);
 
     int secs = (int)current_time;
-    char info[64];
-    snprintf(info, sizeof(info), "TIME %02d:%02d   WAVE %d/%d", secs / 60, secs % 60, wave_manager.get_current_wave(), NUM_WAVES);
+    int mins = secs/60;
+    int s = secs % 60;
+
+    std::string info = "TIME " + std::string(mins < 10 ? "0" : "") + std::to_string(mins) +
+                        ":" + std::string(s < 10 ? "0" : "") + std::to_string(s) + 
+                        "   WAVE " + std::to_string(wave_manager.get_current_wave()) + "/" + std::to_string(NUM_WAVES);
+
     draw_centered(*textRenderer, renderer, info, 610, glm::vec4(0.8f, 0.8f, 0.8f, 1.0f));
 
     for (auto& b : pauseItems)
