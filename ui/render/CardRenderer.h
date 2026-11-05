@@ -10,9 +10,10 @@ class CardRenderer {
   public:
     CardRenderer();
 
-    void render_cards(RectangleRenderer& rectangle_renderer);
-    void exterminate();
+    void render_cards(RectangleRenderer& rectangle_renderer, float y_offset = 0.0f);
 
     CardRenderer(const CardRenderer&) = delete;
     CardRenderer& operator=(const CardRenderer&) = delete;
+
+    void exterminate();
 };

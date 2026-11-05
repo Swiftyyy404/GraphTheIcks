@@ -1,6 +1,8 @@
 #include <State.h>
 #include <transition/InputHandler.h>
 #include <transition/Transition.h>
+#include <CONSTANTS.h>
+#include <algorithm>
 
 namespace {
     bool has_won() {
@@ -114,8 +116,24 @@ void handle_play(float dt) {
     }
 }
 
+void handle_cutscene(float dt) {
+    cutscene_time += std::min(dt, 0.1f); // min bc when dt is too big, a noticible part of cut scene is skipped (this wont affect physics of game bc cut scene is a actionless animation)
+    if (cutscene_time >= CUTSCENE_HANDOFF) {
+        state = PLAY;
+    }
+}
+
 void handle_transition(float dt) {
     assign_input();
+
+    if (state == CUTSCENE) {
+        handle_cutscene(dt);
+        mouseClicked = false;
+        return;
+    }
+
+    if (cutscene_time < CUTSCENE_END)
+        cutscene_time += std::min(dt, 0.1f); // for the white fade + card sliding (seconds 17-18)
 
     if (state == PLAY) {
         handle_play(dt);

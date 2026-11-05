@@ -14,11 +14,13 @@ enum GameState {
     PAUSE,
     WIN,
     LOSE,
-    HOME
+    HOME,
+    CUTSCENE
 };
 
 inline int coin_count;
 inline float current_time = 0.0f;
+inline float cutscene_time = 0.0f;
 
 inline std::vector<Player> players;
 inline std::vector<Enemy> enemies;
@@ -31,7 +33,7 @@ inline std::vector<EnemyArrow> enemy_arrows;
 inline std::vector<Lane> lanes;
 inline std::vector<Card> cards;
 
-inline GameState state;
+inline GameState state = CUTSCENE; // todo: make it so that it starts at main menu
 
 inline bool defense_selected;
 inline bool ranged_selected;

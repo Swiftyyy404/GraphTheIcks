@@ -2,19 +2,29 @@
 #include <glad/gl.h>
 #include <ui/texture_loader.h>
 #include <CONSTANTS.h>
+#include <State.h>
 
 Renderer::Renderer() {
     background_texture = load_texture("sprites/background/BACKGROUND.png");
 }
 
 void Renderer::render() {
+    if (state == CUTSCENE) {
+        cutscene_renderer.render(rectangle_renderer, cutscene_time);
+        return;
+    }
+
     rectangle_renderer.draw(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT, background_texture);
     lane_renderer.render_lanes(rectangle_renderer);
     coin_renderer.render_coins(rectangle_renderer);
     player_renderer.render_players(rectangle_renderer);
     enemy_renderer.render_enemies(rectangle_renderer);
     arrow_renderer.render_arrows(rectangle_renderer);
-    card_renderer.render_cards(rectangle_renderer);
+    card_renderer.render_cards(rectangle_renderer, CutsceneRenderer::card_slide_offset(cutscene_time));
+
+    if (cutscene_time < CUTSCENE_END) {
+        cutscene_renderer.render_handoff(rectangle_renderer, cutscene_time);
+    }
 }
 
 void Renderer::exterminate() {
@@ -28,4 +38,5 @@ void Renderer::exterminate() {
     text_regular.exterminate();
     text_bold.exterminate();
     arrow_renderer.exterminate();
+    cutscene_renderer.exterminate();
 }

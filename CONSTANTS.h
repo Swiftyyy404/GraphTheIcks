@@ -48,6 +48,9 @@
 
 #define inf 1e6
 
+#define CUTSCENE_HANDOFF 17.0f // the white fade + the card slide starts at 17 secs
+#define CUTSCENE_END 18.0f // game play starts at 18 sec
+
 // Match the lane PNGs (including transparent padding) to the 1728x910 background.
 // Keep fractional screen coordinates so both textures use the same pixel scale.
 constexpr float LANE_SCALE_X = SCREEN_WIDTH / 1728.0f;

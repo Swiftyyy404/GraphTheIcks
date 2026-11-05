@@ -8,6 +8,7 @@
 #include <ui/render/CoinRenderer.h>
 #include <ui/TextRenderer.h>
 #include <ui/render/ArrowRenderer.h>
+#include <ui/render/CutsceneRenderer.h>
 
 class Renderer {
   private:
@@ -21,6 +22,7 @@ class Renderer {
     TextRenderer text_regular{"fonts/PixelifySans-Regular.ttf", 32.0f};
     TextRenderer text_bold{"fonts/PixelifySans-Bold.ttf", 32.0f};
     ArrowRenderer arrow_renderer;
+    CutsceneRenderer cutscene_renderer;
   public:
     Renderer();
     void render();

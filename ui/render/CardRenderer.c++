@@ -16,7 +16,8 @@ CardRenderer::CardRenderer() {
     }
 }
 
-void CardRenderer::render_cards(RectangleRenderer& rectangle_renderer) {
+
+void CardRenderer::render_cards(RectangleRenderer& rectangle_renderer, float y_offset) { // y_offset so cards can slide vertically after the cutscene
     const unsigned int textures[] = {finn_texture, flame_princess_texture, jake_texture};
     const glm::vec4 normal_tint(1.0f);
     const glm::vec4 hover_tint(1.15f, 1.15f, 1.15f, 1.0f);
@@ -28,14 +29,14 @@ void CardRenderer::render_cards(RectangleRenderer& rectangle_renderer) {
         const bool hovered = i < cards.size() && cards[i].hovered;
         const bool selected = i < cards.size() && cards[i].selected;
 
-        rectangle_renderer.draw(x, CARD_Y, CARD_WIDTH, CARD_HEIGHT, textures[i],
+        rectangle_renderer.draw(x, (CARD_Y + y_offset), CARD_WIDTH, CARD_HEIGHT, textures[i],
                                 hovered ? hover_tint : normal_tint);
 
         if (selected) {
-            rectangle_renderer.draw(x, CARD_Y, CARD_WIDTH, outline_width, 0, outline_color);
-            rectangle_renderer.draw(x, CARD_Y + CARD_HEIGHT - outline_width, CARD_WIDTH, outline_width, 0, outline_color);
-            rectangle_renderer.draw(x, CARD_Y, outline_width, CARD_HEIGHT, 0, outline_color);
-            rectangle_renderer.draw(x + CARD_WIDTH - outline_width, CARD_Y, outline_width, CARD_HEIGHT, 0, outline_color);
+            rectangle_renderer.draw(x, (CARD_Y + y_offset), CARD_WIDTH, outline_width, 0, outline_color);
+            rectangle_renderer.draw(x, (CARD_Y + y_offset) + CARD_HEIGHT - outline_width, CARD_WIDTH, outline_width, 0, outline_color);
+            rectangle_renderer.draw(x, (CARD_Y + y_offset), outline_width, CARD_HEIGHT, 0, outline_color);
+            rectangle_renderer.draw(x + CARD_WIDTH - outline_width, (CARD_Y + y_offset), outline_width, CARD_HEIGHT, 0, outline_color);
         }
     }
 }
