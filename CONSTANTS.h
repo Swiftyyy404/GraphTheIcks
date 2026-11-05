@@ -64,6 +64,7 @@
 #define ATTACK_ANIM_DURATION 0.4f // make sure it is less than ATTACK_INTERVAL
 #define DEATH_DURATION 0.6f
 #define PLAYER_FOOT_OFFSET 10
+#define ENEMY_FOOT_OFFSET 15
 #define ANIMATION_FPS 10.0f
 
 #define inf 1e6

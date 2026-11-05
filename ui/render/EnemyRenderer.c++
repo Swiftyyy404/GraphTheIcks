@@ -69,7 +69,7 @@ void EnemyRenderer::render_enemies(RectangleRenderer &rectangle_renderer) {
         const float height = 64.0f; // Fallback height if ENEMY_HEIGHT is not in CONSTANTS.h
         const float width = height * sheet.frameAspect();
         const float x = e.x;
-        const float y = LANE_Y(e.lane) + 0.0f; // Assuming enemies sit on the lane base
+        const float y = LANE_Y(e.lane) + ENEMY_FOOT_OFFSET; // Assuming enemies sit on the lane base
 
         const float h = e.getHealthRatio();
         const glm::vec4 tint = glm::vec4(1.0f, h, h, 1.0f); // Reddish tint as health drops
