@@ -65,11 +65,12 @@ void EnemyRenderer::render_enemies(RectangleRenderer &rectangle_renderer) {
         const SpriteSheet& sheet = sheets[idx(real)];
         const int frame = frozen ? 0 : frame_for(real, e.statusTime, sheet.frameCount);
 
-        // Enemy sizing (adjusting to a standard ENEMY_HEIGHT constant if it exists, or a fallback)
-        const float height = 64.0f; // Fallback height if ENEMY_HEIGHT is not in CONSTANTS.h
+        const bool melee = e.getEnemyType() == EnemyType::MeleeEnemy;
+        const float height = melee ? MELEE_ENEMY_HEIGHT
+            : e.getEnemyType() == EnemyType::LowerRangedEnemy ? LOWER_RANGED_ENEMY_HEIGHT : ENEMY_HEIGHT;
         const float width = height * sheet.frameAspect();
-        const float x = e.x;
-        const float y = LANE_Y(e.lane) + 0.0f; // Assuming enemies sit on the lane base
+        const float x = e.x + ENEMY_X_OFFSET;
+        const float y = LANE_Y(e.lane) + (melee ? MELEE_ENEMY_FOOT_OFFSET : ENEMY_FOOT_OFFSET);
 
         const float h = e.getHealthRatio();
         const glm::vec4 tint = glm::vec4(1.0f, h, h, 1.0f); // Reddish tint as health drops

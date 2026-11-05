@@ -3,12 +3,6 @@
 #include <CONSTANTS.h>
 #include <State.h>
 
-namespace {
-    const float PLAYER_ARROW_Y_OFFSET = 35.0f;
-    const float UPPER_ARROW_Y_OFFSET = 55.0f;
-    const float LOWER_ARROW_Y_OFFSET = 10.0f;
-}
-
 ArrowRenderer::ArrowRenderer() {
     try {
         player_arrow.load("sprites/projectile/FIREBALL.png", 3);
@@ -21,10 +15,10 @@ ArrowRenderer::ArrowRenderer() {
 }
 
 void ArrowRenderer::render_arrows(RectangleRenderer& rectangle_renderer) {
-    const int player_frame = looping_frame(current_time, ANIMATION_FPS, player_arrow.frameCount);
+    const int player_frame = looping_frame(current_time, PROJECTILE_ANIMATION_FPS, player_arrow.frameCount);
     for (const PlayerArrow& arrow : player_arrows) {
         rectangle_renderer.draw(
-            arrow.get_x(),
+            arrow.get_x() + PLAYER_ARROW_X_OFFSET,
             LANE_Y(arrow.get_lane()) + PLAYER_ARROW_Y_OFFSET,
             ARROW_WIDTH,
             ARROW_WIDTH,
@@ -42,10 +36,10 @@ void ArrowRenderer::render_arrows(RectangleRenderer& rectangle_renderer) {
         const SpriteSheet& sheet = upper_arrow
             ? upper_enemy_arrow
             : lower_enemy_arrow;
-        const int frame = looping_frame(current_time, ANIMATION_FPS, sheet.frameCount);
+        const int frame = looping_frame(current_time, PROJECTILE_ANIMATION_FPS, sheet.frameCount);
 
         rectangle_renderer.draw(
-            arrow.get_x(),
+            arrow.get_x() + ENEMY_ARROW_X_OFFSET,
             LANE_Y(arrow.get_lane()) + y_offset,
             ARROW_WIDTH,
             ARROW_WIDTH,
