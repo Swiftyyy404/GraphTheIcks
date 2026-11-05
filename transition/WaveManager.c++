@@ -9,7 +9,7 @@
 const int ENEMIES_PER_WAVE[NUM_WAVES][3] = {
     {3, 0, 0},
     {3, 2, 0},
-    {5, 4, 1}
+    {4, 4, 2}
 };
 
 // time each wave spawns enemies for
