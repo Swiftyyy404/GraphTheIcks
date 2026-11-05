@@ -64,13 +64,19 @@ void assign_input() {
     keyESCPressed = glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS;
 }
 
-
-
+static bool any_attacker_alive() {
+    for(const auto& p : players)
+        if (p.isAlive() && p.getPlayerType() != PlayerType::DefensePlayer)
+            return true;
+    return false;
+}
 
 void handle_input_play() {
     if (state != PLAY) return;
 
-    for (auto& card : cards) card.updateBuyable(coin_count);
+    for (int i = 0; i < cards.size(); i++)
+        cards[i].updateBuyable(coin_count, i != 2 || any_attacker_alive());
+
     if (escTapped) {
         escTapped = false;
         jumpTapped = false; // don't let a W/S pressed now fire after resume
@@ -137,7 +143,7 @@ void handle_input_play() {
 
     /* -------         Handle mouse clicking cards -----------  */
     for (int i = 0; i < cards.size(); i++) {
-        cards[i].updateBuyable(coin_count);
+        cards[i].updateBuyable(coin_count, i != 2 || any_attacker_alive());
         if (!cards[i].buyable) continue;
 
         const bool hovered = inside(mouseX, mouseY,

@@ -12,7 +12,7 @@ class Card {
 
     Card(int cost = MELEE_PLAYER_COST);
     int getCost() const;
-    void updateBuyable(int coins);
+    void updateBuyable(int coins, bool allowed = true);
 
     void select();
     void deselect();
