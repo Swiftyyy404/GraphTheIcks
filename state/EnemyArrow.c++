@@ -60,6 +60,11 @@ void EnemyArrow::hit_player() {
 
     if (Player* player = has_hit_player()) {
         player->takeDamage(ARROW_DAMAGE);
+
+        if (audio_manager.soundOn) {
+            audio_manager.play_sound("sounds/Glass Break.wav");
+        }
+
         exploding = true;
         explosion_time = 0.0f;
     }

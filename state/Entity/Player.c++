@@ -162,6 +162,9 @@ void Player::updateStatus(float dt) {
 
     if (status == PlayerStatus::ATTACKING && type == PlayerType::RangedPlayer) {
         player_arrows.push_back(PlayerArrow{lane, x + PLAYER_WIDTH + PLAYER_ARROW_X_OFFSET});
+        if (audio_manager.soundOn) {
+            audio_manager.play_sound("sounds/Fireball Attack.wav");
+        }
     }
 
     if(canMove())

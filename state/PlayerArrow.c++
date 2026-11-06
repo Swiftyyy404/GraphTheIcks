@@ -45,6 +45,10 @@ void PlayerArrow::hit_enemy() {
     if (exploding) return;
 
     if (Enemy* enemy = has_hit_enemy()) {
+        if (audio_manager.soundOn) {
+            audio_manager.play_sound("sounds/Fireball Explosion.wav");
+        }
+
         enemy->takeDamage(ARROW_DAMAGE);
         exploding = true;
         explosion_time = 0.0f;

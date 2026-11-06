@@ -132,8 +132,14 @@ void Enemy::updateStatus(float dt) {
     if (status == EnemyStatus::ATTACKING) {
         if (type == EnemyType::UpperRangedEnemy) {
             enemy_arrows.push_back(EnemyArrow{ArrowType::UpperArrow, lane, x - ENEMY_ARROW_X_OFFSET});
+            if (audio_manager.soundOn) {
+                audio_manager.play_sound("sounds/Throw.mp3");
+            }
         } else if (type == EnemyType::LowerRangedEnemy) {
             enemy_arrows.push_back(EnemyArrow{ArrowType::LowerArrow, lane, x - ENEMY_ARROW_X_OFFSET});
+            if (audio_manager.soundOn) {
+                audio_manager.play_sound("sounds/Throw.mp3");
+            }
         }
     }
 
