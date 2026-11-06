@@ -13,7 +13,7 @@ const int ENEMIES_PER_WAVE[NUM_WAVES][3] = {
 };
 
 // time each wave spawns enemies for
-const float WAVE_DURATION[NUM_WAVES] = {25.0f, 20.0f, 30.0f};
+const float WAVE_DURATION[NUM_WAVES] = {25.0f, 30.0f, 45.0f};
 
 // time between waves (2 seconds between cutscene and wave 1 just for a little breathing room)
 const float WAVE_BREAK_DURATION[NUM_WAVES] = {4.0f, 7.0f, 7.0f};
