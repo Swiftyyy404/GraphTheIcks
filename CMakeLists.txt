@@ -12,6 +12,7 @@ find_package(OpenGL REQUIRED)
 
 add_executable(OpenGLStarter
     main.c++
+    audio.c++
 
     ui/RectangleRenderer.c++
     ui/TextRenderer.c++
@@ -56,6 +57,11 @@ target_include_directories(OpenGLStarter PRIVATE
 )
 target_link_libraries(OpenGLStarter PRIVATE glfw OpenGL::GL glm::glm)
 
+if(UNIX AND NOT APPLE)
+    find_package(Threads REQUIRED)
+    target_link_libraries(OpenGLStarter PRIVATE Threads::Threads m ${CMAKE_DL_LIBS})
+endif()
+
 add_custom_command(TARGET OpenGLStarter POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory
         "${CMAKE_CURRENT_SOURCE_DIR}/sprites"
@@ -63,4 +69,7 @@ add_custom_command(TARGET OpenGLStarter POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory
         "${CMAKE_CURRENT_SOURCE_DIR}/fonts"
         "$<TARGET_FILE_DIR:OpenGLStarter>/fonts"
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        "${CMAKE_CURRENT_SOURCE_DIR}/sounds"
+        "$<TARGET_FILE_DIR:OpenGLStarter>/sounds"
 )

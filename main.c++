@@ -9,6 +9,7 @@
 #include <ui/Renderer.h>
 #include <ui/MenuManager.h>
 #include <transition/Transition.h>
+#include "audio.h"
 
 GLFWwindow* window = nullptr;
 // zawedt dah hena 3shan ywary el main menu
@@ -34,6 +35,7 @@ int main() {
     cards = {Card{MELEE_PLAYER_COST}, Card{RANGED_PLAYER_COST}, Card{DEFENSE_PLAYER_COST}};
     glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
     init_input();
+    audio::init();
 
     Renderer renderer;
     global_menu_manager = &renderer.get_menu_manager();
@@ -57,6 +59,7 @@ int main() {
     }
 
     renderer.exterminate();
+    audio::shutdown();
     glfwDestroyWindow(window);
     glfwTerminate();
     return 0;

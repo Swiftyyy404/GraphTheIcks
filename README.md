@@ -12,6 +12,20 @@ cmake --build build --target OpenGLStarter
 
 written by wissam (without ai wallahy)
 
+### Audio
+
+Miniaudio 0.11.23 is included in `external/third_party/miniaudio.h` from
+https://github.com/mackron/miniaudio/tree/0.11.23 (license included in the header).
+Its implementation is compiled once in `audio.c++`; no separate audio DLL is needed.
+The game initializes audio at startup and shuts it down on exit. If no audio
+device is available, it continues without sound.
+
+Put WAV, MP3, or FLAC files in `sounds/`, include `audio.h`, and call
+`audio::play_sound("sounds/purchase.wav")` when an event happens. The function
+returns `false` if audio is unavailable or the file cannot be played. Do not call
+it every frame for a single event. CMake copies `sounds/` beside the executable;
+run from the project root or the executable's directory so relative paths resolve.
+
 im writing this as i go so some new information will be added every now and then
 
 # This is a readme file for the team to read
