@@ -21,8 +21,8 @@ static int frame_for(EnemyStatus status, float time, int frameCount){
 EnemyRenderer::EnemyRenderer() {
     try {
         // el upper ranged enemy
-        upperRanged[idx(EnemyStatus::WALKING)].load("sprites/ice-king/ICE_KING_ATTACK.png", 8);
-        upperRanged[idx(EnemyStatus::ATTACKING)].load("sprites/ice-king/ICE_KING_WALKING.png", 6);
+        upperRanged[idx(EnemyStatus::WALKING)].load("sprites/ice-king/ICE_KING_WALKING.png", 6);
+        upperRanged[idx(EnemyStatus::ATTACKING)].load("sprites/ice-king/ICE_KING_ATTACK.png", 4);
         upperRanged[idx(EnemyStatus::DYING)].load("sprites/ice-king/ICE_KING_DYING.png", 8);
 
         // dah lower ranged enemy
@@ -66,11 +66,15 @@ void EnemyRenderer::render_enemies(RectangleRenderer &rectangle_renderer) {
         const int frame = frozen ? 0 : frame_for(real, e.statusTime, sheet.frameCount);
 
         const bool melee = e.getEnemyType() == EnemyType::MeleeEnemy;
-        const float height = melee ? MELEE_ENEMY_HEIGHT
+        const bool king_attack = e.getEnemyType() == EnemyType::UpperRangedEnemy
+            && real == EnemyStatus::ATTACKING;
+        const float base_height = melee ? MELEE_ENEMY_HEIGHT
             : e.getEnemyType() == EnemyType::LowerRangedEnemy ? LOWER_RANGED_ENEMY_HEIGHT : ENEMY_HEIGHT;
+        const float height = base_height * (king_attack ? ICE_KING_ATTACK_HEIGHT_SCALE : 1.0f);
         const float width = height * sheet.frameAspect();
-        const float x = e.x + ENEMY_X_OFFSET;
-        const float y = LANE_Y(e.lane) + (melee ? MELEE_ENEMY_FOOT_OFFSET : ENEMY_FOOT_OFFSET);
+        const float x = e.x + ENEMY_X_OFFSET + (king_attack ? ICE_KING_ATTACK_X_OFFSET : 0.0f);
+        const float y = LANE_Y(e.lane) + (melee ? MELEE_ENEMY_FOOT_OFFSET : ENEMY_FOOT_OFFSET)
+            + (king_attack ? ICE_KING_ATTACK_Y_OFFSET : 0.0f);
 
         const float h = e.getHealthRatio();
         const glm::vec4 tint = glm::vec4(1.0f, h, h, 1.0f); // Reddish tint as health drops
