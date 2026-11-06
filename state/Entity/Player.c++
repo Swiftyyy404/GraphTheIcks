@@ -63,6 +63,9 @@ bool Player::canAttack() {
     if (!isAlive()) {
         return false;
     }
+    if (status == PlayerStatus::DUCKING || status == PlayerStatus::JUMPING) {
+        return false;
+    }
 
     if (attackCooldown > 0.0f) {
         return false;
@@ -96,7 +99,7 @@ void Player::attack() {
     }
 
     if (type == PlayerType::RangedPlayer) {
-        player_arrows.push_back(PlayerArrow{lane, x + PLAYER_WIDTH});
+        player_arrows.push_back(PlayerArrow{lane, x + PLAYER_WIDTH + PLAYER_ARROW_X_OFFSET});
         return;
     }
 

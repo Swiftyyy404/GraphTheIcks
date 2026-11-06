@@ -66,7 +66,7 @@
 // Coin drawing offsets from its X position and lane Y (independent of player padding).
 #define COIN_X_OFFSET 0.0f
 #define COIN_Y_OFFSET 10.0f
-#define ARROW_WIDTH 30
+#define ARROW_WIDTH 40
 #define ARROW_DAMAGE 1
 // Players and melee enemies use ATTACK_INTERVAL; ranged enemies use ENEMY_ATTACK_INTERVAL.
 #define ATTACK_INTERVAL 1.5f
@@ -81,8 +81,8 @@
 #define HOME_BASE_WIDTH (BASE_X - BASE_MARGIN * 2.0f)
 #define ENEMY_BASE_WIDTH (SCREEN_WIDTH - ENEMY_BASE_X - BASE_MARGIN)
 
-#define JUMP_DURATION 0.8f
-#define DUCK_DURATION 0.3f
+#define JUMP_DURATION 0.7f
+#define DUCK_DURATION 0.7f
 #define ATTACK_ANIM_DURATION 0.65f // less than ATTACK_INTERVAL - ENEMY_ATTACK_JITTER
 #define DEATH_DURATION 0.8f
 #define ANIMATION_FPS 7.0f
