@@ -5,7 +5,7 @@
 #include <ui/TextRenderer.h>
 #include <ui/RectangleRenderer.h>
 #include <cstdlib>
-#include <cstdio>
+#include <string>
 
 #define BUTTON_W 360.0f
 #define BUTTON_H 70.0f
@@ -16,9 +16,9 @@ static MenuButton make_button(const char* text, float y, std::function<void()> o
     return MenuButton{text, {BUTTON_X, y}, {BUTTON_W, BUTTON_H}, false, onClick};
 }
 
-static void draw_centered(TextRenderer& text, RectangleRenderer& r, const char* s, float y, glm::vec4 color = glm::vec4(1.0f)) {
-    float x = (SCREEN_WIDTH - text.measureWidth(s)) / 2.0f;
-    text.draw(r, s, x, y, color);
+static void draw_centered(TextRenderer& text, RectangleRenderer& r, const std::string& s, float y, glm::vec4 color = glm::vec4(1.0f)) {
+    float x = (SCREEN_WIDTH - text.measureWidth(s.c_str())) / 2.0f;
+    text.draw(r, s.c_str(), x, y, color);
 }
 
 static void draw_button(TextRenderer& text, RectangleRenderer& r, const MenuButton& b) {
@@ -44,7 +44,8 @@ static void go_home() {
     state = HOME;
 }
 
-MenuManager::MenuManager(TextRenderer* tr) : textRenderer(tr) {
+MenuManager::MenuManager(TextRenderer* tr) {
+    textRenderer = tr;
     reset();
 }
 
@@ -97,7 +98,7 @@ void MenuManager::drawMainMenu(RectangleRenderer& renderer) {
     if (!textRenderer) return;
 
     renderer.draw(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT, 0, glm::vec4(0, 0, 0, 0.35f));
-    draw_centered(*textRenderer, renderer, gameTitle.c_str(), 700);
+    draw_centered(*textRenderer, renderer, gameTitle, 700);
 
     for (auto& b : mainMenuItems)
         draw_button(*textRenderer, renderer, b);
@@ -126,8 +127,13 @@ void MenuManager::drawPause(RectangleRenderer& renderer) {
     draw_centered(*textRenderer, renderer, "PAUSED", 680);
 
     int secs = (int)current_time;
-    char info[64];
-    snprintf(info, sizeof(info), "TIME %02d:%02d   WAVE %d/%d", secs / 60, secs % 60, wave_manager.get_current_wave(), NUM_WAVES);
+    int mins = secs/60;
+    int s = secs % 60;
+
+    std::string info = "TIME " + std::string(mins < 10 ? "0" : "") + std::to_string(mins) +
+                        ":" + std::string(s < 10 ? "0" : "") + std::to_string(s) + 
+                        "   WAVE " + std::to_string(wave_manager.get_current_wave()) + "/" + std::to_string(NUM_WAVES);
+
     draw_centered(*textRenderer, renderer, info, 610, glm::vec4(0.8f, 0.8f, 0.8f, 1.0f));
 
     for (auto& b : pauseItems)

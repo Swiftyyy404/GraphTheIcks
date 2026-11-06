@@ -169,10 +169,10 @@ void reset_game(){
         lane.deselect(); lane.unhover(); 
     }
 
-    for(auto& card : cards) {
-        card.deselect();
-        card.unhover();
-        card.updateBuyable(coin_count);
+    for (int i = 0; i < cards.size(); i++) {
+        cards[i].deselect();
+        cards[i].unhover();
+        cards[i].updateBuyable(coin_count, i != 2);
     }
 
     current_time = 0.0f;

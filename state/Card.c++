@@ -8,8 +8,8 @@ int Card::getCost() const {
     return cost;
 }
 
-void Card::updateBuyable(int coins) {
-    buyable = coins >= cost;
+void Card::updateBuyable(int coins, bool allowed) {
+    buyable = allowed && coins >= cost;
     if (!buyable) {
         deselect();
         unhover();
