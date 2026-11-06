@@ -14,14 +14,6 @@ GLFWwindow* window = nullptr;
 // zawedt dah hena 3shan ywary el main menu
 MenuManager* global_menu_manager = nullptr;
 
-namespace {
-bool characters_are_touching(const Player& player, const Enemy& enemy) {
-    return player.lane == enemy.lane
-        && player.x + CHARACTER_WIDTH >= enemy.x
-        && enemy.x + CHARACTER_WIDTH >= player.x;
-}
-}
-
 void framebuffer_size_callback(GLFWwindow* window, int width, int height) {
     glViewport(0, 0, width, height);
 }

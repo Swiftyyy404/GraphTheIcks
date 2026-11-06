@@ -72,10 +72,11 @@ void PlayerRenderer::render_players(RectangleRenderer &rectangle_renderer) {
 
         const int frame = frozen ? 0 : frame_for(real, p.statusTime, sheet.frameCount);
 
-        const float height = PLAYER_HEIGHT;
+        const bool defense = p.getPlayerType() == PlayerType::DefensePlayer;
+        const float height = defense ? DEFENSE_PLAYER_HEIGHT : PLAYER_HEIGHT;
         const float width = height * sheet.frameAspect();
-        const float x = p.x;
-        const float y = LANE_Y(p.lane) + PLAYER_FOOT_OFFSET;
+        const float x = p.x + (defense ? DEFENSE_PLAYER_X_OFFSET : PLAYER_X_OFFSET);
+        const float y = LANE_Y(p.lane) + (defense ? DEFENSE_PLAYER_FOOT_OFFSET : PLAYER_FOOT_OFFSET);
 
         const float h = p.getHealthRatio();
         const glm::vec4 tint = glm::vec4(1.0f, h, h, 1.0f);
