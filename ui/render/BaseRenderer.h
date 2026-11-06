@@ -6,9 +6,6 @@ class BaseRenderer {
     unsigned int home_base_texture = 0;
     unsigned int enemy_base_texture = 0;
     unsigned int fence_texture = 0;
-    float home_base_aspect = 1.0f;
-    float enemy_base_aspect = 1.0f;
-    float fence_aspect = 1.0f;
 
   public:
     BaseRenderer();
