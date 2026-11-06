@@ -102,6 +102,9 @@ void Player::attack() {
     }
 
     if (type == PlayerType::RangedPlayer) {
+        if (audio_manager.soundOn) {
+            audio_manager.play_sound("sounds/Fireball Attack.wav");
+        }
         return;
     }
 
@@ -141,6 +144,7 @@ void Player::duck() {
 }
 
 void Player::updateStatus(float dt) {
+    const float previousStatusTime = statusTime;
     statusTime += dt;
 
     if (status == PlayerStatus::DYING)  return;
@@ -148,6 +152,12 @@ void Player::updateStatus(float dt) {
     if (!isAlive()) {
         setStatus(PlayerStatus::DYING);
         return;
+    }
+
+    // Crossing the release frame emits exactly once, even if an update skips frames.
+    if (status == PlayerStatus::ATTACKING && type == PlayerType::RangedPlayer
+        && previousStatusTime < PRINCESS_RELEASE_TIME && statusTime >= PRINCESS_RELEASE_TIME) {
+        player_arrows.push_back(PlayerArrow{lane, x + PLAYER_WIDTH + PLAYER_ARROW_X_OFFSET});
     }
 
     float tempTime = 0.0f;
@@ -159,13 +169,6 @@ void Player::updateStatus(float dt) {
         tempTime = ATTACK_ANIM_DURATION;
 
     if (statusTime < tempTime)  return;
-
-    if (status == PlayerStatus::ATTACKING && type == PlayerType::RangedPlayer) {
-        player_arrows.push_back(PlayerArrow{lane, x + PLAYER_WIDTH + PLAYER_ARROW_X_OFFSET});
-        if (audio_manager.soundOn) {
-            audio_manager.play_sound("sounds/Fireball Attack.wav");
-        }
-    }
 
     if(canMove())
         setStatus(PlayerStatus::WALKING);

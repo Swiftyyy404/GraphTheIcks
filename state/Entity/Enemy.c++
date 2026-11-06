@@ -90,12 +90,11 @@ void Enemy::attack() {
         audio_manager.play_sound("sounds/Sword Swing.wav");
     }
 
-    if (type == EnemyType::UpperRangedEnemy) {
+    if (type == EnemyType::UpperRangedEnemy || type == EnemyType::LowerRangedEnemy) {
         setStatus(EnemyStatus::ATTACKING);
-        return;
-    }
-    if (type == EnemyType::LowerRangedEnemy) {
-        setStatus(EnemyStatus::ATTACKING);
+        if (audio_manager.soundOn) {
+            audio_manager.play_sound("sounds/Throw.mp3");
+        }
         return;
     }
 
@@ -115,6 +114,7 @@ void Enemy::attack() {
 }
 
 void Enemy::updateStatus(float dt) {
+    const float previousStatusTime = statusTime;
     statusTime += dt;
 
     if (status == EnemyStatus::DYING) return;
@@ -123,25 +123,21 @@ void Enemy::updateStatus(float dt) {
         return;
     }
 
+    if (status == EnemyStatus::ATTACKING) {
+        if (type == EnemyType::UpperRangedEnemy
+            && previousStatusTime < ICE_KING_RELEASE_TIME && statusTime >= ICE_KING_RELEASE_TIME) {
+            enemy_arrows.push_back(EnemyArrow{ArrowType::UpperArrow, lane, x - ENEMY_ARROW_X_OFFSET});
+        } else if (type == EnemyType::LowerRangedEnemy
+            && previousStatusTime < PENGUIN_RELEASE_TIME && statusTime >= PENGUIN_RELEASE_TIME) {
+            enemy_arrows.push_back(EnemyArrow{ArrowType::LowerArrow, lane, x - ENEMY_ARROW_X_OFFSET});
+        }
+    }
+
     float tempTime = 0.0f;
     if (status == EnemyStatus::ATTACKING)
         tempTime = ATTACK_ANIM_DURATION;
 
     if (statusTime < tempTime) return;
-
-    if (status == EnemyStatus::ATTACKING) {
-        if (type == EnemyType::UpperRangedEnemy) {
-            enemy_arrows.push_back(EnemyArrow{ArrowType::UpperArrow, lane, x - ENEMY_ARROW_X_OFFSET});
-            if (audio_manager.soundOn) {
-                audio_manager.play_sound("sounds/Throw.mp3");
-            }
-        } else if (type == EnemyType::LowerRangedEnemy) {
-            enemy_arrows.push_back(EnemyArrow{ArrowType::LowerArrow, lane, x - ENEMY_ARROW_X_OFFSET});
-            if (audio_manager.soundOn) {
-                audio_manager.play_sound("sounds/Throw.mp3");
-            }
-        }
-    }
 
     if (canMove())
         setStatus(EnemyStatus::WALKING);
