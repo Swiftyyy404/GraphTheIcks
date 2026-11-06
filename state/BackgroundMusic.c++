@@ -38,10 +38,12 @@ void BackgroundMusic::loadTrack() {
     }
 }
 
-void BackgroundMusic::update(bool sceneEnded, bool musicOn, int volume) {
-    // Once unlocked, menus, pauses, wins, losses, and restarts do not reset the music.
-    sceneFinished = sceneFinished || sceneEnded;
-    if (!sceneFinished) return;
+void BackgroundMusic::update(bool cutscenePlaying, bool musicOn, int volume) {
+    // Stop without seeking so the current track resumes after the cutscene.
+    if (cutscenePlaying) {
+        if (trackReady && ma_sound_is_playing(&track)) ma_sound_stop(&track);
+        return;
+    }
 
     if (musicOn && !attempted) {
         attempted = true;

@@ -43,9 +43,9 @@ int main() {
         float dt = static_cast<float>(now - previous_time);
         previous_time = now;
         handle_transition(dt);
-        const bool sceneEnded = state != HOME && state != SETTINGS && state != CUTSCENE
-            && cutscene_time >= CUTSCENE_END;
-        audio_manager.updateMusic(sceneEnded);
+        const bool cutscenePlaying = state == CUTSCENE
+            || (state != HOME && state != SETTINGS && cutscene_time < CUTSCENE_END);
+        audio_manager.updateMusic(cutscenePlaying);
 
         int framebufferWidth, framebufferHeight;
         glfwGetFramebufferSize(window, &framebufferWidth, &framebufferHeight);

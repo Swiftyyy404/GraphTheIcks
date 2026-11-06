@@ -24,7 +24,7 @@ class AudioManager {
 
     void setSoundVolume(int x);  // levels go from 0 to 100
     void setMusicVolume(int x);
-    void updateMusic(bool sceneEnded);
+    void updateMusic(bool cutscenePlaying);
     void nextTrack();
     
     void setSoundOn();

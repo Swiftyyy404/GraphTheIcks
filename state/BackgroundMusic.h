@@ -5,7 +5,6 @@
 class BackgroundMusic {
     ma_engine engine{};
     ma_sound track{};
-    bool sceneFinished = false;
     bool attempted = false;
     bool engineReady = false;
     bool trackReady = false;
@@ -20,6 +19,6 @@ public:
     BackgroundMusic(const BackgroundMusic&) = delete;
     BackgroundMusic& operator=(const BackgroundMusic&) = delete;
 
-    void update(bool sceneEnded, bool musicOn, int volume);
+    void update(bool cutscenePlaying, bool musicOn, int volume);
     void nextTrack();
 };
