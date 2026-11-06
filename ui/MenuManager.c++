@@ -52,26 +52,30 @@ MenuManager::MenuManager(TextRenderer* tr) {
 void MenuManager::reset() {
     mainMenuItems = {
         make_button("START GAME", 450, []{ reset_game(); state = CUTSCENE; }),
-        make_button("SOUND SETTINGS", 350, []{ state = SETTINGS; }),
+        make_button("SOUND SETTINGS", 350, []{ settings_return_state = HOME; state = SETTINGS; }),
         make_button("EXIT", 250, []{ exit(0); }),
     };
 
     settingsItems = {
-        make_button("SOUND: ON", 540, []{
+        make_button("SOUND: ON", 540, []
+                    {
             if (audio_manager.soundOn) audio_manager.setSoundOff();
             else                       audio_manager.setSoundOn(); }),
-        make_button("MUSIC: ON", 450, []{
+        make_button("MUSIC: ON", 450, []
+                    {
             if (audio_manager.musicOn) audio_manager.setMusicOff();
             else                       audio_manager.setMusicOn(); }),
-        make_button("VOLUME -", 360, [this]{
+        make_button("VOLUME -", 360, [this]
+                    {
             volume -= 10;
             if (volume < 0) volume = 0;
             audio_manager.setVolume(volume); }),
-        make_button("VOLUME +", 270, [this]{
+        make_button("VOLUME +", 270, [this]
+                    {
             volume += 10;
             if (volume > 100) volume = 100;
             audio_manager.setVolume(volume); }),
-        make_button("BACK", 150, []{ state = HOME; }),
+        make_button("BACK", 150, []{ state = settings_return_state; }),
     };
 
     gameOverItems = {
@@ -80,9 +84,10 @@ void MenuManager::reset() {
     };
 
     pauseItems = {
-        make_button("RESUME", 480, [] { state = PLAY; }),
-        make_button("RESTART", 380, restart),
-        make_button("MAIN MENU", 280, go_home),
+        make_button("RESUME", 500, []{ state = PLAY; }),
+        make_button("SOUND SETTING", 400, []{settings_return_state = PAUSE; state = SETTINGS; }),
+        make_button("RESTART", 300, restart),
+        make_button("MAIN MENU", 200, go_home),
     };
 }
 
