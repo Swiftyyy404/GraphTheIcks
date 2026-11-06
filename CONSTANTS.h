@@ -81,7 +81,8 @@
 #define BASE_X LANES_X
 #define ENEMY_BASE_X (LANES_X + LANE_WIDTH)
 
-#define BASE_MARGIN 40.0f
+#define BASE_MARGIN 20.0f
+#define HOME_BASE_X (BASE_MARGIN - 60.0f)
 #define BASE_CENTER_Y (SCREEN_HEIGHT / 3.0f)
 #define HOME_BASE_WIDTH (BASE_X - BASE_MARGIN * 2.0f)
 #define ENEMY_BASE_WIDTH (SCREEN_WIDTH - ENEMY_BASE_X - BASE_MARGIN)
@@ -101,6 +102,11 @@
 // Keep fractional screen coordinates so both textures use the same pixel scale.
 constexpr float LANE_SCALE_X = SCREEN_WIDTH / 1728.0f;
 constexpr float LANE_SCALE_Y = SCREEN_HEIGHT / 910.0f;
+
+// Fence follows the perspective along the treehouse side of the lanes.
+constexpr float FENCE_X = 275.0f * LANE_SCALE_X;
+constexpr float FENCE_Y = 40.0f * LANE_SCALE_Y;
+constexpr float FENCE_HEIGHT = 400.0f * LANE_SCALE_Y;
 
 const std::vector<float> _LANES_X = {
     337 * LANE_SCALE_X, 355 * LANE_SCALE_X, 368 * LANE_SCALE_X, 379 * LANE_SCALE_X

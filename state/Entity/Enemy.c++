@@ -87,12 +87,10 @@ void Enemy::attack() {
     resetAttackCooldown();
 
     if (type == EnemyType::UpperRangedEnemy) {
-        enemy_arrows.push_back(EnemyArrow{ArrowType::UpperArrow, lane, x - ENEMY_ARROW_X_OFFSET});
         setStatus(EnemyStatus::ATTACKING);
         return;
     }
     if (type == EnemyType::LowerRangedEnemy) {
-        enemy_arrows.push_back(EnemyArrow{ArrowType::LowerArrow, lane, x - ENEMY_ARROW_X_OFFSET});
         setStatus(EnemyStatus::ATTACKING);
         return;
     }
@@ -126,6 +124,15 @@ void Enemy::updateStatus(float dt) {
         tempTime = ATTACK_ANIM_DURATION;
 
     if (statusTime < tempTime) return;
+
+    if (status == EnemyStatus::ATTACKING) {
+        if (type == EnemyType::UpperRangedEnemy) {
+            enemy_arrows.push_back(EnemyArrow{ArrowType::UpperArrow, lane, x - ENEMY_ARROW_X_OFFSET});
+        } else if (type == EnemyType::LowerRangedEnemy) {
+            enemy_arrows.push_back(EnemyArrow{ArrowType::LowerArrow, lane, x - ENEMY_ARROW_X_OFFSET});
+        }
+    }
+
     if (canMove())
         setStatus(EnemyStatus::WALKING);
     else

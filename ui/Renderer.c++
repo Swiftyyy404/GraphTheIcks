@@ -21,6 +21,7 @@ void Renderer::render() {
 
     if (state == PLAY || state == PAUSE || state == WIN || state == LOSE) {
         lane_renderer.render_lanes(rectangle_renderer);
+        base_renderer.render_fence(rectangle_renderer);
         coin_renderer.render_coins(rectangle_renderer);
         player_renderer.render_players(rectangle_renderer);
         enemy_renderer.render_enemies(rectangle_renderer);

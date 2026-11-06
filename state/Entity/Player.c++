@@ -99,7 +99,6 @@ void Player::attack() {
     }
 
     if (type == PlayerType::RangedPlayer) {
-        player_arrows.push_back(PlayerArrow{lane, x + PLAYER_WIDTH + PLAYER_ARROW_X_OFFSET});
         return;
     }
 
@@ -157,6 +156,10 @@ void Player::updateStatus(float dt) {
         tempTime = ATTACK_ANIM_DURATION;
 
     if (statusTime < tempTime)  return;
+
+    if (status == PlayerStatus::ATTACKING && type == PlayerType::RangedPlayer) {
+        player_arrows.push_back(PlayerArrow{lane, x + PLAYER_WIDTH + PLAYER_ARROW_X_OFFSET});
+    }
 
     if(canMove())
         setStatus(PlayerStatus::WALKING);
