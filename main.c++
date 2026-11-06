@@ -31,8 +31,6 @@ int main() {
     glEnable(GL_BLEND);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
-    lanes.resize(NUM_LANES);
-    cards = {Card{MELEE_PLAYER_COST}, Card{RANGED_PLAYER_COST}, Card{DEFENSE_PLAYER_COST}};
     glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
     init_input();
     audio::init();
@@ -40,6 +38,8 @@ int main() {
     Renderer renderer;
     global_menu_manager = &renderer.get_menu_manager();
     double previous_time = glfwGetTime();
+
+    init_state();
 
     while (!glfwWindowShouldClose(window)) {
         glfwPollEvents();
@@ -62,5 +62,6 @@ int main() {
     audio::shutdown();
     glfwDestroyWindow(window);
     glfwTerminate();
+    
     return 0;
 }

@@ -13,6 +13,7 @@ find_package(OpenGL REQUIRED)
 add_executable(OpenGLStarter
     main.c++
     audio.c++
+    State.c++
 
     ui/RectangleRenderer.c++
     ui/TextRenderer.c++

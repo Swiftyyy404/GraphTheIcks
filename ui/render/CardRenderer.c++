@@ -25,9 +25,9 @@ void CardRenderer::render_cards(RectangleRenderer& rectangle_renderer, float y_o
     const glm::vec4 outline_color(1.0f, 0.85f, 0.4f, 1.0f);
     const float outline_width = 3.0f;
 
-    for (int i = 0; i < 3; ++i) {
+    for (int i = 0; i < cards.size(); ++i) {
         const float x = CARD_X + i * (CARD_WIDTH + CARD_GAP);
-        const bool buyable = i < cards.size() && cards[i].buyable;
+        const bool buyable = cards[i].isBuyable();
         const bool hovered = buyable && cards[i].hovered;
         const bool selected = buyable && cards[i].selected;
 

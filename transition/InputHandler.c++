@@ -74,9 +74,6 @@ static bool any_attacker_alive() {
 void handle_input_play() {
     if (state != PLAY) return;
 
-    for (int i = 0; i < cards.size(); i++)
-        cards[i].updateBuyable(coin_count, i != 2 || any_attacker_alive());
-
     if (escTapped) {
         escTapped = false;
         jumpTapped = false; // don't let a W/S pressed now fire after resume
@@ -101,7 +98,7 @@ void handle_input_play() {
             bool playerPlaced = false;
 
             for (int j = 0; j < cards.size() && j < 3; j++) {
-                if (cards[j].selected && cards[j].buyable && coin_count >= cards[j].getCost()) {
+                if (cards[j].selected) {
                     cards[j].deselect();
 
                     PlayerType type = (j == 0 ? PlayerType::MeleePlayer :
@@ -129,6 +126,9 @@ void handle_input_play() {
             }
 
             if (playerPlaced) {
+                for (auto& c : cards) {
+                    c.setBuyable(true);
+                }   
                 // If we just placed a player, don't toggle lane selection
                 continue;
             }
@@ -143,7 +143,6 @@ void handle_input_play() {
 
     /* -------         Handle mouse clicking cards -----------  */
     for (int i = 0; i < cards.size(); i++) {
-        cards[i].updateBuyable(coin_count, i != 2 || any_attacker_alive());
         if (!cards[i].buyable) continue;
 
         const bool hovered = inside(mouseX, mouseY,
