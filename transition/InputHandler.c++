@@ -235,7 +235,7 @@ void handle_input_home() {
 void handle_input_settings(){
     if (escTapped) { // back to main menu
         escTapped = false;
-        state = HOME;
+        state = settings_return_state;
         return;
     }
 

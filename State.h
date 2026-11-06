@@ -44,4 +44,6 @@ inline bool melee_selected;
 
 inline WaveManager wave_manager;
 
+inline GameState settings_return_state = HOME;
+
 void init_state();
