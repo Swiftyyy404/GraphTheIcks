@@ -174,8 +174,11 @@ void MenuManager::drawSettings(RectangleRenderer &renderer) {
     renderer.draw(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT, 0, glm::vec4(0, 0, 0, 0.55f));
     draw_centered(*textRenderer, renderer, "SETTINGS", 850);
 
-    const std::string levels = "SOUND " + std::to_string(audio_manager.soundVolume)
-        + "%    MUSIC " + std::to_string(audio_manager.musicVolume) + "%";
+    const std::string soundLevel = audio_manager.soundOn
+        ? std::to_string(audio_manager.soundVolume) + "%" : "OFF";
+    const std::string musicLevel = audio_manager.musicOn
+        ? std::to_string(audio_manager.musicVolume) + "%" : "OFF";
+    const std::string levels = "SOUND " + soundLevel + "    MUSIC " + musicLevel;
     draw_centered(*textRenderer, renderer, levels, 790, glm::vec4(0.8f, 0.8f, 0.8f, 1.0f));
 
     settingsItems[0].text = audio_manager.soundOn ? "SOUND: ON" : "SOUND: OFF";
