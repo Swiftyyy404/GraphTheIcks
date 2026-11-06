@@ -210,14 +210,13 @@ CutsceneRenderer::CutsceneRenderer() {
         cloud_textures[1] = load_texture("sprites/cutscene/CLOUD_2.png");
         flag_texture = load_texture("sprites/cutscene/FLAG.png");
 
-        // numbers are in pixels of the png: (frames, height of the character, x of the character, y of the feet)
-        // Visible body heights and feet anchors, not the padded cell dimensions.
-        // Finn's attack height excludes the raised sword so his body keeps its size.
-        load(finn_jump, "sprites/fin/FIN_JUMPING.png", 8, 505, 320, 42);
+        // numbers are in pixels of one frame of the png: (frames, height of the character, x of the character, gap under the feet)
+        //finn's attack height doesnt count the sword
+        load(finn_jump, "sprites/fin/FIN_JUMPING.png", 8, 279, 320, 130);
         load(finn_attack, "sprites/fin/FIN_ATTACKING.png", 7, 86, 100, 38);
         load(ice_king_fly, "sprites/ice-king/ICE_KING_WALKING.png", 6, 88, 110, 42);
-        load(ice_king_attack, "sprites/ice-king/ICE_KING_ATTACK.png", 4, 355, 250, 46);
-        load(penguin_walk, "sprites/gunter/GUNTER_WALKING.png", 8, 326, 135, 198);
+        load(ice_king_attack, "sprites/ice-king/ICE_KING_ATTACK.png", 4, 205, 250, 97);
+        load(penguin_walk, "sprites/gunter/GUNTER_WALKING.png", 8, 279, 345, 188);
         load(ice_bolt, "sprites/projectile/SNOW.png", 2, 678, 21, 340);              // tip
         load(ice_bolt_hit, "sprites/projectile/SNOW_EXPLOSION.png", 2, 664, 550, 355); // centre
     } catch (...) {
