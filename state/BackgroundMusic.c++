@@ -18,7 +18,7 @@ void BackgroundMusic::update(bool sceneEnded, bool musicOn, int volume) {
         ma_result result = ma_engine_init(nullptr, &engine);
         engineReady = result == MA_SUCCESS;
         if (engineReady) {
-            result = ma_sound_init_from_file(&engine, "sounds/Background Sound.wav",
+            result = ma_sound_init_from_file(&engine, "sounds/Background sound.mp3",
                 MA_SOUND_FLAG_STREAM | MA_SOUND_FLAG_NO_SPATIALIZATION,
                 nullptr, nullptr, &track);
             trackReady = result == MA_SUCCESS;
