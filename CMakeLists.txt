@@ -37,6 +37,7 @@ add_executable(OpenGLStarter
 
     state/Lane.c++
     state/AudioManager.c++
+    state/BackgroundMusic.c++
     state/Card.c++
     state/Coin.c++
     state/PlayerArrow.c++
