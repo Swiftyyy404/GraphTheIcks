@@ -49,6 +49,15 @@ void handle_play(float dt) {
         p.updateAttackCooldown(dt);
         p.updateStatus(dt);
     }
+
+    for (std::size_t i = 0; i < players.size();) {
+        if (players[i].x > ENEMY_BASE_X) {
+            players.erase(players.begin() + i);
+        } else {
+            ++i;
+        }
+    }
+
     for (auto& e : enemies) {
         if (e.canMove()) {
             e.move(dt);

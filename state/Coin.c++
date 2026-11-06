@@ -28,6 +28,9 @@ void Coin::collect() {
     if (coin == coins.end()) return;
 
     coin_count += 10;
+    if (audio_manager.soundOn) {
+        audio_manager.play_sound("sounds/Coin Collection.wav");
+    }
     coins.erase(coin);
 }
 

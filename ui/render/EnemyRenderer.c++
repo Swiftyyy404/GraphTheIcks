@@ -22,12 +22,12 @@ EnemyRenderer::EnemyRenderer() {
     try {
         // el upper ranged enemy
         upperRanged[idx(EnemyStatus::WALKING)].load("sprites/ice-king/ICE_KING_WALKING.png", 6);
-        upperRanged[idx(EnemyStatus::ATTACKING)].load("sprites/ice-king/ICE_KING_ATTACK.png", 4);
+        upperRanged[idx(EnemyStatus::ATTACKING)].load("sprites/ice-king/ICE_KING_ATTACK.png", ICE_KING_ATTACK_FRAMES);
         upperRanged[idx(EnemyStatus::DYING)].load("sprites/ice-king/ICE_KING_DYING.png", 6);
 
         // dah lower ranged enemy
         lowerRanged[idx(EnemyStatus::WALKING)].load("sprites/gunter/GUNTER_WALKING.png", 8);
-        lowerRanged[idx(EnemyStatus::ATTACKING)].load("sprites/gunter/GUNTER_ATTACKING.png", 6);
+        lowerRanged[idx(EnemyStatus::ATTACKING)].load("sprites/gunter/GUNTER_ATTACKING.png", PENGUIN_ATTACK_FRAMES);
         lowerRanged[idx(EnemyStatus::DYING)].load("sprites/gunter/GUNTER_DYING.png", 6);
 
         // melee enemy!

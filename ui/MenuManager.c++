@@ -69,11 +69,13 @@ void MenuManager::reset() {
                     {
             volume -= 10;
             if (volume < 0) volume = 0;
+            audio_manager.volume = volume;
             audio_manager.setVolume(volume); }),
         make_button("VOLUME +", 270, [this]
                     {
             volume += 10;
             if (volume > 100) volume = 100;
+            audio_manager.volume = volume;
             audio_manager.setVolume(volume); }),
         make_button("BACK", 150, []{ state = settings_return_state; }),
     };

@@ -33,7 +33,7 @@ PlayerRenderer::PlayerRenderer() {
         fin[idx(PlayerStatus::DYING)].load("sprites/fin/FIN_DYING.png", 11);
 
         flame_princess[idx(PlayerStatus::WALKING)].load("sprites/flame_princess/FLAME_PRINCESS_WALKING.png", 8);
-        flame_princess[idx(PlayerStatus::ATTACKING)].load("sprites/flame_princess/FLAME_PRINCESS_ATTACKING.png", 4);
+        flame_princess[idx(PlayerStatus::ATTACKING)].load("sprites/flame_princess/FLAME_PRINCESS_ATTACKING.png", PRINCESS_ATTACK_FRAMES);
         flame_princess[idx(PlayerStatus::JUMPING)].load("sprites/flame_princess/FLAME_PRINCESS_JUMPING.png", 8);
         flame_princess[idx(PlayerStatus::DUCKING)].load("sprites/flame_princess/FLAME_PRINCESS_DUCKING.png", 3);
         flame_princess[idx(PlayerStatus::DYING)].load("sprites/flame_princess/FLAME_PRINCESS_DYING.png", 6);
