@@ -18,10 +18,6 @@ void Player::move(float dt) {
     if (!canMove()) return;
 
     x += dt * PLAYER_SPEED;
-
-    if(x > ENEMY_BASE_X){
-        health = 0;
-    }
 } 
 
 void Player::takeDamage(int dmg) {
