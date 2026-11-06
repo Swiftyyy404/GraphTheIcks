@@ -20,7 +20,6 @@ static const glm::vec2 GUNTER_START = {2000, 330};
 static const glm::vec2 GUNTER_SPOT = {1370, 330};
 static const glm::vec2 CAVE = {1565 * LANE_SCALE_X, (910 - 755) * LANE_SCALE_Y};
 static const glm::vec2 BOLT_TARGET = {FINN_FORWARD.x, FINN_FORWARD.y + 35};
-// Hand in frame 2, measured from the top-left of its 512 x 460 cell.
 static const glm::vec2 ICE_KING_HAND_PIXEL = {90, 220};
 static const glm::vec2 ICE_KING_HEAD = {-10, 175};
 
