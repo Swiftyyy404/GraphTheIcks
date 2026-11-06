@@ -82,7 +82,7 @@ void PlayerRenderer::render_players(RectangleRenderer &rectangle_renderer) {
         const glm::vec4 tint = glm::vec4(1.0f, h, h, 1.0f);
 
         rectangle_renderer.draw(x, y, width, height, sheet.texture, tint, sheet.frameUV(frame));
-        drawHealthBar(rectangle_renderer, x, y + height, width, p.getHealthRatio());
+        drawHealthBar(rectangle_renderer, x, y + height * HEAD_TOP, width, p.getHealthRatio());
     }
 }
 

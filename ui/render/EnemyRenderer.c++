@@ -80,7 +80,7 @@ void EnemyRenderer::render_enemies(RectangleRenderer &rectangle_renderer) {
         const glm::vec4 tint = glm::vec4(1.0f, h, h, 1.0f); // Reddish tint as health drops
 
         rectangle_renderer.draw(x, y, width, height, sheet.texture, tint, sheet.frameUV(frame));
-        drawHealthBar(rectangle_renderer, x, y + height, width, h);
+        drawHealthBar(rectangle_renderer, x, y + height * HEAD_TOP, width, h);
     }
 }
 
