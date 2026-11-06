@@ -5,7 +5,7 @@
 #include <ui/TextRenderer.h>
 #include <ui/RectangleRenderer.h>
 #include <cstdlib>
-#include <cstdio>
+#include <string>
 
 #define BUTTON_W 360.0f
 #define BUTTON_H 70.0f
@@ -16,9 +16,9 @@ static MenuButton make_button(const char* text, float y, std::function<void()> o
     return MenuButton{text, {BUTTON_X, y}, {BUTTON_W, BUTTON_H}, false, onClick};
 }
 
-static void draw_centered(TextRenderer& text, RectangleRenderer& r, const char* s, float y, glm::vec4 color = glm::vec4(1.0f)) {
-    float x = (SCREEN_WIDTH - text.measureWidth(s)) / 2.0f;
-    text.draw(r, s, x, y, color);
+static void draw_centered(TextRenderer& text, RectangleRenderer& r, const std::string& s, float y, glm::vec4 color = glm::vec4(1.0f)) {
+    float x = (SCREEN_WIDTH - text.measureWidth(s.c_str())) / 2.0f;
+    text.draw(r, s.c_str(), x, y, color);
 }
 
 static void draw_button(TextRenderer& text, RectangleRenderer& r, const MenuButton& b) {
@@ -98,7 +98,7 @@ void MenuManager::drawMainMenu(RectangleRenderer& renderer) {
     if (!textRenderer) return;
 
     renderer.draw(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT, 0, glm::vec4(0, 0, 0, 0.35f));
-    draw_centered(*textRenderer, renderer, gameTitle.c_str(), 700);
+    draw_centered(*textRenderer, renderer, gameTitle, 700);
 
     for (auto& b : mainMenuItems)
         draw_button(*textRenderer, renderer, b);
