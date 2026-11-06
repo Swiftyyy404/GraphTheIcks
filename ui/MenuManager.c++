@@ -116,6 +116,9 @@ void MenuManager::handleClick() {
 
     for (auto& b : *buttons) {
         if (b.isHovered) {
+            if (audio_manager.soundOn) {
+                audio_manager.play_sound("sounds/Button Click.wav");
+            }
             b.onClick();
             return;
         }
