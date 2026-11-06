@@ -23,7 +23,7 @@ void handle_input_pause();
 void handle_input_win();
 void handle_input_lose();
 void handle_input_home();
-
+void handle_input_settings();
 
 //click to choose a lane 
 //then  click to choose a player card 

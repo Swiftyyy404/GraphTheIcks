@@ -24,6 +24,8 @@ class MenuManager {
     std::vector<MenuButton> mainMenuItems;
     std::vector<MenuButton> gameOverItems;
     std::vector<MenuButton> pauseItems;
+    std::vector<MenuButton> settingsItems;
+    int volume = 100;
     std::string gameTitle = "LANE TIME";
     TextRenderer* textRenderer;
 
@@ -37,5 +39,8 @@ public:
     void drawMainMenu(RectangleRenderer& renderer);
     void drawGameOver(RectangleRenderer& renderer, bool won);
     void drawPause(RectangleRenderer& renderer);
+    void drawSettings(RectangleRenderer &renderer);
     void set_text_renderer(TextRenderer* tr) { textRenderer = tr; }
 };
+
+inline MenuManager *global_menu_manager = nullptr;

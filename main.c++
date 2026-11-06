@@ -11,8 +11,6 @@
 #include <transition/Transition.h>
 
 GLFWwindow* window = nullptr;
-// zawedt dah hena 3shan ywary el main menu
-MenuManager* global_menu_manager = nullptr;
 
 void framebuffer_size_callback(GLFWwindow* window, int width, int height) {
     glViewport(0, 0, width, height);

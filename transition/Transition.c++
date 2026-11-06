@@ -158,6 +158,9 @@ void handle_transition(float dt) {
     if (state == HOME) {
         handle_input_home();
     }
+    if (state == SETTINGS) {
+        handle_input_settings();
+    }
 
     mouseClicked = false;
     escTapped = false;
