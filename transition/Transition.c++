@@ -11,7 +11,7 @@ namespace {
 
     bool has_lost() {
         for (const auto& e : enemies) {
-            if (e.x <= BASE_X) {
+            if (e.x <= BASE_X - LOSS_BOUNDARY_OFFSET) {
                 return true;
             }
         }
