@@ -18,7 +18,7 @@ enum GameState {
     CUTSCENE
 };
 
-inline int coin_count = STARTING_COINS;
+inline int coin_count;
 inline float current_time = 0.0f;
 inline float cutscene_time = 0.0f;
 
@@ -41,3 +41,4 @@ inline bool melee_selected;
 
 inline WaveManager wave_manager;
 
+void init_state();

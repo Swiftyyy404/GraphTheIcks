@@ -88,6 +88,18 @@
 #define BASE_CENTER_Y (SCREEN_HEIGHT / 3.0f)
 #define HOME_BASE_WIDTH (BASE_X - BASE_MARGIN * 2.0f)
 #define ENEMY_BASE_WIDTH (SCREEN_WIDTH - ENEMY_BASE_X - BASE_MARGIN)
+// Preserve the base PNG aspect ratios and center both bases vertically.
+#define HOME_BASE_HEIGHT (HOME_BASE_WIDTH * 1448.0f / 1086.0f)
+#define ENEMY_BASE_HEIGHT (ENEMY_BASE_WIDTH * 1214.0f / 1295.0f)
+#define HOME_BASE_Y (BASE_CENTER_Y - HOME_BASE_HEIGHT / 2.0f)
+#define ENEMY_BASE_Y (BASE_CENTER_Y - ENEMY_BASE_HEIGHT / 2.0f)
+
+// Eight 168x148 frames; anchor to the pole in the 1086x1448 home base PNG.
+#define FLAG_FRAME_COUNT 8
+#define FLAG_ANIMATION_FPS 10.0f
+#define FLAG_WIDTH (HOME_BASE_WIDTH * 168.0f / 1086.0f)
+#define FLAG_X (HOME_BASE_X + HOME_BASE_WIDTH * 570.0f / 1086.0f)
+#define FLAG_Y (HOME_BASE_Y + HOME_BASE_HEIGHT * (1448.0f - 278.0f) / 1448.0f)
 
 #define JUMP_DURATION 0.7f
 #define DUCK_DURATION 0.7f
@@ -115,6 +127,7 @@ constexpr float LANE_SCALE_Y = SCREEN_HEIGHT / 910.0f;
 constexpr float FENCE_X = 275.0f * LANE_SCALE_X;
 constexpr float FENCE_Y = 40.0f * LANE_SCALE_Y;
 constexpr float FENCE_HEIGHT = 400.0f * LANE_SCALE_Y;
+constexpr float FENCE_WIDTH = FENCE_HEIGHT * 724.0f / 2171.0f;
 
 const std::vector<float> _LANES_X = {
     337 * LANE_SCALE_X, 355 * LANE_SCALE_X, 368 * LANE_SCALE_X, 379 * LANE_SCALE_X

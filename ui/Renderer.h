@@ -3,6 +3,7 @@
 #include <ui/render/LaneRenderer.h>
 #include <ui/render/CloudRenderer.h>
 #include <ui/render/UnicornRenderer.h>
+#include <ui/render/FlagRenderer.h>
 #include <ui/render/BaseRenderer.h>
 #include <ui/RectangleRenderer.h>
 #include <ui/render/PlayerRenderer.h>
@@ -24,6 +25,7 @@ class Renderer {
     LaneRenderer lane_renderer;
     CloudRenderer cloud_renderer;
     UnicornRenderer unicorn_renderer;
+    FlagRenderer flag_renderer;
     BaseRenderer base_renderer;
     PlayerRenderer player_renderer;
     EnemyRenderer enemy_renderer;

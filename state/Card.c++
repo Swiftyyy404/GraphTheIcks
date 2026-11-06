@@ -1,4 +1,7 @@
+#pragma once
+
 #include <state/Card.h>
+#include <State.h>
 
 Card::Card(int _cost) {
     cost = _cost;
@@ -8,12 +11,12 @@ int Card::getCost() const {
     return cost;
 }
 
-void Card::updateBuyable(int coins, bool allowed) {
-    buyable = allowed && coins >= cost;
-    if (!buyable) {
-        deselect();
-        unhover();
-    }
+void Card::setBuyable(bool b) {
+    buyable = b;
+}
+
+bool Card::isBuyable() {
+    return buyable && coin_count >= cost;
 }
 
 void Card::select() {

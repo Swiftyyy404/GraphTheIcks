@@ -19,6 +19,7 @@ void Renderer::render() {
     cloud_renderer.render_clouds(rectangle_renderer);
     unicorn_renderer.render_unicorn(rectangle_renderer);
     base_renderer.render_bases(rectangle_renderer);
+    flag_renderer.render_flag(rectangle_renderer);
 
     if (state == PLAY || state == PAUSE || state == WIN || state == LOSE) {
         lane_renderer.render_lanes(rectangle_renderer);
@@ -61,6 +62,7 @@ void Renderer::exterminate() {
     lane_renderer.exterminate();
     cloud_renderer.exterminate();
     unicorn_renderer.exterminate();
+    flag_renderer.exterminate();
     base_renderer.exterminate();
     player_renderer.exterminate();
     enemy_renderer.exterminate();

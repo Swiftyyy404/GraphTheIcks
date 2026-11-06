@@ -164,24 +164,5 @@ void handle_transition(float dt) {
 }
 
 void reset_game(){
-    coin_count = STARTING_COINS;
-    players.clear();
-    enemies.clear();
-    coins.clear();
-    player_arrows.clear();
-    enemy_arrows.clear();
-
-    for(auto& lane: lanes) { 
-        lane.deselect(); lane.unhover(); 
-    }
-
-    for (int i = 0; i < cards.size(); i++) {
-        cards[i].deselect();
-        cards[i].unhover();
-        cards[i].updateBuyable(coin_count, i != 2);
-    }
-
-    current_time = 0.0f;
-    cutscene_time = 0.0f;
-    wave_manager.reset();
+    init_state();
 }
