@@ -1,11 +1,13 @@
 #pragma once
 
 #include <miniaudio.h>
+#include "BackgroundMusic.h"
 
 class AudioManager {
   private:
     ma_engine engine{};
     bool initialized = false;
+    BackgroundMusic backgroundMusic;
 
 
   public:
@@ -22,6 +24,8 @@ class AudioManager {
 
     void setSoundVolume(int x);  // levels go from 0 to 100
     void setMusicVolume(int x);
+    void updateMusic(bool sceneEnded);
+    void nextTrack();
     
     void setSoundOn();
     void setMusicOn();

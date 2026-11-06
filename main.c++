@@ -9,7 +9,6 @@
 #include <ui/Renderer.h>
 #include <ui/MenuManager.h>
 #include <transition/Transition.h>
-#include <state/BackgroundMusic.h>
 
 GLFWwindow* window = nullptr;
 
@@ -37,7 +36,6 @@ int main() {
     double previous_time = glfwGetTime();
 
     init_state();
-    BackgroundMusic backgroundMusic;
 
     while (!glfwWindowShouldClose(window)) {
         glfwPollEvents();
@@ -47,7 +45,7 @@ int main() {
         handle_transition(dt);
         const bool sceneEnded = state != HOME && state != SETTINGS && state != CUTSCENE
             && cutscene_time >= CUTSCENE_END;
-        backgroundMusic.update(sceneEnded, audio_manager.musicOn, audio_manager.musicVolume);
+        audio_manager.updateMusic(sceneEnded);
 
         int framebufferWidth, framebufferHeight;
         glfwGetFramebufferSize(window, &framebufferWidth, &framebufferHeight);

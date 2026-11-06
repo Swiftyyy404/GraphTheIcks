@@ -57,23 +57,24 @@ void MenuManager::reset() {
     };
 
     settingsItems = {
-        make_button("SOUND: ON", 680, []
+        make_button("SOUND: ON", 690, []
                     {
             if (audio_manager.soundOn) audio_manager.setSoundOff();
             else                       audio_manager.setSoundOn(); }),
-        make_button("MUSIC: ON", 590, []
+        make_button("MUSIC: ON", 605, []
                     {
             if (audio_manager.musicOn) audio_manager.setMusicOff();
             else                       audio_manager.setMusicOn(); }),
-        make_button("SOUND VOLUME -", 500, []{
+        make_button("SOUND VOLUME -", 520, []{
             audio_manager.setSoundVolume(audio_manager.soundVolume - 10); }),
-        make_button("SOUND VOLUME +", 410, []{
+        make_button("SOUND VOLUME +", 435, []{
             audio_manager.setSoundVolume(audio_manager.soundVolume + 10); }),
-        make_button("MUSIC VOLUME -", 320, []{
+        make_button("MUSIC VOLUME -", 350, []{
             audio_manager.setMusicVolume(audio_manager.musicVolume - 10); }),
-        make_button("MUSIC VOLUME +", 230, []{
+        make_button("MUSIC VOLUME +", 265, []{
             audio_manager.setMusicVolume(audio_manager.musicVolume + 10); }),
-        make_button("BACK", 120, []{ state = settings_return_state; }),
+        make_button("Next Track", 180, []{ audio_manager.nextTrack(); }),
+        make_button("BACK", 95, []{ state = settings_return_state; }),
     };
 
     gameOverItems = {

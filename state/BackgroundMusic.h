@@ -9,6 +9,10 @@ class BackgroundMusic {
     bool attempted = false;
     bool engineReady = false;
     bool trackReady = false;
+    int currentTrack = 0;
+    bool trackNeedsLoading = true;
+
+    void loadTrack();
 
 public:
     BackgroundMusic() = default;
@@ -17,4 +21,5 @@ public:
     BackgroundMusic& operator=(const BackgroundMusic&) = delete;
 
     void update(bool sceneEnded, bool musicOn, int volume);
+    void nextTrack();
 };

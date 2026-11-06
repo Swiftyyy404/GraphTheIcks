@@ -41,6 +41,14 @@ void AudioManager::setMusicVolume(int x) {
     musicVolume = std::clamp(x, 0, 100);
 }
 
+void AudioManager::updateMusic(bool sceneEnded) {
+    backgroundMusic.update(sceneEnded, musicOn, musicVolume);
+}
+
+void AudioManager::nextTrack() {
+    backgroundMusic.nextTrack();
+}
+
 void AudioManager::shutdown() {
     ma_engine_uninit(&engine);
 }
