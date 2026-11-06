@@ -51,8 +51,27 @@ MenuManager::MenuManager(TextRenderer* tr) {
 
 void MenuManager::reset() {
     mainMenuItems = {
-        make_button("START GAME", 450, [] { reset_game(); state = CUTSCENE; }),
-        make_button("EXIT", 350, [] { exit(0); }),
+        make_button("START GAME", 450, []{ reset_game(); state = CUTSCENE; }),
+        make_button("SOUND SETTINGS", 350, []{ state = SETTINGS; }),
+        make_button("EXIT", 250, []{ exit(0); }),
+    };
+
+    settingsItems = {
+        make_button("SOUND: ON", 540, []{
+            if (audio_manager.soundOn) audio_manager.setSoundOff();
+            else                       audio_manager.setSoundOn(); }),
+        make_button("MUSIC: ON", 450, []{
+            if (audio_manager.musicOn) audio_manager.setMusicOff();
+            else                       audio_manager.setMusicOn(); }),
+        make_button("VOLUME -", 360, [this]{
+            volume -= 10;
+            if (volume < 0) volume = 0;
+            audio_manager.setVolume(volume); }),
+        make_button("VOLUME +", 270, [this]{
+            volume += 10;
+            if (volume > 100) volume = 100;
+            audio_manager.setVolume(volume); }),
+        make_button("BACK", 150, []{ state = HOME; }),
     };
 
     gameOverItems = {
@@ -71,6 +90,8 @@ std::vector<MenuButton>* MenuManager::current_buttons() {
     if (state == HOME) return &mainMenuItems;
     if (state == PAUSE) return &pauseItems;
     if (state == WIN || state == LOSE) return &gameOverItems;
+    if (state == SETTINGS) return &settingsItems;
+
     return nullptr;
 }
 
@@ -137,5 +158,22 @@ void MenuManager::drawPause(RectangleRenderer& renderer) {
     draw_centered(*textRenderer, renderer, info, 610, glm::vec4(0.8f, 0.8f, 0.8f, 1.0f));
 
     for (auto& b : pauseItems)
+        draw_button(*textRenderer, renderer, b);
+}
+
+void MenuManager::drawSettings(RectangleRenderer &renderer) {
+    if (!textRenderer)
+        return;
+
+    renderer.draw(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT, 0, glm::vec4(0, 0, 0, 0.55f));
+    draw_centered(*textRenderer, renderer, "SETTINGS", 700);
+
+    int shownVol = (!audio_manager.soundOn && !audio_manager.musicOn) ? 0 : volume;
+    draw_centered(*textRenderer, renderer, "VOLUME " + std::to_string(shownVol), 630, glm::vec4(0.8f, 0.8f, 0.8f, 1.0f));
+
+    settingsItems[0].text = audio_manager.soundOn ? "SOUND: ON" : "SOUND: OFF";
+    settingsItems[1].text = audio_manager.musicOn ? "MUSIC: ON" : "MUSIC: OFF";
+
+    for (auto &b : settingsItems)
         draw_button(*textRenderer, renderer, b);
 }

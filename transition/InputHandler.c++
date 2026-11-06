@@ -4,9 +4,6 @@
 #include <CONSTANTS.h>
 #include <ui/MenuManager.h>
 
-//global menumanager pointer, 2 be assigned by Renderer or Main
-extern MenuManager* global_menu_manager;
-
 namespace {
     bool inside(int x, int y, float bottom_left_x, float bottom_left_y, float width, float height) {
         return
@@ -226,6 +223,22 @@ void handle_input_lose() {
 }
 
 void handle_input_home() {
+    if (global_menu_manager) {
+        global_menu_manager->update({(float)mouseX, (float)mouseY});
+        if (mouseClicked) {
+            global_menu_manager->handleClick();
+            mouseClicked = false;
+        }
+    }
+}
+
+void handle_input_settings(){
+    if (escTapped) { // back to main menu
+        escTapped = false;
+        state = HOME;
+        return;
+    }
+
     if (global_menu_manager) {
         global_menu_manager->update({(float)mouseX, (float)mouseY});
         if (mouseClicked) {

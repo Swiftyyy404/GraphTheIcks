@@ -50,6 +50,8 @@ void Renderer::render() {
 void Renderer::render_menu() {
     if (state == HOME)
         menu_manager.drawMainMenu(rectangle_renderer);
+    else if (state == SETTINGS)
+        menu_manager.drawSettings(rectangle_renderer);
     else if (state == PAUSE)
         menu_manager.drawPause(rectangle_renderer);
     else if (state == WIN || state == LOSE)

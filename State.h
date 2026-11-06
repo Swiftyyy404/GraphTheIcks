@@ -16,6 +16,7 @@ enum GameState {
     WIN,
     LOSE,
     HOME,
+    SETTINGS,
     CUTSCENE
 };
 
