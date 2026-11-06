@@ -152,6 +152,9 @@ void handle_input_play() {
             const bool select = !cards[i].selected;
             for (auto& card : cards) card.deselect();
             if (select) cards[i].select();
+            if (audio_manager.soundOn) {
+                audio_manager.play_sound("sounds/Button Click.wav");
+            }
         }
     }
 
