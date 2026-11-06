@@ -217,8 +217,8 @@ CutsceneRenderer::CutsceneRenderer() {
         load(ice_king_fly, "sprites/ice-king/ICE_KING_WALKING.png", 6, 88, 110, 42);
         load(ice_king_attack, "sprites/ice-king/ICE_KING_ATTACK.png", 4, 205, 250, 97);
         load(penguin_walk, "sprites/gunter/GUNTER_WALKING.png", 8, 279, 345, 188);
-        load(ice_bolt, "sprites/projectile/SNOW.png", 2, 678, 21, 340);              // tip
-        load(ice_bolt_hit, "sprites/projectile/SNOW_EXPLOSION.png", 2, 664, 550, 355); // centre
+        load(ice_bolt, "sprites/projectile/SNOW.png", 2, 678, 21, 340);
+        load(ice_bolt_hit, "sprites/projectile/SNOW_EXPLOSION.png", 2, 664, 550, 355);
     } catch (...) {
         exterminate();
         throw;
@@ -243,7 +243,7 @@ void CutsceneRenderer::draw_sky(RectangleRenderer &rr, float t) {
         rr.draw(x, y, w, h, cloud_textures[i]);
     }
 
-    // flag is cut into 12 thin strips, each one moves up/down a bit more than the one before it
+    // flag is turned into 12 vertical parts, each one moves up/down a little more than the one before it
     int strips = 12;
     float flag_x = bg_x(213);
     float flag_y = bg_y(385);
@@ -398,7 +398,7 @@ void CutsceneRenderer::draw_characters(RectangleRenderer &rr, float t) {
 }
 
 void CutsceneRenderer::draw_effects(RectangleRenderer &rr, float t) {
-    // hearts above the ice king ('o' is the white shine)
+    // hearts above the ice king
     static const char *HEART[6] = {
         ".##.##.",
         "#o#####",
