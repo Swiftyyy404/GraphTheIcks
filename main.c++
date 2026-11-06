@@ -47,7 +47,7 @@ int main() {
         handle_transition(dt);
         const bool sceneEnded = state != HOME && state != SETTINGS && state != CUTSCENE
             && cutscene_time >= CUTSCENE_END;
-        backgroundMusic.update(sceneEnded, audio_manager.musicOn, audio_manager.volume);
+        backgroundMusic.update(sceneEnded, audio_manager.musicOn, audio_manager.musicVolume);
 
         int framebufferWidth, framebufferHeight;
         glfwGetFramebufferSize(window, &framebufferWidth, &framebufferHeight);

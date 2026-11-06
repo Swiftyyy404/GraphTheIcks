@@ -1,10 +1,12 @@
 #define MINIAUDIO_IMPLEMENTATION
 #include "AudioManager.h"
+#include <algorithm>
 #include <iostream>
 
 AudioManager::AudioManager() {
     const ma_result result = ma_engine_init(nullptr, &engine);
-    setVolume(volume);
+    initialized = result == MA_SUCCESS;
+    setSoundVolume(soundVolume);
 }
 
 void AudioManager::play_sound(const char* path) {
@@ -30,8 +32,13 @@ void AudioManager::setMusicOff() {
     musicOn = false;
 }
 
-void AudioManager::setVolume(int volume) {
-    ma_engine_set_volume(&engine, volume / 100.0f);
+void AudioManager::setSoundVolume(int x) {
+    soundVolume = std::clamp(x, 0, 100);
+    if (initialized) ma_engine_set_volume(&engine, soundVolume / 100.0f);
+}
+
+void AudioManager::setMusicVolume(int x) {
+    musicVolume = std::clamp(x, 0, 100);
 }
 
 void AudioManager::shutdown() {

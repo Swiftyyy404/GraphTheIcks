@@ -10,7 +10,8 @@ class AudioManager {
 
   public:
     bool soundOn = true, musicOn = true;
-    int volume = 100;
+    int soundVolume = 100;
+    int musicVolume = 100;
 
     AudioManager();
 
@@ -19,7 +20,8 @@ class AudioManager {
 
     void play_sound(const char* path);
 
-    void setVolume(int x);  // x goes from 0 to 100
+    void setSoundVolume(int x);  // levels go from 0 to 100
+    void setMusicVolume(int x);
     
     void setSoundOn();
     void setMusicOn();

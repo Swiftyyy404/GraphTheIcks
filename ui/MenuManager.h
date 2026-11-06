@@ -25,7 +25,6 @@ class MenuManager {
     std::vector<MenuButton> gameOverItems;
     std::vector<MenuButton> pauseItems;
     std::vector<MenuButton> settingsItems;
-    int volume = 100;
     std::string gameTitle = "LANE TIME";
     TextRenderer* textRenderer;
 
