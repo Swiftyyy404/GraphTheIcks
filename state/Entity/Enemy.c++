@@ -86,6 +86,10 @@ bool Enemy::canAttack() {
 void Enemy::attack() {
     resetAttackCooldown();
 
+    if (type == EnemyType::MeleeEnemy) {
+        audio_manager.play_sound("sounds/Sword Swing.wav");
+    }
+
     if (type == EnemyType::UpperRangedEnemy) {
         setStatus(EnemyStatus::ATTACKING);
         return;

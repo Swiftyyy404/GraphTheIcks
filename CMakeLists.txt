@@ -12,7 +12,6 @@ find_package(OpenGL REQUIRED)
 
 add_executable(OpenGLStarter
     main.c++
-    audio.c++
     State.c++
 
     ui/RectangleRenderer.c++
@@ -37,6 +36,7 @@ add_executable(OpenGLStarter
     ui/render/CutsceneRenderer.c++
 
     state/Lane.c++
+    state/AudioManager.c++
     state/Card.c++
     state/Coin.c++
     state/PlayerArrow.c++

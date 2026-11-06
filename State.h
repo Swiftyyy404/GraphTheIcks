@@ -7,6 +7,7 @@
 #include <state/Lane.h>
 #include <state/Card.h>
 #include <transition/WaveManager.h>
+#include <state/AudioManager.h>
 #include <vector>
 
 enum GameState {
@@ -34,6 +35,7 @@ inline std::vector<Lane> lanes;
 inline std::vector<Card> cards;
 
 inline GameState state = HOME;
+inline AudioManager audio_manager;
 
 inline bool defense_selected;
 inline bool ranged_selected;

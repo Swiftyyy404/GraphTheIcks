@@ -92,6 +92,9 @@ bool Player::canAttack() {
 
 void Player::attack() {
     resetAttackCooldown();
+    if (type == PlayerType::MeleePlayer && audio_manager.soundOn) {
+        audio_manager.play_sound("sounds/Sword Swing.wav");
+    }
 
     if(status != PlayerStatus::JUMPING && status != PlayerStatus::DUCKING){
         status = PlayerStatus::ATTACKING;
