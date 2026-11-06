@@ -1,5 +1,3 @@
-#pragma once
-
 #include <state/Card.h>
 #include <State.h>
 
