@@ -6,8 +6,11 @@
 class ArrowRenderer {
   private:
     SpriteSheet player_arrow;
+    SpriteSheet player_arrow_explosion;
     SpriteSheet upper_enemy_arrow;
+    SpriteSheet upper_enemy_arrow_explosion;
     SpriteSheet lower_enemy_arrow;
+    SpriteSheet lower_enemy_arrow_smash;
 
   public:
     ArrowRenderer();

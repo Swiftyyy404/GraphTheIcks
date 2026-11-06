@@ -69,8 +69,11 @@ void handle_play(float dt) {
     }
 
     for (std::size_t i = 0; i < enemy_arrows.size();) {
-        if (Player* player = enemy_arrows[i].has_hit_player()) {
-            player->takeDamage(ARROW_DAMAGE);
+        if (!enemy_arrows[i].is_exploding() && enemy_arrows[i].has_hit_player()) {
+            enemy_arrows[i].hit_player();
+            ++i;
+        }
+        else if (enemy_arrows[i].is_done_exploding()) {
             enemy_arrows.erase(enemy_arrows.begin() + i);
         }
         else if (enemy_arrows[i].is_out_of_bounds()) {
@@ -81,8 +84,11 @@ void handle_play(float dt) {
     }
 
     for (std::size_t i = 0; i < player_arrows.size();) {
-        if (Enemy* enemy = player_arrows[i].has_hit_enemy()) {
-            enemy->takeDamage(ARROW_DAMAGE);
+        if (!player_arrows[i].is_exploding() && player_arrows[i].has_hit_enemy()) {
+            player_arrows[i].hit_enemy();
+            ++i;
+        }
+        else if (player_arrows[i].is_done_exploding()) {
             player_arrows.erase(player_arrows.begin() + i);
         }
         else if (player_arrows[i].is_out_of_bounds()) {

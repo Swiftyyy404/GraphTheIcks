@@ -13,6 +13,8 @@ class EnemyArrow {
     int lane;
     float x;
     bool passing_through = false;
+    bool exploding = false;
+    float explosion_time = 0.0f;
 
   public:
     EnemyArrow(ArrowType type, int lane, float x);
@@ -31,5 +33,8 @@ class EnemyArrow {
     float get_x() const;
 
     ArrowType get_arrow_type() const;
-};
 
+    bool is_exploding() const;
+    bool is_done_exploding() const;
+    float get_explosion_time() const;
+};

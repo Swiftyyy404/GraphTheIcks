@@ -6,6 +6,8 @@ class PlayerArrow {
   private:
     int lane;
     float x;
+    bool exploding = false;
+    float explosion_time = 0.0f;
 
   public:
     PlayerArrow(int lane, float x);
@@ -23,4 +25,8 @@ class PlayerArrow {
     int get_lane() const;
 
     float get_x() const;
+
+    bool is_exploding() const;
+    bool is_done_exploding() const;
+    float get_explosion_time() const;
 };

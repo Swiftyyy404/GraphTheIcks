@@ -73,6 +73,7 @@
 #define COIN_Y_OFFSET 10.0f
 #define ARROW_WIDTH 40
 #define ARROW_DAMAGE 1
+#define ARROW_EXPLOSION_DURATION 0.5f
 // Players and melee enemies use ATTACK_INTERVAL; ranged enemies use ENEMY_ATTACK_INTERVAL.
 #define ATTACK_INTERVAL 1.5f
 #define ENEMY_ATTACK_INTERVAL 3.0f
