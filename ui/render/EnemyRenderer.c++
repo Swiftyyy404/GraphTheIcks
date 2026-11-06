@@ -72,9 +72,17 @@ void EnemyRenderer::render_enemies(RectangleRenderer &rectangle_renderer) {
             : e.getEnemyType() == EnemyType::LowerRangedEnemy ? LOWER_RANGED_ENEMY_HEIGHT : ENEMY_HEIGHT;
         const float height = base_height * (king_attack ? ICE_KING_ATTACK_HEIGHT_SCALE : 1.0f);
         const float width = height * sheet.frameAspect();
-        const float x = e.x + ENEMY_X_OFFSET + (king_attack ? ICE_KING_ATTACK_X_OFFSET : 0.0f);
-        const float y = LANE_Y(e.lane) + (melee ? MELEE_ENEMY_FOOT_OFFSET : ENEMY_FOOT_OFFSET)
-            + (king_attack ? ICE_KING_ATTACK_Y_OFFSET : 0.0f);
+
+        float x_offset;
+        if (e.getEnemyType() == EnemyType::UpperRangedEnemy)
+            x_offset = ICE_KING_X_OFFSET;
+        else if (e.getEnemyType() == EnemyType::LowerRangedEnemy)
+            x_offset = GUNTER_X_OFFSET;
+        else
+            x_offset = ENEMY_X_OFFSET;
+
+        const float x = e.x + x_offset + (king_attack ? ICE_KING_ATTACK_X_OFFSET : 0.0f);
+        const float y = LANE_Y(e.lane) + (melee ? MELEE_ENEMY_FOOT_OFFSET : ENEMY_FOOT_OFFSET) + (king_attack ? ICE_KING_ATTACK_Y_OFFSET : 0.0f);
 
         const float h = e.getHealthRatio();
         const glm::vec4 tint = glm::vec4(1.0f, h, h, 1.0f); // Reddish tint as health drops

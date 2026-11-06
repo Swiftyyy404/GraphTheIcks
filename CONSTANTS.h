@@ -99,9 +99,9 @@
 
 //COUNTERING EMPTY SPACE
 #define HEAD_TOP 0.7f //head is at around 70-75% of height of sprite sheet
-#define ENEMY_X_OFFSET -25.0f
-#define ICE_KING_X_OFFSET -90.0f
-#define GUNTER_X_OFFSET -70.0f
+#define ENEMY_X_OFFSET -25.0f   // empty pixels to left
+#define ICE_KING_X_OFFSET -90.0f // empty pixels to left
+#define GUNTER_X_OFFSET -70.0f   // empty pixels to left
 
 #define CUTSCENE_HANDOFF 17.0f // the white fade + the card slide starts at 17 secs
 #define CUTSCENE_END 18.0f // game play starts at 18 sec
