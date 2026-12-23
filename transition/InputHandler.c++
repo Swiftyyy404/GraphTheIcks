@@ -140,7 +140,7 @@ void handle_input_play() {
 
     /* -------         Handle mouse clicking cards -----------  */
     for (int i = 0; i < cards.size(); i++) {
-        if (!cards[i].buyable) continue;
+        if (!cards[i].isBuyable()) continue;
 
         const bool hovered = inside(mouseX, mouseY,
                                     CARD_X + i * (CARD_WIDTH + CARD_GAP), CARD_Y,
