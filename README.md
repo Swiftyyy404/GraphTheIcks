@@ -19,7 +19,7 @@ A lane-defense game set in the Land of Ooo, written from scratch in C++ and Open
 
 ---
 
-## 📺 Previously, in the Land of Ooo...
+## Previously, in the Land of Ooo...
 
 <div align="center">
 <img src="docs/media/cutscene.gif" alt="Opening cutscene: the Ice King flies in, argues with Finn and fires an ice bolt" width="684">
@@ -27,7 +27,7 @@ A lane-defense game set in the Land of Ooo, written from scratch in C++ and Open
 
 Every new game opens with an 18-second cutscene: snow, screen shake, typewriter subtitles and one penguin saying "Wenk." It isn't a video file. The game draws every frame live.
 
-## 🎮 The game
+## The game
 
 Spend coins on heroes, drop them into lanes, and survive **three waves**. Defeated enemies leave a coin behind, but a hero has to walk over it to collect it. If one enemy gets past the fence, the treehouse is lost.
 
@@ -99,7 +99,7 @@ void draw(x, y, width, height, texture, tint, uvRect);
 
 [GLFW](https://www.glfw.org/) for the window and input · [GLAD 2](https://github.com/Dav1dde/glad) to load OpenGL · [GLM](https://github.com/g-truc/glm) for maths · [stb](https://github.com/nothings/stb) for images and fonts · [miniaudio](https://miniaud.io/) for sound · [Pixelify Sans](https://fonts.google.com/specimen/Pixelify+Sans) for lettering
 
-## 🚀 How to run
+## How to run
 
 You need Windows, [Git](https://git-scm.com/), [CMake](https://cmake.org/download/), [Python](https://www.python.org/downloads/) and a [MinGW-w64](https://winlibs.com/) compiler on your `PATH`. Run everything in PowerShell.
 
@@ -140,7 +140,7 @@ cmake --build build --target OpenGLStarter
 
 Run it from the project root so the game can find its sprites, fonts and sounds.
 
-## 📁 Project layout
+## Project layout
 
 ```text
 main.c++        Window setup and the main loop
@@ -155,7 +155,7 @@ sprites/  sounds/  fonts/
 
 The team's original design notes are in [docs/TEAM_NOTES.md](docs/TEAM_NOTES.md).
 
-## 💚 Credits
+## Credits
 
 Made by a team of friends who take penguins very seriously. Meet the [contributors](https://github.com/Swiftyyy404/GraphTheIcks/graphs/contributors).
 
